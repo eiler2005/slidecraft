@@ -24,6 +24,7 @@ import { spacingMultiple } from '../engine/text.ts';
 import { VERSION } from '../paths.ts';
 import { pngSize } from '../qa/pptx-verify.ts';
 import { markDecorative, markTitle, shapeName, titleFirst } from './pptx-a11y.ts';
+import { addClickReveals } from './pptx-reveal.ts';
 import { applyTemplate } from './pptx-template.ts';
 import { rasterize } from './resvg.ts';
 import type { Engine } from './types.ts';
@@ -635,7 +636,7 @@ async function defineMaster(pptx: Pptx, m: Master, scene: Scene) {
 export async function normalizeZip(
   buf: Buffer,
   epoch: Date,
-  opts: { officeTheme?: string; scene?: Scene } = {},
+  opts: { officeTheme?: string; scene?: Scene; clickReveals?: boolean } = {},
 ): Promise<Buffer> {
   const zin = await JSZip.loadAsync(buf);
   const zout = new JSZip();
@@ -705,6 +706,7 @@ export async function normalizeZip(
       const slideIndex = Number(/slide(\d+)\.xml$/.exec(name)?.[1]) - 1;
       const sourceSlide = opts.scene?.slides[slideIndex];
       if (sourceSlide) {
+        if (opts.clickReveals) xml = addClickReveals(xml, sourceSlide);
         const kerned = new Set(
           sourceSlide.nodes
             .filter((n): n is TextNode => n.kind === 'text' && n.style.kerning === true)
@@ -788,10 +790,11 @@ export async function renderPptx(scene: Scene, epoch: Date): Promise<Buffer> {
         scene.template.footer ? { footer: scene.template.footer } : {},
       )
     ).buf;
-    return normalizeZip(raw, epoch, { scene });
+    return normalizeZip(raw, epoch, { scene, clickReveals: true });
   }
   return normalizeZip(raw, epoch, {
     scene,
+    clickReveals: true,
     ...(scene.officeTheme ? { officeTheme: scene.officeTheme } : {}),
   });
 }

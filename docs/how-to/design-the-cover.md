@@ -54,8 +54,7 @@ motif (with an info diagnostic), so the deck always looks finished. A picture wi
 
 ## Choose from options (the rule)
 
-The cover is chosen, not defaulted. SlideCraft renders the candidates; the assistant compares
-them and recommends; you pick.
+SlideCraft renders candidates for comparison. In Simple the assistant selects and records a native motif. In Advanced you can choose a cover or delegate that choice.
 
 ```sh
 slidecraft covers deck.yaml            # motifs that fit the title best (and the current photo)

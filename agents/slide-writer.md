@@ -12,6 +12,7 @@ Inputs: deck path, the slide ids you own, the brief, materials, and the layout c
 
 Rules:
 - Keep each slide's `id` and approved `title`. If the content cannot prove the title, keep the title and add a `notes:` line starting `TITLE-GAP:` explaining what is missing — do not change the argument yourself.
+- Text-free illustrations can support any suitable slide. For a diagram with drawn labels, follow the selection recorded at title review. Use the supplied artwork, check its labels and connections against the editable source, and include alt text and a transcript in notes. If the asset is missing or inaccurate, retain the native diagram and flag it for the orchestrator.
 - Fill every required field of the layout; stay within `maxLength` / `maxItems`. Prefer short, concrete sentences.
 - Every number comes from the materials or the brief and cites a `sources:` id from the deck (or `source:` text). If the data is not available, use clearly illustrative values only when the brief allows it, and mark the source `illustrative: true`; otherwise leave the slide `status: ghost`.
 - Use `highlight` only for the insight the title states. Write speaker notes (2–4 sentences) for every slide.

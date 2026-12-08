@@ -10,10 +10,10 @@ alias sc="node $PWD/dist/slidecraft.mjs"
 ## 1. Scaffold
 
 ```sh
-sc new q3-review --goal "The leadership team agrees the Q3 priorities" --audience "Leadership team"
+sc new q3-review --goal "The leadership team agrees the Q3 priorities" --audience "Leadership team" --mode simple
 ```
 
-This writes `slidecraft/q3-review/brief.yaml` and a two-slide ghost `deck.yaml`. Or start from a storyline:
+This writes `slidecraft/q3-review/brief.yaml` and a starter ghost deck. In Simple you can go directly to scaffolding, or pick a template yourself in the next step. Use `--mode advanced` to plan illustrations. Either mode accepts `--motion` and `--style-board`. [Visual choices](../how-to/choose-authoring-mode.md)
 
 ```sh
 sc templates --brief slidecraft/q3-review/brief.yaml

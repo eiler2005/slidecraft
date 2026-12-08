@@ -1,9 +1,17 @@
-import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import YAML from 'yaml';
 import { buildProgram } from '../src/cli/program.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -86,12 +94,168 @@ describe('--json on every command', () => {
 
     const scaffolded = JSON.parse(await run('scaffold', '--brief', brief, '--json'));
     expect(scaffolded.ok).toBe(true);
+    expect(scaffolded.mode).toBe('simple');
     expect(scaffolded.slides).toBeGreaterThan(0);
     expect(scaffolded.deck).toContain('deck.yaml');
     expect(existsSync(join(dir, 'deck.yaml'))).toBe(true);
     expect(readFileSync(join(dir, 'deck.yaml'), 'utf8')).toContain(
       `storyline: ${chosen.choice.storyline}`,
     );
+  });
+
+  it.each([
+    ['simple', false],
+    ['simple', true],
+    ['advanced', false],
+    ['advanced', true],
+  ] as const)('carries %s through new, templates and scaffold', async (mode, motion) => {
+    const dir = tmp();
+    const args = [...(mode === 'simple' ? [] : ['--mode', mode]), ...(motion ? ['--motion'] : [])];
+    const created = JSON.parse(
+      await run(
+        'new',
+        'sample',
+        '--goal',
+        'Partners understand the service',
+        '--dir',
+        dir,
+        ...args,
+        '--json',
+      ),
+    );
+    expect(created.mode).toBe(mode);
+    expect(created.motion).toBe(motion);
+    for (const path of [created.brief, created.deck])
+      expect(YAML.parse(readFileSync(path, 'utf8')).mode).toBe(mode);
+    const templates = JSON.parse(await run('templates', '--brief', created.brief, '--json'));
+    expect(templates.mode).toBe(mode);
+    expect(templates.output.formats.includes('html')).toBe(motion);
+    await run(
+      'choose',
+      '--brief',
+      created.brief,
+      '--storyline',
+      'product-overview',
+      '--theme',
+      'consulting-classic',
+      '--json',
+    );
+    await run('scaffold', '--brief', created.brief, '--force', '--json');
+    const deck = YAML.parse(readFileSync(created.deck, 'utf8'));
+    expect(deck.mode).toBe(mode);
+    expect(deck.output.formats.includes('html')).toBe(motion);
+    const plans = Object.fromEntries(
+      deck.slides.map((s: { id: string; ghost: { artwork?: string } }) => [s.id, s.ghost.artwork]),
+    );
+    expect(plans.cover).toBe(mode === 'advanced' ? 'text-free' : undefined);
+    expect(plans['how-it-works']).toBe(mode === 'advanced' ? 'propose-diagram' : undefined);
+    expect(plans.results).toBeUndefined();
+  });
+
+  it('recommends HTML for an animated brief with custom engines and honours an explicit format list', async () => {
+    const dir = tmp();
+    const path = join(dir, 'brief.yaml');
+    const brief = YAML.parseDocument(
+      readFileSync(join(ROOT, 'examples/slidecraft-overview/brief.yaml'), 'utf8'),
+    );
+    brief.set('mode', 'advanced');
+    brief.set('motion', true);
+    brief.set('usage', ['edit-together']);
+    brief.set('output', brief.createNode({ engines: { pdf: 'native' } }));
+    writeFileSync(path, String(brief));
+    await run('scaffold', '--brief', path, '--json');
+    const output = () => YAML.parse(readFileSync(join(dir, 'deck.yaml'), 'utf8')).output;
+    expect(output().formats).toContain('html');
+    expect(output().engines).toEqual({ pdf: 'native' });
+    brief.setIn(['output', 'formats'], ['pdf']);
+    writeFileSync(path, String(brief));
+    await run('scaffold', '--brief', path, '--force', '--json');
+    expect(output().formats).toEqual(['pdf']);
+  });
+
+  it.each(['simple', 'advanced'])(
+    'records a style independently of %s and scaffolds with the corresponding theme',
+    async (mode) => {
+      const dir = tmp();
+      const created = JSON.parse(
+        await run(
+          'new',
+          'launch',
+          '--goal',
+          'Partners understand the launch',
+          '--mode',
+          mode,
+          '--dir',
+          dir,
+          '--style-board',
+          '--json',
+        ),
+      );
+      const plan = JSON.parse(await run('style-board', '-b', created.brief, '--json'));
+      expect(plan.directions).toEqual(['Editorial grid', 'Material study', 'Bold typography']);
+      expect(plan.exists).toBe(false);
+      const original = readFileSync(created.brief, 'utf8');
+      await expect(
+        run('style-board', '-b', created.brief, '--select', '4', '--json'),
+      ).rejects.toThrow('1, 2 or 3');
+      expect(readFileSync(created.brief, 'utf8')).toBe(original);
+      const selected = JSON.parse(
+        await run('style-board', '-b', created.brief, '--select', '3', '--json'),
+      );
+      expect(selected.selected).toBe('Bold typography');
+      if (mode === 'advanced') {
+        await expect(run('scaffold', '-b', created.brief, '--force', '--json')).rejects.toThrow(
+          'choose',
+        );
+        await run('choose', '-b', created.brief, '--option', 'A', '--json');
+      }
+      const result = JSON.parse(await run('scaffold', '-b', created.brief, '--force', '--json'));
+      expect(result.choiceSource).toBe(mode === 'simple' ? 'recommended' : 'brief');
+      expect(result.theme).toBe('midnight');
+      expect(readFileSync(created.deck, 'utf8')).not.toContain('style-board.png');
+    },
+  );
+
+  it('overrides motion for one build and keeps the source preference for the next one', async () => {
+    const source = join(ROOT, 'examples/slidecraft-overview/deck.yaml');
+    const before = readFileSync(source, 'utf8');
+    for (const [flags, motion] of [
+      [['--no-motion'], false],
+      [[], true],
+      [['--motion'], true],
+    ] as const) {
+      const out = tmp();
+      await run('build', source, '-f', 'html', '-o', out, ...flags, '--json');
+      expect(JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')).deck.motion).toBe(motion);
+      expect(
+        readFileSync(join(out, 'slidecraft-overview.html'), 'utf8').includes(
+          'data-reveal-step="1"',
+        ),
+      ).toBe(motion);
+    }
+    expect(readFileSync(source, 'utf8')).toBe(before);
+  });
+
+  it('rejects an unknown authoring mode before creating the workspace', () => {
+    const dir = tmp();
+    const result = spawnSync(
+      process.execPath,
+      [
+        '--import',
+        'tsx',
+        join(ROOT, 'src/cli/main.ts'),
+        'new',
+        'bad-mode',
+        '--dir',
+        dir,
+        '--mode',
+        'unknown',
+      ],
+      { encoding: 'utf8' },
+    );
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('--mode');
+    expect(existsSync(join(dir, 'bad-mode'))).toBe(false);
   });
 
   it('codex install --json and codex uninstall --json list what they touched', async () => {

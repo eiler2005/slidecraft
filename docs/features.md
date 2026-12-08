@@ -1,8 +1,8 @@
 # What you can do with SlideCraft
 
-> **Audience:** people who present to decision-makers and want to know what SlideCraft does for them · **Last reviewed:** 2026-10-25
+> **Audience:** people preparing decks for decision-makers · **Last reviewed:** 2026-12-08
 
-Grouped by what you are trying to get done. Each item says what it means for you and how to ask for it.
+Choose **Simple** for an editable library deck with few questions. Choose **Advanced** to direct illustrations, select covers and decide where art takes priority. Add a GPT style board or motion to either. [Compare the modes on slide 4](how-to/choose-authoring-mode.md) · [Explore three looks](how-to/style-board.md)
 
 ## Make the deck
 
@@ -18,15 +18,16 @@ Grouped by what you are trying to get done. Each item says what it means for you
 | Bring your own material | Reads your PDFs, Word files, old decks and spreadsheets, and registers each as a source; flags what is missing instead of inventing it | "Use the annual report and the model" |
 | Use the numbers in your spreadsheet | Charts and tables read straight from Excel or CSV; each number is defined once and used everywhere — change the file, rebuild, every slide updates | "Take the chart from the Plan sheet" |
 | Get pictures for story slides | Uses your photos, or generates an image from a description (with an image API key, or inside Codex) | "Add a photo of a busy market for slide 3" |
+| Choose where a drawn diagram adds impact | The assistant chooses text-free art and suggests slides for labelled diagrams at title review. You can pick slides or delegate the choice | "Choose the illustrations and suggest which workflows to draw." [Worked example](../examples/slidecraft-overview-visuals/README.md) |
 | Make a one-off creative slide | Freeform HTML slides for keynotes, checked like every other slide | "Design a custom visual for the turning point" |
 
 ## Make it look right
 
 | You want to | SlideCraft does | Ask for it |
 |---|---|---|
-| A professional look straight away | 7 independently selectable themes, including Editorial Fintech | Pick at checkpoint 2 |
+| A professional look straight away | 7 independently selectable themes, including Editorial Fintech | Accept the recommendation or choose a theme |
 | Your company's look | Imports your PowerPoint template: colours, fonts, logo, background art and layouts. PowerPoint files are built inside your template | "Use our brand template" |
-| A deck people can still edit | Native PowerPoint text, tables and charts — no pictures of text | Built in |
+| A deck people can still edit | Native text boxes, tables and charts can be revised. In an illustrated exhibit, the labels inside the image travel with the picture | “Keep the diagram labels editable” |
 | Text that fits | Every line is measured as PowerPoint will show it; nothing overflows or shrinks into unreadable type | Built in |
 | Larger type for a live talk | `readability: present` raises the type floor; dense content must be shortened or split when it no longer fits | Set it in `deck.yaml`; default `report` preserves the theme |
 
@@ -48,6 +49,7 @@ Grouped by what you are trying to get done. Each item says what it means for you
 | Something to send to a board | A PDF that matches the PowerPoint, optionally rendered by PowerPoint itself |
 | A pre-read for people who will not open slides | A Word memo with the titles as headings, plus a one-page summary of the whole argument |
 | To present from a browser or share a link | A single-file HTML deck with presenter notes |
+| To explain a sequence live | Enabling motion reveals standalone process steps and evidence chains in PowerPoint and HTML. PDF and PNG show the full sequence. [Playback guide](how-to/reveal-steps.md) |
 | A printed version | The same deck in A4 |
 
 ## Reuse and improve

@@ -22,6 +22,7 @@ import { homedir, tmpdir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { VERSION } from '../paths.ts';
+import { MODES } from '../spec/mode.ts';
 
 type Json = Record<string, unknown>;
 type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
@@ -52,12 +53,11 @@ const text = (t: string): Content[] => [{ type: 'text', text: t }];
 
 const GUIDE = `SlideCraft makes consulting-grade decks: answer first, action titles, the right exhibit, sources on every number, a partner-style review.
 
-Work in this order and stop at each ✅ to ask the user:
-1. ✅ Brief — new_deck(goal, audience). Ask what the deck must achieve, for whom, and what they will do with it (send as PDF, edit together, present).
-2. ✅ Template — suggest_templates(deck), show the three options, then choose_template(deck, option).
-3. ✅ Titles — scaffold(deck), then read_deck/write_deck: write one action title per slide (a full-sentence claim). Show the numbered title chain; revise until approved.
-4. Build — for each slide fill the content using list_layouts(layout) contracts; write_deck; check(deck). Put client numbers in \`facts:\` and use {{id}} in text; read spreadsheets with \`from: { file, sheet, range }\`; cite sources as \`id#p14\` (ingest + find).
-5. ✅ Review — check(deck) until no errors (use fix_tasks/apply_fixes for long text), preview_slide for each slide, then build(deck) and give the user the file paths.
+Use the preferences already in the request. Simple is the default: fill the brief, scaffold the recommended library template, compare and choose a native cover, write the slides and deliver the reviewed deck. Ask only for a missing decision or source that changes the result. Advanced offers the user the brief, template, title chain and review; honour delegated choices.
+1. new_deck(goal, audience, mode, motion, styleBoard). Motion and a deck-wide GPT style board are independent options in both modes. With a board, show three directions, take a choice or choose for the user if delegated; style_board(deck, select) records it.
+2. suggest_templates(deck). Simple can scaffold directly. For Advanced, choose_template(deck, option) records A/B/C or a named theme and storyline.
+3. scaffold(deck), then read_deck/write_deck. Write a claim for each title. In Advanced, choose text-free illustrations as needed. For a drawing with content inside it, describe which labels or objects become pixels and ask once about scope if the user has not already chosen it. A request can cover an element, named slides, the whole deck or delegate placement. Keep an editable source, image alt text and a transcript for factual diagrams.
+4. Compare and record a cover with cover_options. Fill native exhibits with list_layouts, write_deck and check. Use facts for client numbers and cite their source. Preview every slide, verify rendered labels, arrows and figures against the source, then build and give the user the file paths. PowerPoint and HTML support click reveals on eligible native exhibits. PDF shows the complete slide.
 If the user edited the PPTX by hand, sync_pptx brings the text back before the next build.
 Never invent numbers or sources; flag gaps instead.`;
 
@@ -94,7 +94,7 @@ export const TOOLS: Tool[] = [
   {
     name: 'guide',
     description:
-      'How to make a deck with SlideCraft: the steps, the four checkpoints and the rules. Call this first.',
+      'How to make a deck with SlideCraft: the Simple or Advanced workflow, options and review rules. Call this first.',
     inputSchema: obj({}),
     run: () => text(`${GUIDE}\n\nWorkspace: ${workspace()}`),
   },
@@ -118,21 +118,46 @@ export const TOOLS: Tool[] = [
       {
         goal: s('What the deck must achieve, e.g. "The board approves entry into Germany"'),
         audience: s('Who it is for'),
+        mode: {
+          type: 'string',
+          enum: MODES,
+          description: 'Simple editable library deck (default) or Advanced visual builder',
+        },
+        motion: { type: 'boolean', description: 'Click reveals on eligible slides in either mode' },
+        styleBoard: {
+          anyOf: [{ type: 'boolean' }, { type: 'string', minLength: 1, maxLength: 400 }],
+          description: 'Compare three deck-wide visual directions, optionally naming one',
+        },
       },
       ['goal'],
     ),
     run: (a) => {
       mkdirSync(workspace(), { recursive: true });
-      return text(
-        cli([
-          'new',
-          String(a.goal),
-          '--dir',
-          workspace(),
-          ...(a.audience ? ['--audience', String(a.audience)] : []),
-          '--json',
-        ]).out,
-      );
+      if (a.motion !== undefined && typeof a.motion !== 'boolean')
+        throw new Error('motion must be boolean');
+      if (
+        a.styleBoard !== undefined &&
+        typeof a.styleBoard !== 'boolean' &&
+        typeof a.styleBoard !== 'string'
+      )
+        throw new Error('styleBoard must be a boolean or a direction string');
+      const result = cli([
+        'new',
+        String(a.goal),
+        '--dir',
+        workspace(),
+        ...(a.audience ? ['--audience', String(a.audience)] : []),
+        ...(a.mode !== undefined ? ['--mode', String(a.mode)] : []),
+        ...(a.motion ? ['--motion'] : []),
+        ...(typeof a.styleBoard === 'string'
+          ? [`--style-board=${a.styleBoard}`]
+          : a.styleBoard
+            ? ['--style-board']
+            : []),
+        '--json',
+      ]);
+      if (!result.ok) throw new Error(result.out);
+      return text(result.out);
     },
   },
   {
@@ -141,6 +166,25 @@ export const TOOLS: Tool[] = [
       'Three template options (storyline × theme) and recommended outputs for the deck brief',
     inputSchema: obj({ deck: s('Deck folder name or path') }, ['deck']),
     run: (a) => text(cli(['templates', '-b', briefPath(String(a.deck)), '--json']).out),
+  },
+  {
+    name: 'style_board',
+    description: 'Plan three visual directions or record one in the brief',
+    inputSchema: obj(
+      { deck: s('Deck folder name or path'), select: { type: 'integer', enum: [1, 2, 3] } },
+      ['deck'],
+    ),
+    run: (a) => {
+      const result = cli([
+        'style-board',
+        '-b',
+        briefPath(String(a.deck)),
+        ...(a.select !== undefined ? ['--select', String(a.select)] : []),
+        '--json',
+      ]);
+      if (!result.ok) throw new Error(result.out);
+      return text(result.out);
+    },
   },
   {
     name: 'choose_template',
@@ -165,6 +209,24 @@ export const TOOLS: Tool[] = [
           ...(a.theme ? ['--theme', String(a.theme)] : []),
         ]).out,
       ),
+  },
+  {
+    name: 'cover_options',
+    description: 'Render candidate covers or record A, B or C in the draft deck',
+    inputSchema: obj(
+      { deck: s('Deck folder name or path'), choose: { type: 'string', enum: ['A', 'B', 'C'] } },
+      ['deck'],
+    ),
+    run: (a) => {
+      const result = cli([
+        'covers',
+        deckPath(String(a.deck)),
+        ...(a.choose ? ['--choose', String(a.choose)] : []),
+        '--json',
+      ]);
+      if (!result.ok) throw new Error(result.out);
+      return text(result.out);
+    },
   },
   {
     name: 'scaffold',
@@ -296,7 +358,14 @@ export const TOOLS: Tool[] = [
     name: 'build',
     description: 'Build the deck files (pptx, pdf, html, onepager, docx, png); returns the paths',
     inputSchema: obj(
-      { deck: s('Deck folder name or path'), formats: s('comma-separated, e.g. "pptx,pdf"') },
+      {
+        deck: s('Deck folder name or path'),
+        formats: s('comma-separated, e.g. "pptx,pdf"'),
+        motion: {
+          type: 'boolean',
+          description: 'Override the deck-wide reveal default for this build',
+        },
+      },
       ['deck'],
     ),
     run: (a) =>
@@ -305,6 +374,7 @@ export const TOOLS: Tool[] = [
           'build',
           deckPath(String(a.deck)),
           ...(a.formats ? ['-f', String(a.formats)] : []),
+          ...(typeof a.motion === 'boolean' ? [a.motion ? '--motion' : '--no-motion'] : []),
           '--json',
         ]).out,
       ),

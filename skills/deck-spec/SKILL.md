@@ -67,6 +67,8 @@ Common fields on every slide: `id`, `layout`, `variant`, `title`, `lead`, `track
 
 ## Pitfalls
 
+- **Authoring preferences.** Deck `mode` is `simple` (default) or `advanced`. In either mode `motion: true` reveals standalone `process-steps` and `evidence-chain`. Each can override it with `reveal: none|on-click`. PowerPoint and HTML play reveals. Static exports show the whole slide. Advanced scaffolds may suggest `ghost.artwork: text-free|propose-diagram`. At the user's request, illustrations can contain labels or fill whole slides. The brief holds the optional style board and choice.
+
 - **Quote values containing `, ` or `: ` inside `{ … }`** — `{ summary: "Two resellers, direct later" }`. Unquoted, YAML splits it into keys (`SC-SPEC-001 Unrecognized key`).
 - Numbers need `sources:` ids that exist in the deck `sources:` list (or a `source:` line). Dates, owners and indices do not, and plan slides (next-steps, timeline, process-steps, gate-matrix, raci, agenda) never need a source. Mark sample figures with a source that has `illustrative: true` — the source line then starts "Illustrative data."
 - Deck-level fields (`theme`, `storyline`, `footer`, `output`) live at the top of deck.yaml, never inside a slide.

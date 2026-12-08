@@ -2,7 +2,7 @@
 
 > **Audience:** anyone choosing how SlideCraft renders their decks · **Prerequisites:** [concepts](concepts.md) · **Last reviewed:** 2026-10-10
 
-Every engine draws the same Scene IR, so layout, line breaks and content are identical across engines. They differ in **what kind of file** you get, **how faithful** it is to PowerPoint, **what it needs installed** and **what its license allows**. The quick decision table is in [choose formats and engines](../how-to/choose-output-engine.md); this page gives the trade-offs behind it.
+The engines share a measured Scene with the same content and geometry. Font rendering, Office objects and playback still vary by renderer. Use `pptxgenjs` for editable PowerPoint and click reveals, HTML for live web playback, and PDF for a complete handout. Both authoring modes use these engines. [Formats and engines](../how-to/choose-output-engine.md) · [Motion](../how-to/reveal-steps.md)
 
 ## PPTX engines
 

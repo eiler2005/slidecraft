@@ -9,6 +9,7 @@ const PRIVATE_ROOT_DIRS = ['slidecraft', 'work', 'out'];
 const PRIVATE_SEGMENTS = ['clients', 'private'];
 
 const BINARY_EXTS = new Set([
+  'mp4',
   'pptx',
   'potx',
   'pdf',
@@ -35,6 +36,7 @@ const ALLOWLIST = [
   { dir: 'fonts/', exts: [] }, // ttf + license texts are not in BINARY_EXTS; nothing else belongs here
   { dir: 'dist/', exts: [] }, // slidecraft.mjs + resvg.wasm are not in BINARY_EXTS either
   { dir: 'docs/gallery/', exts: MEDIA },
+  { dir: /^docs\/media\/launch\/slidecraft-0\.9\.mp4$/, exts: ['mp4'] },
   { dir: 'docs/media/', exts: MEDIA },
   // the showcase deck built from examples/slidecraft-overview (npm run showcase)
   { dir: 'docs/showcase/', exts: ['pptx', 'pdf', 'png'] },

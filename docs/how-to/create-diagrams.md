@@ -4,6 +4,8 @@
 
 Choose a diagram from the relationship in your action title. Run `slidecraft layouts <id> --json` for its actual schema, limits and examples. Every layout below composes native Scene objects: text, rectangles, lines, polygons and editable cubic freeforms. Advanced chart variants use editable shapes rather than an embedded Office chart worksheet.
 
+Keep data-driven marks and diagrams that need revision in native layouts by default. When the user requests visual priority, agree which exhibits can become pictures and verify all values and connections against their editable source. [Illustrated exhibits](art-directed-slides.md)
+
 ## Choose the exhibit
 
 | Message | Layout or variant |

@@ -29,9 +29,9 @@ Then ask in plain words: *"Follow AGENTS.md and make a 6-slide deck for the boar
 
 | Stage | Command | The agent reads |
 |---|---|---|
-| Brief | `sc new <slug> --json` | the brief questions; writes `brief.yaml` |
+| Brief | `sc new <slug> --mode simple --json` | Simple selects a library workflow. Advanced adds art direction. Both accept `--motion` and `--style-board`. |
 | Templates | `sc templates -b <brief> --json`, then `sc choose -b <brief> --option A` | three storyline × theme options |
-| Ghost deck | `sc scaffold -b <brief>` | `deck.yaml` with one ghost slide per slot |
+| Ghost deck | `sc scaffold -b <brief> --force` (fresh starter) | `deck.yaml` with one ghost slide per slot |
 | Contracts | `sc layouts <layout> --json` | JSON Schema and an example for each layout |
 | Validate | `sc validate <deck> --json` | `SC-*` diagnostics with JSON pointers and fixes |
 | Fit loop | `sc fix <deck> --json` then `--apply fixes.json` | each too-long field with its character budget |
@@ -47,4 +47,4 @@ The workflow has hard and easy parts. If your tool lets you choose models:
 - use the strongest model for the storyline (governing thought, action-title chain) and for the final review;
 - use a faster model for writing slide content against contracts and for the fit loop.
 
-The checkpoints are the same everywhere: brief, template, title chain, review. The agent should stop at each one and ask you.
+Simple delegates template, cover and storyline decisions. Advanced offers the brief, template, title chain and review as checkpoints. Tell the assistant how much you want to direct.

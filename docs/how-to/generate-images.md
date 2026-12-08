@@ -20,13 +20,15 @@ slidecraft images deck.yaml --dry-run   # list what would be sent; sends nothing
 slidecraft images deck.yaml             # generate, save to assets/<slide-id>.png, write image: back
 ```
 
-- **Provider.** `OPENAI_API_KEY` is required. `OPENAI_BASE_URL` points to any compatible endpoint. `SLIDECRAFT_IMAGE_MODEL` defaults to `gpt-image-1`. Images are 1536 × 1024.
+- The CLI requests a 1536 × 1024 image from the OpenAI Images API with `OPENAI_API_KEY`. It defaults to `chatgpt-image-latest`. Set `SLIDECRAFT_IMAGE_MODEL` to a supported model or snapshot for repeatable art direction. Compatible providers can set `OPENAI_BASE_URL` and their own model ID. [Images API](https://developers.openai.com/api/reference/resources/images/methods/generate)
 - **Style.** Every prompt gets a suffix that keeps pictures slide-friendly: photographic, calm, croppable, and no text, logos or watermarks.
 - **Re-runs.** Slots that already have an image file are skipped; `--force` regenerates them. The prompt stays in the deck as provenance.
 - **YAML.** Comments and formatting in `deck.yaml` and included section files are preserved.
 - **Privacy.** Prompts leave your machine. Keep client names and confidential details out of them, and check with `--dry-run`.
 
 **In Codex:** the agent can use its own image tool. It saves the file to `assets/<slide-id>.png` and sets `image:` — same result, no API key.
+
+The assistant can choose text-free illustrations where they help the slide. To draw a process or conceptual diagram with words inside the picture, select its slide at the title review or delegate the selection. The labelled diagram uses a separate image-tool prompt and a verified local asset. [Choose where to use generated artwork](art-directed-slides.md)
 
 Generated pictures are illustrations. Never use them as evidence: a "photo" of a customer site that was never taken does not belong in a case study.
 

@@ -45,13 +45,15 @@ VS Code uses `"servers"` instead of `"mcpServers"` and adds `"type": "stdio"`. W
 
 > *Use SlideCraft to make a deck: the board should approve a partner-led entry into Germany. The data is in ~/Documents/germany/model.xlsx.*
 
-Decks live in a workspace folder, `~/SlideCraft/<deck>/` by default (set `SLIDECRAFT_WORKSPACE` to change it). The app stops at the four checkpoints:
-1. the brief;
-2. the template;
-3. the title chain;
-4. the review.
+Name a mode in your request. For example, “Make an animated partner briefing. Show the onboarding steps one at a time.” The app can call `new_deck` with these arguments.
 
-At each one, it asks you before it goes on.
+```json
+{"goal": "Partners understand the onboarding steps", "audience": "Partner managers", "mode": "simple", "motion": true}
+```
+
+Simple is the default. The assistant can use the recommended template and deliver the reviewed deck. Advanced offers control over the brief, template, title chain and illustrations. Choose any part yourself or delegate. In either mode, `styleBoard: true` asks for a visual comparison. `style_board` can plan the board and record a numbered choice. [Mode guide](choose-authoring-mode.md) · [Style boards](style-board.md)
+
+Decks live in `~/SlideCraft/<deck>/` by default. Set `SLIDECRAFT_WORKSPACE` to choose another folder.
 
 ## What the app can do
 
@@ -59,6 +61,8 @@ At each one, it asks you before it goes on.
 |---|---|
 | `guide` | the workflow and the rules (the app reads it first) |
 | `new_deck`, `suggest_templates`, `choose_template`, `scaffold` | brief → three template options → ghost deck |
+| `cover_options` | Render local cover candidates and record the selected or delegated cover |
+| `style_board` | Plan three design directions or save the numbered choice in the brief |
 | `read_deck`, `write_deck`, `list_layouts` | edit `deck.yaml` against each layout's contract; `write_deck` validates at once |
 | `check`, `fix_tasks`, `apply_fixes` | every check, and the fit loop with character budgets |
 | `preview_slide` | one slide as an image, so the app can look at what it made |

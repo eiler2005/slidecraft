@@ -6,6 +6,7 @@ import { getTheme } from '../library/load.ts';
 import { type Diagnostic, diag } from '../qa/codes.ts';
 import { pngSize } from '../qa/pptx-verify.ts';
 import { parseSourceRef, type Slide } from '../spec/deck.ts';
+import { authoringSettings } from '../spec/mode.ts';
 import type { FontSpec, Theme } from '../spec/theme.ts';
 import { composeHeader, composeSource, composeTakeaway } from './chrome.ts';
 import { mix } from './color.ts';
@@ -31,6 +32,7 @@ const COMMON_KEYS = new Set([
   'status',
   'ghost',
   'frame',
+  'background',
   'bottomLine',
 ]);
 
@@ -342,6 +344,7 @@ export function composeDeck(loaded: LoadedDeck): ComposeResult {
             'sources',
             'source',
             'frame',
+            'background',
           ].includes(k),
       );
       ctx.issue(
@@ -383,8 +386,10 @@ export function composeDeck(loaded: LoadedDeck): ComposeResult {
           { role: 'title', font: 'heading', size: theme.type.title + 4, bold: true, maxLines: 2 },
         );
     } else {
-      const content = def.schema.parse(slideContent(slide));
-      def.compose(ctx, content);
+      const input = slideContent(slide);
+      if (authoringSettings(deck).motion && 'reveal' in def.schema.shape)
+        input.reveal ??= 'on-click';
+      def.compose(ctx, def.schema.parse(input));
     }
 
     if (slide.bottomLine && !isGhost)
@@ -483,13 +488,20 @@ export function composeDeck(loaded: LoadedDeck): ComposeResult {
     }
 
     diagnostics.push(...ctx.diagnostics);
+    const fullPageCanvas =
+      !isGhost &&
+      frame === 'none' &&
+      slide.layout === 'native-canvas' &&
+      slide.coordinateSpace === 'page';
     const sceneSlide: SceneSlide = {
       id: slide.id,
       index,
       layout: def.id,
       variant,
-      master:
-        (isGhost && frame === 'none') || (frame === 'standard' && def.master === 'canvas')
+      ...(slide.background ? { background: slide.background } : {}),
+      master: fullPageCanvas
+        ? 'canvas'
+        : (isGhost && frame === 'none') || (frame === 'standard' && def.master === 'canvas')
           ? 'content'
           : def.master,
       nodes: ctx.nodes,

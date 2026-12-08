@@ -10,6 +10,8 @@ allowed-tools: Read, AskUserQuestion, Bash(node ${CLAUDE_PLUGIN_ROOT}/dist/slide
 
 `sc` = `node "${CLAUDE_PLUGIN_ROOT}/dist/slidecraft.mjs"`. Brief: $ARGUMENTS (default: the only `slidecraft/*/brief.yaml`).
 
+In Simple, a fresh scaffold automatically uses the recommendation. Follow the picker when the user requests options or uses Advanced. Record a delegated choice directly. A requested style board offers three numbered directions independently of the A/B/C template options.
+
 1. `sc pick --brief <brief> --json` → writes `.slidecraft/picker.html` and `option-A|B|C.png` next to the brief and opens the page (local sessions). In remote sessions give the user the path.
 2. **Read the three PNG contact sheets** with the Read tool. Describe each in one line: story shape, look, what it emphasises.
 3. AskUserQuestion, single select:

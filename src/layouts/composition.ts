@@ -144,6 +144,20 @@ export const composition: LayoutDef<typeof schema> = {
           );
         return;
       }
+      const standalone =
+        parsed.data.reveal === 'on-click'
+          ? 'reveal'
+          : parsed.data.coordinateSpace === 'page'
+            ? 'coordinateSpace'
+            : undefined;
+      if (standalone) {
+        ctx.issue(
+          diag('SC-SPEC-002', `${standalone} requires a standalone exhibit`, {
+            pointer: `${pointer}/content/${standalone}`,
+          }),
+        );
+        return;
+      }
       const b = part.box,
         parent = ctx.body;
       const body = {

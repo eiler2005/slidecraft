@@ -13,14 +13,14 @@ Please report security issues privately through [GitHub security advisories](htt
 | Example decks | `examples/` — fictional companies and figures, original artwork in `assets/` | Yes |
 | Fonts, CLI bundle | `fonts/`, `dist/` | Yes |
 
-SlideCraft runs locally. The CLI makes no network requests. The HTML deck is self-contained (fonts and images embedded). Optional engines call software already on your machine (Chrome, PowerPoint, LibreOffice, the Codex runtime) and nothing else.
+SlideCraft builds from local deck files and assets. The HTML deck embeds its fonts and pictures. Optional authoring commands use the network for stock search, image and style-board generation, and sampling a theme from a URL. An assistant’s image tool processes the prompt and any reference images submitted to it. Office and browser rendering use installed applications. [Data handling](docs/reference/privacy.md)
 
 ## Privacy hook
 
 `npm run hooks` enables `.githooks/`. `privacy-check` blocks commits and pushes that contain:
 
 - anything under `slidecraft/`, `work/`, `out/` or path segments named `clients` / `private`;
-- binaries (PPTX, PDF, images, archives, keys) outside `fonts/`, `dist/`, `docs/gallery/`, `docs/media/`, `examples/*/assets/` (images only), `tests/fixtures/`;
+- binaries (PPTX, PDF, images, archives, keys) outside `fonts/`, `dist/`, `docs/gallery/`, `docs/media/`, `docs/showcase/` (published examples), `examples/*/assets/` (images only), `tests/fixtures/`;
 - private keys, likely secrets and AWS keys;
 - email addresses other than example domains.
 

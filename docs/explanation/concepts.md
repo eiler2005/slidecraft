@@ -24,11 +24,13 @@ A **template** — what you pick at checkpoint 2 — is simply *storyline × the
 
 ## The deck spec
 
+The **authoring mode** controls the workflow. Simple delegates routine design decisions and uses native library layouts. Advanced adds art direction and a choice of how much to illustrate. Either can use a GPT style board, a brand theme and click reveals. [Authoring modes](../how-to/choose-authoring-mode.md)
+
 `deck.yaml` is the single source of truth: deck metadata, a `sources:` registry, output preferences, and a list of slides. Each slide names a `layout` (and `variant`), carries the common fields (`id`, `title`, `tracker`, `sources`, `notes`, …) and the content fields that layout's contract defines. See [deck spec](../reference/deck-spec.md).
 
 ## Ghost slides
 
-Before content exists, slides are **ghosts**: an action title plus `ghost: { exhibit, data, confidence }`. They render as dashed sketches. The title chain is agreed while slides are still cheap to change; content is written only after that ([ghost-deck-skeleton](../../skills/ghost-deck-skeleton/SKILL.md)).
+Before content exists, slides are **ghosts** with an action title, an exhibit sketch and the evidence it needs. In Advanced, `ghost.artwork` can suggest a text-free image or propose a labelled diagram for the author to discuss. Agree on the title chain and any drawings before producing the assets. [Ghost deck method](../../skills/ghost-deck-skeleton/SKILL.md)
 
 ## Scene IR and engines
 

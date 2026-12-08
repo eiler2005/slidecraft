@@ -219,10 +219,18 @@ export function masterSvg(m: Master, slideNo: number): string {
   return out;
 }
 
-export function slideSvg(scene: Scene, slide: SceneSlide): string {
+export function slideSvg(scene: Scene, slide: SceneSlide, interactive = false): string {
   const W = px(scene.format.w);
   const H = px(scene.format.h);
   const m = scene.masters[slide.master]!;
   const bg = slide.background ?? m.background;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>${masterSvg(m, slide.index + 1)}${slide.nodes.map(nodeSvg).join('')}</svg>`;
+  const nodes = slide.nodes.map((node) => {
+    let markup = nodeSvg(node);
+    if (interactive && node.kind === 'image' && node.alt)
+      markup = `<g role="img" aria-label="${esc(node.alt)}">${markup}</g>`;
+    return interactive && node.revealStep
+      ? `<g data-reveal-step="${node.revealStep}">${markup}</g>`
+      : markup;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>${masterSvg(m, slide.index + 1)}${nodes.join('')}</svg>`;
 }

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DeckMode } from './mode.ts';
 
 export const Usage = z.enum([
   'edit-together',
@@ -9,6 +10,22 @@ export const Usage = z.enum([
   'codex',
 ]);
 export type Usage = z.infer<typeof Usage>;
+
+const Direction = z.string().trim().min(1).max(400);
+export const StyleBoard = z
+  .union([
+    z.boolean(),
+    Direction,
+    z
+      .tuple([Direction, Direction, Direction])
+      .refine(
+        (items) => new Set(items.map((item) => item.toLowerCase())).size === 3,
+        'Choose three distinct directions',
+      ),
+  ])
+  .describe(
+    'Request a comparison of three designs. A string personalises the middle option. Three strings supply your own shortlist.',
+  );
 
 export const Brief = z
   .object({
@@ -47,6 +64,13 @@ export const Brief = z
       .strict()
       .optional(),
     language: z.string().default('en'),
+    mode: DeckMode.optional(),
+    motion: z
+      .boolean()
+      .optional()
+      .describe('Reveal eligible standalone exhibits during live playback'),
+    styleBoard: StyleBoard.optional(),
+    styleChoice: Direction.optional().describe('Selected direction from the style board'),
     tone: z.array(z.string()).default([]),
     brand: z
       .object({

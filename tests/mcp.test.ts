@@ -57,6 +57,8 @@ describe('MCP server', () => {
       expect(init.result.serverInfo.name).toBe('slidecraft');
       expect(init.result.capabilities).toHaveProperty('tools');
       expect(init.result.instructions).toContain('action title');
+      expect(init.result.instructions).toContain('choose text-free illustrations as needed');
+      expect(init.result.instructions).toContain('the whole deck or delegate placement');
       c.notify('notifications/initialized');
 
       const tools = await c.call('tools/list');
@@ -65,6 +67,8 @@ describe('MCP server', () => {
         expect.arrayContaining([
           'guide',
           'new_deck',
+          'cover_options',
+          'style_board',
           'check',
           'preview_slide',
           'build',
@@ -80,13 +84,40 @@ describe('MCP server', () => {
 
       const created = await c.call('tools/call', {
         name: 'new_deck',
-        arguments: { goal: 'The board approves entry into Germany', audience: 'Board' },
+        arguments: {
+          goal: 'The board approves entry into Germany',
+          audience: 'Board',
+          mode: 'advanced',
+          motion: true,
+          styleBoard: true,
+        },
       });
       expect(created.result.isError).toBeFalsy();
+      expect(JSON.parse(created.result.content[0].text).mode).toBe('advanced');
       const deckDir = (await c.call('tools/call', { name: 'list_decks', arguments: {} })).result
         .content[0].text as string;
       const deck = deckDir.split('\n')[0]!;
       expect(existsSync(join(ws, deck, 'brief.yaml'))).toBe(true);
+      expect(readFileSync(join(ws, deck, 'brief.yaml'), 'utf8')).toContain('mode: advanced');
+
+      const styles = await c.call('tools/call', {
+        name: 'style_board',
+        arguments: { deck, select: 3 },
+      });
+      expect(JSON.parse(styles.result.content[0].text).selected).toBe('Bold typography');
+      const templates = await c.call('tools/call', {
+        name: 'suggest_templates',
+        arguments: { deck },
+      });
+      expect(JSON.parse(templates.result.content[0].text)).toMatchObject({
+        mode: 'advanced',
+        motion: true,
+        options: [
+          expect.objectContaining({ theme: 'midnight' }),
+          expect.anything(),
+          expect.anything(),
+        ],
+      });
 
       const shot = await c.call('tools/call', {
         name: 'preview_slide',

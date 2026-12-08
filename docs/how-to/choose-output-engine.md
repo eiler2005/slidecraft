@@ -2,20 +2,19 @@
 
 > **Audience:** anyone deciding what to hand over · **Prerequisites:** none · **Last reviewed:** 2026-10-10
 
-SlideCraft renders one deck spec with interchangeable engines. Pick by **what will happen with the deck**. In the plugin you answer this at checkpoint 1 and SlideCraft recommends the set; you can always override.
+Choose the mode for the authoring treatment and the format for the people who will open the file. PowerPoint and HTML can play the supported reveals. PDF and PNG show the completed slide. An illustrated diagram stays a picture in every output. [Authoring modes](choose-authoring-mode.md)
 
 ## Recommendations
 
 | You will… | Formats | PPTX engine | PDF engine | Why |
 |---|---|---|---|---|
 | **Edit the deck with your team** (default) | pptx, pdf, png | `pptxgenjs` | `native` | Native, editable PowerPoint; vector PDF; no external software |
-| **Send it as a PDF** to a board or client | pptx, pdf | `pptxgenjs` | `pptx-convert` | The PDF is rendered by PowerPoint/LibreOffice itself — exactly what PowerPoint users see |
-| **Present from a browser / share a link** | html, pdf | optional | `html` | One self-contained HTML file; Chrome prints the PDF from the same page |
-| **Tell a story on stage** (dark theme, decor) | html, pptx | `pptxgenjs` | `html` | Browser rendering shows gradients and glow best; PPTX as backup |
+| **Send it as a PDF** to a board or client | pptx, pdf, png | `pptxgenjs` | `pptx-convert` when available, otherwise `native` | Send the finished handout and keep the PowerPoint for edits |
+| **Present live, share a link or enable motion** | pptx, pdf, png, html | `pptxgenjs` | Usually `native`. A web link or an HTML-preferring theme can select Chrome when available | Rehearse in PowerPoint or the self-contained HTML player |
 | **Automate / run in CI** | pptx, pdf, png | `pptxgenjs` | `native` | Deterministic bytes, no external programs |
 | **Work inside Codex** | pptx, pdf | `pptxgenjs` by default | `native` or `pptx-convert` | Same shared themes/components; optional OpenAI skill for authoring and review |
 | **Evaluate the OpenAI adapter locally** | pptx | explicitly `artifact-tool` | optional | Installed proprietary runtime; internal evaluation/testing only, not production, commercial use or benchmarking |
-| **Corporate template** (`.potx`) — M3 | pptx, pdf | `pptxgenjs` + master import | `pptx-convert` | Keeps the brand master (planned) |
+| **Corporate template** (`.potx`) | pptx, pdf | `pptxgenjs` with the imported theme | `pptx-convert` for an Office rendering | Reuse the brand master. [Apply your brand](apply-brand.md) |
 
 ## How to set it
 

@@ -1,8 +1,10 @@
 # Start here
 
-> **Audience:** first-time users — consultants, managers, founders, speakers · **Prerequisites:** an AI assistant that can run commands (Claude Code, Codex, Cursor or similar) and Node 22 · **Last reviewed:** 2026-10-11
+[На русском](start-here.ru.md)
 
-SlideCraft makes the deck with your AI assistant; you make the decisions. A first deck takes about ten minutes of your time.
+> **Audience:** first-time users · **Prerequisites:** an assistant that can run commands and Node ≥ 22.13 · **Last reviewed:** 2026-12-08
+
+Bring the decision, the audience and your sources. In Simple mode your assistant takes care of design choices. In Advanced you can shape the look at each stage.
 
 ## 1. Install it once
 
@@ -24,18 +26,20 @@ One or two sentences are enough. Name the audience and what you need from them. 
 | "Pitch deck" | "Seed pitch for investors: we turn idle truck space into same-day freight; we are raising €2M" |
 | "Slides for my talk" | "A 15-minute conference talk on how our finance team closes the books in a morning instead of five days" |
 
-Add what you have: numbers, a document, last quarter's deck, your company template. The assistant asks for anything else it needs.
+Include numbers, documents or a company template if you have them. Add one sentence about how you will use the deck.
 
-## 3. Approve four checkpoints
+| What you could say | What the assistant does |
+|---|---|
+| “We’ll update the numbers on Tuesday. Choose the template for us.” | **Simple.** Builds with native text, tables, charts and diagrams. |
+| “Give our launch a distinctive visual identity. You can decide which pages to draw.” | **Advanced.** Directs the artwork across the whole deck within that scope. |
+| “Show me three visual styles first. Keep the final deck fully editable.” | **Simple + style board.** Shows the cover and an analytical slide in three looks, then applies the choice to native objects. |
+| “I’ll explain the five handoffs live. Reveal each one as I speak.” | **Either mode + motion.** The handout includes all five. |
 
-| Checkpoint | You see | You decide |
-|---|---|---|
-| **1 · Brief** | Audience, the decision you want, length, and the formats you need (for example PowerPoint for your team, PDF for the board) | "Yes", or correct it |
-| **2 · Template** | Three options, each a contact sheet of real slides: the shape of the argument × the look | Pick A, B or C |
-| **3 · Titles** | The deck as a list of action titles — read them top to bottom and you have the argument | Approve, or rewrite a title |
-| **4 · Review** | The built deck, a partner-style review and what was fixed | Send it, or ask for changes |
+[Compare the modes on one slide](how-to/choose-authoring-mode.md) · [Browse the style board](how-to/style-board.md)
 
-Everything between the checkpoints — writing slides, drawing charts, fitting text, checking sources — happens without you.
+## 3. Decide how much you want to direct
+
+Simple picks a storyline, library theme and native cover for you. The assistant asks when a missing fact or decision would change the deck. In Advanced you can review the brief, compare templates and covers, approve the title chain and inspect the finished slides. You can also say “choose for me” once. If you request visual priority, state whether it covers an element, certain slides or the whole deck. An optional style board adds one design choice in either workflow.
 
 ## 4. Get your files
 
@@ -50,12 +54,12 @@ They land in `slidecraft/<your-deck>/dist/`:
 
 Two ways, and both are fine:
 
-- **Edit the PowerPoint** like any deck. Everything is editable.
+- **Edit the PowerPoint.** Change native text, chart data and tables directly. Replace a drawn diagram as a picture, or update its editable source and regenerate it.
 - **Ask the assistant**: *"Make slide 4 a waterfall from FY25 to FY28"*, *"Shorten the titles on slides 6–8"*, *"Add a slide on risks with owners"*. It edits `deck.yaml` and rebuilds, and the checks run again.
 
 ## Next
 
 - [What you can do with SlideCraft](features.md) — every capability, by job to be done
-- [Example library](examples.md) — six finished decks to start from
+- [Example library](examples.md) — finished decks and source files
 - [Apply your brand](how-to/apply-brand.md) — your template, colours, fonts and logo
 - [Import an existing PowerPoint](how-to/import-pptx.md) — restyle an old deck

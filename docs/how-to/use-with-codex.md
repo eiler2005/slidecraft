@@ -19,7 +19,7 @@ This writes seven skills into `$CODEX_HOME/skills` (default `~/.codex/skills`): 
 codex "Using SlideCraft, make a 5-slide board update that …"
 ```
 
-Codex runs the same seven stages as the Claude Code plugin, sequentially, and stops at the four checkpoints to ask you. PPTX uses the local `artifact-tool` runtime when present (`SLIDECRAFT_IN_CODEX=1`), else the open `pptxgenjs` engine — see [the Codex engine](use-codex-engine.md) for the license note.
+Ask for Simple to get an editable library deck with few questions, or Advanced to direct the visuals. You can give art priority for individual elements, slides or the whole deck. Codex uses the standard `pptxgenjs` exporter. Both modes support a GPT style board and native click reveals. [Authoring modes](choose-authoring-mode.md) · [Style boards](style-board.md) · [Optional evaluation adapter](use-codex-engine.md)
 
 ## Verified
 

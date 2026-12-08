@@ -20,6 +20,10 @@ looks at what was actually rendered and closes the final 5–10 %.
 
 Open **every** image. Facts point you at places to look; they are not the verdict.
 
+For slides with `reveal: on-click`, also rehearse in PowerPoint Slide Show or the HTML player. Check the initial view, the order and completeness of each click group, and the final slide before advancing. Static QA images show the completed slide and cannot verify playback.
+
+For generated artwork, check text-free illustrations for accidental lettering, crops and contrast under live text. On each selected labelled diagram, read the words from the actual PowerPoint, PDF and HTML at presentation size. Trace every connection from tail to arrowhead against the editable source, including branch labels, grouping, and missing or extra links. Check the alt text and notes for the same meaning. On a mismatch, correct the image or restore the native diagram before delivery. Record the treatment that shipped. Raster parity and OCR alone cannot establish semantic accuracy.
+
 ## Checklist (in this order)
 
 1. **Parity.** Red/cyan shapes in the difference image: anything visible at 100 % zoom —

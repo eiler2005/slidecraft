@@ -75,7 +75,7 @@ export interface ImageProvider {
 export function openAiProvider(env = process.env): ImageProvider {
   const key = env.OPENAI_API_KEY;
   const base = (env.OPENAI_BASE_URL ?? 'https://api.openai.com/v1').replace(/\/$/, '');
-  const model = env.SLIDECRAFT_IMAGE_MODEL ?? 'gpt-image-1';
+  const model = env.SLIDECRAFT_IMAGE_MODEL ?? 'chatgpt-image-latest';
   return {
     id: `openai:${model}`,
     async generate(prompt) {

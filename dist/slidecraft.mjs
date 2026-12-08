@@ -327,7 +327,7 @@ var require_BufferList = __commonJS({
         this.head = this.tail = null;
         this.length = 0;
       };
-      BufferList.prototype.join = function join34(s2) {
+      BufferList.prototype.join = function join35(s2) {
         if (this.length === 0) return "";
         var p = this.head;
         var ret = "" + p.data;
@@ -2302,8 +2302,8 @@ var require_lib2 = __commonJS({
         return this;
       }
       var p = this.constructor;
-      return this.then(resolve29, reject2);
-      function resolve29(value) {
+      return this.then(resolve30, reject2);
+      function resolve30(value) {
         function yes() {
           return value;
         }
@@ -2456,8 +2456,8 @@ var require_lib2 = __commonJS({
       }
       return out;
     }
-    Promise2.resolve = resolve28;
-    function resolve28(value) {
+    Promise2.resolve = resolve29;
+    function resolve29(value) {
       if (value instanceof this) {
         return value;
       }
@@ -2992,10 +2992,10 @@ var require_utils = __commonJS({
           if (typeof Blob.prototype.arrayBuffer !== "undefined") {
             return data.arrayBuffer();
           } else if (typeof FileReader !== "undefined") {
-            return new external.Promise(function(resolve28, reject) {
+            return new external.Promise(function(resolve29, reject) {
               var reader = new FileReader();
               reader.onload = function(e) {
-                resolve28(e.target.result);
+                resolve29(e.target.result);
               };
               reader.onerror = function(e) {
                 reject(e.target.error);
@@ -3554,7 +3554,7 @@ var require_StreamHelper = __commonJS({
       }
     }
     function accumulate(helper, updateCallback) {
-      return new external.Promise(function(resolve28, reject) {
+      return new external.Promise(function(resolve29, reject) {
         var dataArray = [];
         var chunkType = helper._internalType, resultType = helper._outputType, mimeType = helper._mimeType;
         helper.on("data", function(data, meta3) {
@@ -3568,7 +3568,7 @@ var require_StreamHelper = __commonJS({
         }).on("end", function() {
           try {
             var result = transformZipOutput(resultType, concat2(chunkType, dataArray), mimeType);
-            resolve28(result);
+            resolve29(result);
           } catch (e) {
             reject(e);
           }
@@ -9681,7 +9681,7 @@ var require_load = __commonJS({
     var Crc32Probe = require_Crc32Probe();
     var nodejsUtils = require_nodejsUtils();
     function checkEntryCRC32(zipEntry) {
-      return new external.Promise(function(resolve28, reject) {
+      return new external.Promise(function(resolve29, reject) {
         var worker = zipEntry.decompressed.getContentWorker().pipe(new Crc32Probe());
         worker.on("error", function(e) {
           reject(e);
@@ -9689,7 +9689,7 @@ var require_load = __commonJS({
           if (worker.streamInfo.crc32 !== zipEntry.decompressed.crc32) {
             reject(new Error("Corrupted zip : CRC32 mismatch"));
           } else {
-            resolve28();
+            resolve29();
           }
         }).resume();
       });
@@ -10392,9 +10392,9 @@ var require_clone = __commonJS({
           } else if (_instanceof2(parent2, nativeSet)) {
             child2 = new nativeSet();
           } else if (_instanceof2(parent2, nativePromise)) {
-            child2 = new nativePromise(function(resolve28, reject) {
+            child2 = new nativePromise(function(resolve29, reject) {
               parent2.then(function(value) {
-                resolve28(_clone(value, depth2 - 1));
+                resolve29(_clone(value, depth2 - 1));
               }, function(err) {
                 reject(_clone(err, depth2 - 1));
               });
@@ -144154,11 +144154,11 @@ import { join as join4 } from "node:path";
 var import_jszip = __toESM(require_lib3());
 function __awaiter(thisArg, _arguments, P3, generator) {
   function adopt(value) {
-    return value instanceof P3 ? value : new P3(function(resolve28) {
-      resolve28(value);
+    return value instanceof P3 ? value : new P3(function(resolve29) {
+      resolve29(value);
     });
   }
-  return new (P3 || (P3 = Promise))(function(resolve28, reject) {
+  return new (P3 || (P3 = Promise))(function(resolve29, reject) {
     function fulfilled(value) {
       try {
         step(generator.next(value));
@@ -144174,7 +144174,7 @@ function __awaiter(thisArg, _arguments, P3, generator) {
       }
     }
     function step(result) {
-      result.done ? resolve28(result.value) : adopt(result.value).then(fulfilled, rejected);
+      result.done ? resolve29(result.value) : adopt(result.value).then(fulfilled, rejected);
     }
     step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
@@ -146335,7 +146335,7 @@ var Slide = class {
 function createExcelWorksheet(chartObject, zip) {
   return __awaiter(this, void 0, void 0, function* () {
     const data = chartObject.data;
-    return yield new Promise((resolve28, reject) => {
+    return yield new Promise((resolve29, reject) => {
       var _a3, _b;
       const zipExcel = new import_jszip.default();
       const intBubbleCols = (data.length - 1) * 2 + 1;
@@ -146545,7 +146545,7 @@ function createExcelWorksheet(chartObject, zip) {
         zip.file(`ppt/embeddings/Microsoft_Excel_Worksheet${chartObject.globalId}.xlsx`, content, { base64: true });
         zip.file("ppt/charts/_rels/" + chartObject.fileName + ".rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/package" Target="../embeddings/Microsoft_Excel_Worksheet${chartObject.globalId}.xlsx"/></Relationships>`);
         zip.file(`ppt/charts/${chartObject.fileName}`, makeXmlCharts(chartObject));
-        resolve28("");
+        resolve29("");
       }).catch((strErr) => {
         reject(strErr);
       });
@@ -147750,7 +147750,7 @@ ${String(ex)}`);
         }
       }
       if (isNode && https && rel.path.startsWith("http")) {
-        return yield new Promise((resolve28, reject) => {
+        return yield new Promise((resolve29, reject) => {
           https.get(rel.path, (res) => {
             let raw = "";
             res.setEncoding("binary");
@@ -147758,7 +147758,7 @@ ${String(ex)}`);
             res.on("end", () => {
               rel.data = Buffer.from(raw, "binary").toString("base64");
               candidateRels.filter((dupe) => dupe.isDuplicate && dupe.path === rel.path).forEach((dupe) => dupe.data = rel.data);
-              resolve28("done");
+              resolve29("done");
             });
             res.on("error", () => {
               rel.data = IMG_BROKEN;
@@ -147768,7 +147768,7 @@ ${String(ex)}`);
           });
         });
       }
-      return yield new Promise((resolve28, reject) => {
+      return yield new Promise((resolve29, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.onload = () => {
           const reader = new FileReader();
@@ -147776,9 +147776,9 @@ ${String(ex)}`);
             rel.data = reader.result;
             candidateRels.filter((dupe) => dupe.isDuplicate && dupe.path === rel.path).forEach((dupe) => dupe.data = rel.data);
             if (!rel.isSvgPng) {
-              resolve28("done");
+              resolve29("done");
             } else {
-              createSvgPngPreview(rel).then(() => resolve28("done")).catch(reject);
+              createSvgPngPreview(rel).then(() => resolve29("done")).catch(reject);
             }
           };
           reader.readAsDataURL(xhr.response);
@@ -147810,30 +147810,30 @@ ${String(ex)}`);
 }
 function createSvgPngPreview(rel) {
   return __awaiter(this, void 0, void 0, function* () {
-    return yield new Promise((resolve28, reject) => {
-      const image = new Image();
-      image.onload = () => {
-        if (image.width + image.height === 0) {
-          image.onerror("h/w=0");
+    return yield new Promise((resolve29, reject) => {
+      const image2 = new Image();
+      image2.onload = () => {
+        if (image2.width + image2.height === 0) {
+          image2.onerror("h/w=0");
         }
         let canvas = document.createElement("CANVAS");
         const ctx = canvas.getContext("2d");
-        canvas.width = image.width;
-        canvas.height = image.height;
-        ctx.drawImage(image, 0, 0);
+        canvas.width = image2.width;
+        canvas.height = image2.height;
+        ctx.drawImage(image2, 0, 0);
         try {
           rel.data = canvas.toDataURL(rel.type);
-          resolve28("done");
+          resolve29("done");
         } catch (ex) {
-          image.onerror(ex.toString());
+          image2.onerror(ex.toString());
         }
         canvas = null;
       };
-      image.onerror = () => {
+      image2.onerror = () => {
         rel.data = IMG_BROKEN;
         reject(new Error(`ERROR! Unable to load image (image.onerror): ${rel.path}`));
       };
-      image.src = typeof rel.data === "string" ? rel.data : IMG_BROKEN;
+      image2.src = typeof rel.data === "string" ? rel.data : IMG_BROKEN;
     });
   });
 }
@@ -164812,6 +164812,49 @@ async function verifyPptx(path2, scene) {
   return { diagnostics: out, checked };
 }
 
+// src/backends/pptx-reveal.ts
+function addClickReveals(xml2, slide) {
+  if (!slide.nodes.some((node2) => node2.revealStep)) return xml2;
+  const tree = /<p:spTree>([\s\S]*?)<\/p:spTree>/.exec(xml2)?.[1] ?? "";
+  const shapes2 = [...tree.matchAll(/<p:cNvPr\b[^>]*\sid="(\d+)"[^>]*>/g)].slice(1);
+  const groups = /* @__PURE__ */ new Map();
+  const textTargets = [];
+  slide.nodes.forEach((node2, i) => {
+    const { revealStep } = node2;
+    if (!revealStep) return;
+    const shape = shapes2[i]?.[1];
+    const name = node2.kind === "text" ? shapeName(node2, slide.id) : void 0;
+    if (!shape || name && !shapes2[i][0].includes(` name="${name}"`))
+      throw new Error(`Missing PowerPoint reveal target on slide ${slide.id}`);
+    if (node2.kind === "text") textTargets.push(shape);
+    const group = groups.get(revealStep) ?? [];
+    group.push(shape);
+    groups.set(revealStep, group);
+  });
+  let id = 2;
+  const par = (children2, delay) => `<p:par><p:cTn id="${++id}" fill="hold"><p:stCondLst><p:cond delay="${delay}"/></p:stCondLst><p:childTnLst>${children2()}</p:childTnLst></p:cTn></p:par>`;
+  const sequence2 = [...groups.keys()].sort((a, b) => a - b).map(
+    (step) => par(
+      () => par(
+        () => groups.get(step).map((spid, n) => {
+          const target = `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>`;
+          const type = n === 0 ? "clickEffect" : "withEffect";
+          return `<p:par><p:cTn id="${++id}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="${type}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="${++id}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>${target}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set><p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="${++id}" dur="220"/>${target}</p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par>`;
+        }).join(""),
+        0
+      ),
+      "indefinite"
+    )
+  ).join("");
+  const timing = '<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>' + sequence2 + '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>' + (textTargets.length ? `<p:bldLst>${textTargets.map((spid) => `<p:bldP spid="${spid}" grpId="0"/>`).join("")}</p:bldLst>` : "") + "</p:timing>";
+  const bodyEnd = xml2.indexOf("</p:spTree>");
+  const at = xml2.indexOf("<p:extLst", bodyEnd);
+  const end = at < 0 ? xml2.lastIndexOf("</p:sld>") : at;
+  if (bodyEnd < 0 || end < 0 || xml2.includes("<p:timing"))
+    throw new Error(`Cannot write timing on slide ${slide.id}`);
+  return xml2.slice(0, end) + timing + xml2.slice(end);
+}
+
 // src/backends/pptx-template.ts
 var import_jszip3 = __toESM(require_lib3(), 1);
 import { posix as posix2 } from "node:path";
@@ -166124,12 +166167,18 @@ function masterSvg(m, slideNo) {
   }
   return out;
 }
-function slideSvg(scene, slide) {
+function slideSvg(scene, slide, interactive = false) {
   const W = px(scene.format.w);
   const H = px(scene.format.h);
   const m = scene.masters[slide.master];
   const bg = slide.background ?? m.background;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>${masterSvg(m, slide.index + 1)}${slide.nodes.map(nodeSvg).join("")}</svg>`;
+  const nodes = slide.nodes.map((node2) => {
+    let markup = nodeSvg(node2);
+    if (interactive && node2.kind === "image" && node2.alt)
+      markup = `<g role="img" aria-label="${esc(node2.alt)}">${markup}</g>`;
+    return interactive && node2.revealStep ? `<g data-reveal-step="${node2.revealStep}">${markup}</g>` : markup;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>${masterSvg(m, slide.index + 1)}${nodes.join("")}</svg>`;
 }
 
 // src/backends/resvg.ts
@@ -166842,6 +166891,7 @@ async function normalizeZip(buf, epoch, opts = {}) {
       const slideIndex = Number(/slide(\d+)\.xml$/.exec(name)?.[1]) - 1;
       const sourceSlide = opts.scene?.slides[slideIndex];
       if (sourceSlide) {
+        if (opts.clickReveals) xml2 = addClickReveals(xml2, sourceSlide);
         const kerned = new Set(
           sourceSlide.nodes.filter((n) => n.kind === "text" && n.style.kerning === true).map((n) => shapeName(n, sourceSlide.id))
         );
@@ -166908,10 +166958,11 @@ async function renderPptx(scene, epoch) {
       readFileSync7(scene.template.path),
       scene.template.footer ? { footer: scene.template.footer } : {}
     )).buf;
-    return normalizeZip(raw, epoch, { scene });
+    return normalizeZip(raw, epoch, { scene, clickReveals: true });
   }
   return normalizeZip(raw, epoch, {
     scene,
+    clickReveals: true,
     ...scene.officeTheme ? { officeTheme: scene.officeTheme } : {}
   });
 }
@@ -167498,7 +167549,10 @@ var artifactToolEngine = {
       diagnostics: [],
       limitations: [
         "Built with the proprietary Codex artifact-tool runtime (internal evaluation and testing only).",
-        "Decor, footer, logo and the slide-number field sit on slide layouts; chart plot areas are pinned to SlideCraft geometry."
+        "Decor, footer, logo and the slide-number field sit on slide layouts; chart plot areas are pinned to SlideCraft geometry.",
+        ...scene.slides.some((s2) => s2.nodes.some((n) => n.revealStep)) ? [
+          "Click reveals are static in this export. Use pptxgenjs for editable PowerPoint motion."
+        ] : []
       ]
     };
   }
@@ -167583,6 +167637,11 @@ html,body{margin:0;padding:0;background:#0d0f12;color:#e8eaed;font-family:"Liber
 .js .deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 .js .slide{display:none;margin:0;box-shadow:0 10px 60px rgba(0,0,0,.55)}
 .js .slide.active{display:block}
+@media screen{
+  .js [data-reveal-step]{transition:opacity 220ms ease}
+  .js .reveal-pending{opacity:0;visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){.js [data-reveal-step]{transition:none}}
 .js .chrome{display:flex}
 .js .notes{display:block}
 .chrome{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#aab0b8;background:linear-gradient(transparent,rgba(0,0,0,.55));transition:opacity .25s;pointer-events:none}
@@ -167609,21 +167668,32 @@ html,body{margin:0;padding:0;background:#0d0f12;color:#e8eaed;font-family:"Liber
 var SCRIPT = `
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var n=slides.length, cur=0, counter=document.getElementById('counter');
+  var builds=slides.map(function(s){return [].slice.call(s.querySelectorAll('[data-reveal-step]'));});
+  var totals=builds.map(function(b){return b.reduce(function(max,el){return Math.max(max,Number(el.dataset.revealStep));},0);});
+  var n=slides.length, cur=0, step=0, counter=document.getElementById('counter');
   function clamp(i){return Math.max(0,Math.min(n-1,i));}
-  function show(i,fromHash){
+  function showStep(value){
+    step=value;
+    builds[cur].forEach(function(el){
+      el.classList.toggle('reveal-pending',Number(el.dataset.revealStep)>step);
+    });
+    if(counter)counter.textContent=(cur+1)+' / '+n+(totals[cur]?' \xB7 '+step+' / '+totals[cur]:'');
+  }
+  function show(i,fromHash,completed){
     cur=clamp(i);
     slides.forEach(function(s,k){
       var on=k===cur;
       s.classList.toggle('active',on);
       if(on){s.removeAttribute('aria-hidden');}else{s.setAttribute('aria-hidden','true');}
     });
-    if(counter)counter.textContent=(cur+1)+' / '+n;
+    showStep(completed?totals[cur]:0);
     if(!fromHash){
       try{history.replaceState(null,'','#'+(cur+1));}catch(e){location.hash='#'+(cur+1);}
     }
     document.title=slides[cur].getAttribute('aria-label')+' \\u00b7 '+baseTitle;
   }
+  function next(){if(step<totals[cur])showStep(step+1);else if(cur<n-1)show(cur+1);}
+  function prev(){if(step>0)showStep(step-1);else if(cur>0)show(cur-1,false,true);}
   var baseTitle=document.title;
   function fromHash(){
     var m=/^#(\\d+)$/.exec(location.hash);
@@ -167636,24 +167706,25 @@ var SCRIPT = `
     else if(d.documentElement.requestFullscreen){d.documentElement.requestFullscreen().catch(function(){});}
   }
   document.addEventListener('keydown',function(e){
-    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;
     var k=e.key;
-    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1);}
-    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    if((k===' '||k==='Enter')&&e.target.closest&&e.target.closest('button,a'))return;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
     else if(k==='Home'){e.preventDefault();show(0);}
     else if(k==='End'){e.preventDefault();show(n-1);}
     else if(k==='n'||k==='N'){toggleNotes();}
     else if(k==='f'||k==='F'){toggleFull();}
   });
   window.addEventListener('hashchange',fromHash);
-  [['prev',function(){show(cur-1);}],['next',function(){show(cur+1);}],['notes',toggleNotes],['full',toggleFull]].forEach(function(p){
+  [['prev',prev],['next',next],['notes',toggleNotes],['full',toggleFull]].forEach(function(p){
     var b=document.getElementById('btn-'+p[0]);if(b)b.addEventListener('click',function(e){p[1]();b.blur();});
   });
   var sx=null;
   document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
   document.addEventListener('touchend',function(e){
     if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
-    if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));
+    if(Math.abs(dx)>40)(dx<0?next:prev)();
   },{passive:true});
   var idle;
   function wake(){document.documentElement.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){document.documentElement.classList.add('idle');},3000);}
@@ -167667,7 +167738,7 @@ function buildHtml(scene) {
   const sections = scene.slides.map((s2, i) => {
     const label5 = `Slide ${i + 1}: ${s2.title}`;
     const notes = s2.notes?.trim();
-    return `<section class="slide${i === 0 ? " active" : ""}" id="slide-${i + 1}" aria-label="${esc(label5)}" data-slide="${i + 1}">${slideSvg(scene, s2)}<div class="notes" role="note" aria-label="Presenter notes"${notes ? "" : " data-empty"}>${notes ? esc(notes) : ""}</div></section>`;
+    return `<section class="slide${i === 0 ? " active" : ""}" id="slide-${i + 1}" aria-label="${esc(label5)}" data-slide="${i + 1}">${slideSvg(scene, s2, true)}<div class="notes" role="note" aria-label="Presenter notes"${notes ? "" : " data-empty"}>${notes ? esc(notes) : ""}</div></section>`;
   });
   const body = sections.join("\n");
   const css = fontFaceCss(body);
@@ -167688,7 +167759,7 @@ ${css}:root{--ar:${(w / h).toFixed(5)}}${STYLE.replaceAll("var(--pw)", `${w}in`)
 ${body}
 </main>
 <div class="chrome" role="toolbar" aria-label="Slide controls">
-<div class="grp"><button id="btn-prev" type="button" aria-label="Previous slide">&#8592;</button><button id="btn-next" type="button" aria-label="Next slide">&#8594;</button><span id="counter" aria-live="polite">1 / ${scene.slides.length}</span></div>
+<div class="grp"><button id="btn-prev" type="button" aria-label="Previous step or slide">&#8592;</button><button id="btn-next" type="button" aria-label="Next step or slide">&#8594;</button><span id="counter" aria-live="polite">1 / ${scene.slides.length}</span></div>
 <span class="hint">&#8592; &#8594; navigate &middot; N notes &middot; F fullscreen</span>
 <div class="grp"><button id="btn-notes" type="button" aria-label="Toggle presenter notes">N</button><button id="btn-full" type="button" aria-label="Toggle fullscreen">F</button></div>
 </div>
@@ -167820,7 +167891,7 @@ function containerChromeArgs() {
   return [...process.getuid?.() === 0 ? ["--no-sandbox"] : [], "--disable-dev-shm-usage"];
 }
 function runChrome(bin, args, timeoutMs, pdfPath) {
-  return new Promise((resolve28, reject) => {
+  return new Promise((resolve29, reject) => {
     const child2 = spawn(bin, args, { stdio: ["ignore", "pipe", "pipe"] });
     let stderr = "";
     let done = false;
@@ -167830,7 +167901,7 @@ function runChrome(bin, args, timeoutMs, pdfPath) {
       done = true;
       clearInterval(poll);
       clearTimeout(timer);
-      const settle2 = () => err ? reject(err) : resolve28({ stderr });
+      const settle2 = () => err ? reject(err) : resolve29({ stderr });
       if (child2.exitCode !== null) return settle2();
       const force = setTimeout(() => child2.kill("SIGKILL"), 3e3);
       child2.once("exit", () => {
@@ -175318,16 +175389,16 @@ var PNGImage = class {
       return;
     }
     const {
-      image,
+      image: image2,
       height,
       width
     } = this;
-    const hasAlphaChannel = image.hasAlphaChannel;
-    const isInterlaced = image.interlaceMethod === 1;
+    const hasAlphaChannel = image2.hasAlphaChannel;
+    const isInterlaced = image2.interlaceMethod === 1;
     const obj2 = this.obj = document2.ref({
       Type: "XObject",
       Subtype: "Image",
-      BitsPerComponent: hasAlphaChannel ? 8 : image.bits,
+      BitsPerComponent: hasAlphaChannel ? 8 : image2.bits,
       Width: width,
       Height: height,
       Filter: "FlateDecode"
@@ -175335,33 +175406,33 @@ var PNGImage = class {
     if (!hasAlphaChannel) {
       const params = document2.ref({
         Predictor: isInterlaced ? 1 : 15,
-        Colors: image.colors,
-        BitsPerComponent: image.bits,
+        Colors: image2.colors,
+        BitsPerComponent: image2.bits,
         Columns: width
       });
       obj2.data["DecodeParms"] = params;
       params.end();
     }
-    if (image.palette.length === 0) {
-      obj2.data["ColorSpace"] = image.colorSpace;
+    if (image2.palette.length === 0) {
+      obj2.data["ColorSpace"] = image2.colorSpace;
     } else {
       const palette = document2.ref();
-      palette.end(new Uint8Array(image.palette));
-      obj2.data["ColorSpace"] = ["Indexed", "DeviceRGB", image.palette.length / 3 - 1, palette];
+      palette.end(new Uint8Array(image2.palette));
+      obj2.data["ColorSpace"] = ["Indexed", "DeviceRGB", image2.palette.length / 3 - 1, palette];
     }
-    if (image.transparency.grayscale != null) {
-      const val = image.transparency.grayscale;
+    if (image2.transparency.grayscale != null) {
+      const val = image2.transparency.grayscale;
       obj2.data["Mask"] = [val, val];
-    } else if (image.transparency.rgb) {
+    } else if (image2.transparency.rgb) {
       const {
         rgb
-      } = image.transparency;
+      } = image2.transparency;
       const mask = [];
       for (let x2 of rgb) {
         mask.push(x2, x2);
       }
       obj2.data["Mask"] = mask;
-    } else if (image.transparency.indexed) {
+    } else if (image2.transparency.indexed) {
       return this.loadIndexedAlphaChannel();
     } else if (hasAlphaChannel) {
       return this.splitAlphaChannel();
@@ -175469,7 +175540,7 @@ var ImagesMixin = {
     this._imageCount = 0;
   },
   image(src, x2, y, options = {}) {
-    let bh, bp, bw, image, ip, left, left1, originX, originY;
+    let bh, bp, bw, image2, ip, left, left1, originX, originY;
     if (typeof x2 === "object") {
       options = x2;
       x2 = null;
@@ -175479,26 +175550,26 @@ var ImagesMixin = {
     x2 = (left = x2 != null ? x2 : options.x) != null ? left : this.x;
     y = (left1 = y != null ? y : options.y) != null ? left1 : this.y;
     if (typeof src === "string") {
-      image = this._imageRegistry[src];
+      image2 = this._imageRegistry[src];
     }
-    if (!image) {
+    if (!image2) {
       if (src.width && src.height) {
-        image = src;
+        image2 = src;
       } else {
-        image = this.openImage(src);
+        image2 = this.openImage(src);
       }
     }
-    if (!image.obj) {
-      image.embed(this);
+    if (!image2.obj) {
+      image2.embed(this);
     }
-    if (this.page.xobjects[image.label] == null) {
-      this.page.xobjects[image.label] = image.obj;
+    if (this.page.xobjects[image2.label] == null) {
+      this.page.xobjects[image2.label] = image2.obj;
     }
     let {
       width,
       height
-    } = image;
-    if (!ignoreOrientation && image.orientation > 4) {
+    } = image2;
+    if (!ignoreOrientation && image2.orientation > 4) {
       [width, height] = [height, width];
     }
     let w = options.width || width;
@@ -175555,7 +175626,7 @@ var ImagesMixin = {
     let hTransform = h;
     let wTransform = w;
     if (!ignoreOrientation) {
-      switch (image.orientation) {
+      switch (image2.orientation) {
         default:
         case 1:
           hTransform = -h;
@@ -175635,22 +175706,22 @@ var ImagesMixin = {
       });
     }
     this.transform(wTransform, 0, 0, hTransform, xTransform, yTransform);
-    this.addContent(`/${image.label} Do`);
+    this.addContent(`/${image2.label} Do`);
     this.restore();
     return this;
   },
   openImage(src) {
-    let image;
+    let image2;
     if (typeof src === "string") {
-      image = this._imageRegistry[src];
+      image2 = this._imageRegistry[src];
     }
-    if (!image) {
-      image = PDFImage.open(src, `I${++this._imageCount}`);
+    if (!image2) {
+      image2 = PDFImage.open(src, `I${++this._imageCount}`);
       if (typeof src === "string") {
-        this._imageRegistry[src] = image;
+        this._imageRegistry[src] = image2;
       }
     }
-    return image;
+    return image2;
   }
 };
 var PDFAnnotationReference = class {
@@ -181880,9 +181951,9 @@ In Codex: "Using SlideCraft, make a deck that \u2026"`
 }
 
 // src/cli/commands.ts
-var import_yaml5 = __toESM(require_dist(), 1);
 import { existsSync as existsSync18, mkdirSync as mkdirSync16, readFileSync as readFileSync25, writeFileSync as writeFileSync13 } from "node:fs";
 import { dirname as dirname7, join as join21, relative as relative6, resolve as resolve16 } from "node:path";
+var import_yaml5 = __toESM(require_dist(), 1);
 
 // node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -186951,7 +187022,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve28) {
+function isRecursive(inst, stack, resolve29) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -186961,7 +187032,7 @@ function isRecursive(inst, stack, resolve28) {
   let result = NONE;
   const check2 = (child2) => {
     if (result !== PROVEN && child2?._zod) {
-      const answer = isRecursive(child2, stack, resolve28);
+      const answer = isRecursive(child2, stack, resolve29);
       if (answer > result)
         result = answer;
     }
@@ -186972,7 +187043,7 @@ function isRecursive(inst, stack, resolve28) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child2 = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve28) : NONE;
+      const child2 = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve29) : NONE;
       if (child2 > answer)
         answer = child2;
     }
@@ -187036,7 +187107,7 @@ function isRecursive(inst, stack, resolve28) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve28 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve29 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -201641,13 +201712,13 @@ function chromeArgs(tmp) {
   ];
 }
 function dumpDom(bin, args, timeoutMs = 6e4) {
-  return new Promise((resolve28, reject) => {
+  return new Promise((resolve29, reject) => {
     const child2 = spawn2(bin, args, { stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
     const done = (err) => {
       clearTimeout(timer);
       if (child2.exitCode === null) child2.kill("SIGKILL");
-      err ? reject(err) : resolve28(out);
+      err ? reject(err) : resolve29(out);
     };
     child2.stdout.on("data", (d) => {
       out += d.toString();
@@ -205725,6 +205796,11 @@ function createContext(init) {
     ptr,
     language: init.language ?? "en",
     t: (key) => label(init.language, key),
+    reveal(step, compose) {
+      const start = nodes.length;
+      compose();
+      if (step > 0) for (const node2 of nodes.slice(start)) node2.revealStep ??= step;
+    },
     paragraphs(items, opts = {}) {
       return items.map((t, i) => {
         const p = para(t, opts.bullet ? { bullet: true } : {});
@@ -206125,6 +206201,15 @@ var composition = {
           );
         return;
       }
+      const standalone = parsed2.data.reveal === "on-click" ? "reveal" : parsed2.data.coordinateSpace === "page" ? "coordinateSpace" : void 0;
+      if (standalone) {
+        ctx.issue(
+          diag("SC-SPEC-002", `${standalone} requires a standalone exhibit`, {
+            pointer: `${pointer}/content/${standalone}`
+          })
+        );
+        return;
+      }
       const b = part2.box, parent = ctx.body;
       const body = {
         x: parent.x + b.x * parent.w,
@@ -206499,9 +206584,23 @@ var dataTable = {
   }
 };
 
+// src/spec/mode.ts
+var MODES = ["simple", "advanced"];
+var DeckMode = external_exports.enum([...MODES, "fast", "animated", "art"]).describe(
+  "Simple uses editable library layouts. Advanced adds art direction. Older fast, animated and art values are accepted."
+);
+function authoringSettings(input2) {
+  const mode = input2.mode === "advanced" || input2.mode === "art" ? "advanced" : "simple";
+  return { mode, motion: input2.motion ?? input2.mode === "animated" };
+}
+var Reveal = external_exports.enum(["on-click", "none"]);
+
 // src/layouts/evidence-chain.ts
 var Result = external_exports.enum(["pass", "partial", "fail", "unknown"]);
 var schema13 = external_exports.object({
+  reveal: Reveal.optional().describe(
+    "Reveal the checks and then the conclusion, or show everything"
+  ),
   steps: external_exports.array(
     external_exports.object({
       check: external_exports.string().max(40).describe("What was checked"),
@@ -206593,105 +206692,115 @@ var evidenceChain = {
     const n = c.steps.length;
     const cards = cols(area, Array(n).fill(1), 0.36);
     c.steps.forEach((s2, i) => {
-      const b = cards[i];
-      ctx.rect(b, { fill: colors.surface, radius: 0.06, role: "card" });
-      ctx.text(
-        String(i + 1).padStart(2, "0"),
-        { x: b.x + 0.2, y: b.y + 0.18, w: 0.6, h: 0.32 },
-        {
-          size: "small",
+      ctx.reveal(c.reveal === "on-click" ? i : 0, () => {
+        const b = cards[i];
+        ctx.rect(b, { fill: colors.surface, radius: 0.06, role: "card" });
+        ctx.text(
+          String(i + 1).padStart(2, "0"),
+          { x: b.x + 0.2, y: b.y + 0.18, w: 0.6, h: 0.32 },
+          {
+            size: "small",
+            bold: true,
+            color: colors.accent,
+            maxLines: 1,
+            fixed: true
+          }
+        );
+        const pill2 = { x: b.x + b.w - 1.32, y: b.y + 0.16, w: 1.14, h: 0.32 };
+        ctx.rect(pill2, {
+          fill: fill[s2.result],
+          radius: 0.16,
+          ...s2.result === "unknown" ? { stroke: { color: colors.muted, width: 0.75, dash: "dash" } } : {},
+          role: "result"
+        });
+        ctx.text(words[s2.result], pill2, {
+          size: theme.type.small - 1,
           bold: true,
-          color: colors.accent,
+          color: onColor(fill[s2.result]),
+          align: "center",
+          valign: "middle",
           maxLines: 1,
           fixed: true
+        });
+        ctx.text(
+          s2.check,
+          { x: b.x + 0.2, y: b.y + 0.62, w: b.w - 0.4, h: 0.6 },
+          {
+            size: "body",
+            bold: true,
+            maxLines: 2,
+            field: `steps/${i}/check`
+          }
+        );
+        ctx.text(
+          s2.finding,
+          { x: b.x + 0.2, y: b.y + 1.28, w: b.w - 0.4, h: b.h - 1.28 - 0.62 },
+          {
+            size: "small",
+            field: `steps/${i}/finding`
+          }
+        );
+        ctx.line(b.x + 0.2, b.y + b.h - 0.56, b.x + b.w - 0.2, b.y + b.h - 0.56, {
+          color: colors.rule,
+          width: 0.5
+        });
+        ctx.text(
+          s2.source,
+          { x: b.x + 0.2, y: b.y + b.h - 0.5, w: b.w - 0.4, h: 0.4 },
+          {
+            size: "small",
+            italic: true,
+            color: colors.muted,
+            maxLines: 2,
+            field: `steps/${i}/source`
+          }
+        );
+        if (i < n - 1) {
+          const ax = b.x + b.w + 0.06;
+          const ay = b.y + b.h / 2;
+          ctx.reveal(
+            c.reveal === "on-click" ? i + 1 : 0,
+            () => ctx.polygon(
+              [
+                [ax, ay - 0.12],
+                [ax + 0.22, ay],
+                [ax, ay + 0.12]
+              ],
+              { fill: colors.muted, role: "arrow" }
+            )
+          );
         }
+      });
+    });
+    ctx.reveal(c.reveal === "on-click" ? n : 0, () => {
+      const by = area.y + area.h + 0.3;
+      ctx.rect(
+        { x: body.x, y: by, w: body.w, h: 0.8 },
+        { fill: colors.accent, role: "conclusion" }
       );
-      const pill2 = { x: b.x + b.w - 1.32, y: b.y + 0.16, w: 1.14, h: 0.32 };
-      ctx.rect(pill2, {
-        fill: fill[s2.result],
-        radius: 0.16,
-        ...s2.result === "unknown" ? { stroke: { color: colors.muted, width: 0.75, dash: "dash" } } : {},
-        role: "result"
-      });
-      ctx.text(words[s2.result], pill2, {
-        size: theme.type.small - 1,
-        bold: true,
-        color: onColor(fill[s2.result]),
-        align: "center",
-        valign: "middle",
-        maxLines: 1,
-        fixed: true
-      });
       ctx.text(
-        s2.check,
-        { x: b.x + 0.2, y: b.y + 0.62, w: b.w - 0.4, h: 0.6 },
+        [{ runs: [{ text: "Therefore: ", bold: true }, { text: c.conclusion }] }],
+        { x: body.x + 0.3, y: by, w: body.w - 0.6, h: 0.8 },
         {
           size: "body",
-          bold: true,
+          color: colors.accentText,
+          valign: "middle",
           maxLines: 2,
-          field: `steps/${i}/check`
+          field: "conclusion"
         }
       );
-      ctx.text(
-        s2.finding,
-        { x: b.x + 0.2, y: b.y + 1.28, w: b.w - 0.4, h: b.h - 1.28 - 0.62 },
-        {
-          size: "small",
-          field: `steps/${i}/finding`
-        }
-      );
-      ctx.line(b.x + 0.2, b.y + b.h - 0.56, b.x + b.w - 0.2, b.y + b.h - 0.56, {
-        color: colors.rule,
-        width: 0.5
-      });
-      ctx.text(
-        s2.source,
-        { x: b.x + 0.2, y: b.y + b.h - 0.5, w: b.w - 0.4, h: 0.4 },
-        {
-          size: "small",
-          italic: true,
-          color: colors.muted,
-          maxLines: 2,
-          field: `steps/${i}/source`
-        }
-      );
-      if (i < n - 1) {
-        const ax = b.x + b.w + 0.06;
-        const ay = b.y + b.h / 2;
-        ctx.polygon(
-          [
-            [ax, ay - 0.12],
-            [ax + 0.22, ay],
-            [ax, ay + 0.12]
-          ],
-          { fill: colors.muted, role: "arrow" }
+      if (c.exception)
+        ctx.text(
+          [{ runs: [{ text: "Unless: ", bold: true }, { text: c.exception }] }],
+          { x: body.x, y: by + 0.88, w: body.w, h: 0.32 },
+          {
+            size: "small",
+            color: colors.muted,
+            maxLines: 1,
+            field: "exception"
+          }
         );
-      }
     });
-    const by = area.y + area.h + 0.3;
-    ctx.rect({ x: body.x, y: by, w: body.w, h: 0.8 }, { fill: colors.accent, role: "conclusion" });
-    ctx.text(
-      [{ runs: [{ text: "Therefore: ", bold: true }, { text: c.conclusion }] }],
-      { x: body.x + 0.3, y: by, w: body.w - 0.6, h: 0.8 },
-      {
-        size: "body",
-        color: colors.accentText,
-        valign: "middle",
-        maxLines: 2,
-        field: "conclusion"
-      }
-    );
-    if (c.exception)
-      ctx.text(
-        [{ runs: [{ text: "Unless: ", bold: true }, { text: c.exception }] }],
-        { x: body.x, y: by + 0.88, w: body.w, h: 0.32 },
-        {
-          size: "small",
-          color: colors.muted,
-          maxLines: 1,
-          field: "exception"
-        }
-      );
   }
 };
 
@@ -210029,16 +210138,29 @@ var line2 = external_exports.object({
   width: external_exports.number().positive().max(12).default(1),
   arrowEnd: external_exports.boolean().optional()
 }).strict();
-var schema27 = external_exports.object({
-  elements: external_exports.array(external_exports.discriminatedUnion("kind", [rect, ellipse, text, line2])).min(1).max(120)
+var image = external_exports.object({
+  kind: external_exports.literal("image"),
+  x: position,
+  y: position,
+  w: size,
+  h: size,
+  path: external_exports.string().min(1).describe("Image path relative to the deck file"),
+  alt: external_exports.string().min(1).max(900).describe("Describe the artwork and transcribe meaningful text"),
+  fit: external_exports.enum(["contain", "cover"]).default("contain")
 }).strict();
-function box(ctx, e) {
+var schema27 = external_exports.object({
+  coordinateSpace: external_exports.enum(["body", "page"]).optional().describe(
+    "Percentages of the slide body (default) or the full slide; pair page with frame: none for full-bleed art"
+  ),
+  elements: external_exports.array(external_exports.discriminatedUnion("kind", [rect, ellipse, text, line2, image])).min(1).max(120)
+}).strict();
+function box(area, e) {
   if (!("w" in e) || !("h" in e)) throw new Error(`${e.kind} does not have a box`);
   return {
-    x: ctx.body.x + e.x / 100 * ctx.body.w,
-    y: ctx.body.y + e.y / 100 * ctx.body.h,
-    w: e.w / 100 * ctx.body.w,
-    h: e.h / 100 * ctx.body.h
+    x: area.x + e.x / 100 * area.w,
+    y: area.y + e.y / 100 * area.h,
+    w: e.w / 100 * area.w,
+    h: e.h / 100 * area.h
   };
 }
 var nativeCanvas = {
@@ -210116,24 +210238,25 @@ var nativeCanvas = {
     }
   ],
   compose(ctx, c) {
+    const area = c.coordinateSpace === "page" ? ctx.page : ctx.body;
     for (const [index, e] of c.elements.entries()) {
       if (e.kind === "rect") {
-        ctx.rect(box(ctx, e), {
+        ctx.rect(box(area, e), {
           fill: e.fill,
           fillOpacity: e.opacity,
-          radius: e.radius ? e.radius / 100 * Math.min(ctx.body.w, ctx.body.h) : void 0,
+          radius: e.radius ? e.radius / 100 * Math.min(area.w, area.h) : void 0,
           stroke: e.stroke ? { color: e.stroke, width: e.strokeWidth ?? 1 } : void 0,
           role: "native-canvas-rect"
         });
       } else if (e.kind === "ellipse") {
-        ctx.ellipse(box(ctx, e), {
+        ctx.ellipse(box(area, e), {
           fill: e.fill,
           fillOpacity: e.opacity,
           stroke: e.stroke ? { color: e.stroke, width: e.strokeWidth ?? 1 } : void 0,
           role: "native-canvas-ellipse"
         });
       } else if (e.kind === "text") {
-        ctx.text(e.text, box(ctx, e), {
+        ctx.text(e.text, box(area, e), {
           font: e.font,
           size: e.size,
           color: e.color ?? ctx.colors.ink,
@@ -210146,12 +210269,17 @@ var nativeCanvas = {
           field: `elements/${index}/text`,
           role: "native-canvas-text"
         });
+      } else if (e.kind === "image") {
+        ctx.image(box(area, e), e.path, e.alt, {
+          fit: e.fit,
+          field: `elements/${index}/path`
+        });
       } else {
         ctx.line(
-          ctx.body.x + e.x1 / 100 * ctx.body.w,
-          ctx.body.y + e.y1 / 100 * ctx.body.h,
-          ctx.body.x + e.x2 / 100 * ctx.body.w,
-          ctx.body.y + e.y2 / 100 * ctx.body.h,
+          area.x + e.x1 / 100 * area.w,
+          area.y + e.y1 / 100 * area.h,
+          area.x + e.x2 / 100 * area.w,
+          area.y + e.y2 / 100 * area.h,
           { color: e.color, width: e.width },
           { arrowEnd: e.arrowEnd, role: "native-canvas-line" }
         );
@@ -211121,6 +211249,9 @@ var processCompare = {
 
 // src/layouts/process-steps.ts
 var schema33 = external_exports.object({
+  reveal: Reveal.optional().describe(
+    "Reveal each step after the first on click, or show all steps"
+  ),
   steps: external_exports.array(
     external_exports.object({
       title: external_exports.string().max(36).describe('Verb-led step name, e.g. "Sign two partners"'),
@@ -211246,64 +211377,137 @@ var processSteps = {
       const w = (body.w - notch - gap * (n - 1)) / n;
       const y = body.y;
       c.steps.forEach((s2, i) => {
-        const x0 = body.x + i * (w + gap);
-        const x1 = x0 + w;
-        const pts = i === 0 ? [
-          [x0, y],
-          [x1, y],
-          [x1 + notch, y + h / 2],
-          [x1, y + h],
-          [x0, y + h]
-        ] : [
-          [x0, y],
-          [x1, y],
-          [x1 + notch, y + h / 2],
-          [x1, y + h],
-          [x0, y + h],
-          [x0 + notch, y + h / 2]
-        ];
-        const hl = c.highlight === i;
-        ctx.polygon(pts, { fill: hl ? colors.accent : colors.surface, role: "chevron" });
-        const tx = x0 + (i === 0 ? 0.18 : notch + 0.12);
+        ctx.reveal(c.reveal === "on-click" ? i : 0, () => {
+          const x0 = body.x + i * (w + gap);
+          const x1 = x0 + w;
+          const pts = i === 0 ? [
+            [x0, y],
+            [x1, y],
+            [x1 + notch, y + h / 2],
+            [x1, y + h],
+            [x0, y + h]
+          ] : [
+            [x0, y],
+            [x1, y],
+            [x1 + notch, y + h / 2],
+            [x1, y + h],
+            [x0, y + h],
+            [x0 + notch, y + h / 2]
+          ];
+          const hl = c.highlight === i;
+          ctx.polygon(pts, { fill: hl ? colors.accent : colors.surface, role: "chevron" });
+          const tx = x0 + (i === 0 ? 0.18 : notch + 0.12);
+          ctx.text(
+            s2.title,
+            { x: tx, y, w: x1 - tx + notch * 0.4, h },
+            {
+              font: "heading",
+              size: "heading",
+              bold: true,
+              color: hl ? colors.accentText : colors.ink,
+              valign: "middle",
+              maxLines: 2,
+              field: `steps/${i}/title`
+            }
+          );
+          if (s2.icon)
+            ctx.icon(
+              s2.icon,
+              { x: x0 + 0.05, y: y + h + 0.28, w: iconSize, h: iconSize },
+              { color: hl ? colors.accent : colors.muted, field: `steps/${i}/icon` }
+            );
+          const by = y + h + 0.28 + iconRow;
+          const bw = w - 0.1;
+          const ownerH = s2.owner ? 0.3 : 0;
+          if (s2.body)
+            ctx.text(
+              s2.body,
+              { x: x0 + 0.05, y: by, w: bw, h: body.y + body.h - by - ownerH - 0.05 },
+              { size: "body", color: colors.ink, field: `steps/${i}/body` }
+            );
+          if (s2.owner) {
+            ctx.line(
+              x0 + 0.05,
+              body.y + body.h - ownerH - 0.02,
+              x0 + 0.45,
+              body.y + body.h - ownerH - 0.02,
+              { color: hl ? colors.accent : colors.rule, width: 1.5 }
+            );
+            ctx.text(
+              s2.owner,
+              { x: x0 + 0.05, y: body.y + body.h - ownerH + 0.04, w: bw, h: 0.24 },
+              {
+                size: "small",
+                color: colors.muted,
+                maxLines: 1,
+                fixed: true,
+                field: `steps/${i}/owner`
+              }
+            );
+          }
+        });
+      });
+      return;
+    }
+    const colsB = columns(body, n, 0.4);
+    const numH = 0.85;
+    colsB.forEach((b, i) => {
+      ctx.reveal(c.reveal === "on-click" ? i : 0, () => {
+        const s2 = c.steps[i];
+        const hl = c.highlight === void 0 || c.highlight === i;
+        const numColor = hl ? colors.accent : ensureContrast(mix(colors.accent, colors.background, 0.45), colors.background, 3);
         ctx.text(
-          s2.title,
-          { x: tx, y, w: x1 - tx + notch * 0.4, h },
+          String(i + 1).padStart(2, "0"),
+          { x: b.x, y: b.y, w: 1.1, h: numH },
           {
             font: "heading",
-            size: "heading",
+            size: theme.type.title + 14,
             bold: true,
-            color: hl ? colors.accentText : colors.ink,
-            valign: "middle",
-            maxLines: 2,
-            field: `steps/${i}/title`
+            color: numColor,
+            maxLines: 1,
+            fixed: true
           }
         );
+        if (i < n - 1) {
+          const ly = b.y + numH / 2;
+          ctx.reveal(
+            c.reveal === "on-click" ? i + 1 : 0,
+            () => ctx.line(
+              b.x + 1.05,
+              ly,
+              b.x + b.w + 0.3,
+              ly,
+              { color: colors.rule, width: 1 },
+              { arrowEnd: true }
+            )
+          );
+        }
         if (s2.icon)
           ctx.icon(
             s2.icon,
-            { x: x0 + 0.05, y: y + h + 0.28, w: iconSize, h: iconSize },
+            { x: b.x, y: b.y + numH + 0.1, w: iconSize, h: iconSize },
             { color: hl ? colors.accent : colors.muted, field: `steps/${i}/icon` }
           );
-        const by = y + h + 0.28 + iconRow;
-        const bw = w - 0.1;
-        const ownerH = s2.owner ? 0.3 : 0;
+        ctx.text(
+          s2.title,
+          { x: b.x, y: b.y + numH + 0.1 + iconRow, w: b.w, h: 0.62 },
+          { font: "heading", size: "heading", bold: true, maxLines: 2, field: `steps/${i}/title` }
+        );
         if (s2.body)
           ctx.text(
             s2.body,
-            { x: x0 + 0.05, y: by, w: bw, h: body.y + body.h - by - ownerH - 0.05 },
+            {
+              x: b.x,
+              y: b.y + numH + 0.8 + iconRow,
+              w: b.w,
+              h: b.h - numH - 0.8 - iconRow - (s2.owner ? 0.35 : 0)
+            },
             { size: "body", color: colors.ink, field: `steps/${i}/body` }
           );
-        if (s2.owner) {
-          ctx.line(
-            x0 + 0.05,
-            body.y + body.h - ownerH - 0.02,
-            x0 + 0.45,
-            body.y + body.h - ownerH - 0.02,
-            { color: hl ? colors.accent : colors.rule, width: 1.5 }
-          );
+        if (s2.owner)
           ctx.text(
             s2.owner,
-            { x: x0 + 0.05, y: body.y + body.h - ownerH + 0.04, w: bw, h: 0.24 },
+            { x: b.x, y: b.y + b.h - 0.28, w: b.w, h: 0.24 },
             {
               size: "small",
               color: colors.muted,
@@ -211312,73 +211516,7 @@ var processSteps = {
               field: `steps/${i}/owner`
             }
           );
-        }
       });
-      return;
-    }
-    const colsB = columns(body, n, 0.4);
-    const numH = 0.85;
-    colsB.forEach((b, i) => {
-      const s2 = c.steps[i];
-      const hl = c.highlight === void 0 || c.highlight === i;
-      const numColor = hl ? colors.accent : ensureContrast(mix(colors.accent, colors.background, 0.45), colors.background, 3);
-      ctx.text(
-        String(i + 1).padStart(2, "0"),
-        { x: b.x, y: b.y, w: 1.1, h: numH },
-        {
-          font: "heading",
-          size: theme.type.title + 14,
-          bold: true,
-          color: numColor,
-          maxLines: 1,
-          fixed: true
-        }
-      );
-      if (i < n - 1) {
-        const ly = b.y + numH / 2;
-        ctx.line(
-          b.x + 1.05,
-          ly,
-          b.x + b.w + 0.3,
-          ly,
-          { color: colors.rule, width: 1 },
-          { arrowEnd: true }
-        );
-      }
-      if (s2.icon)
-        ctx.icon(
-          s2.icon,
-          { x: b.x, y: b.y + numH + 0.1, w: iconSize, h: iconSize },
-          { color: hl ? colors.accent : colors.muted, field: `steps/${i}/icon` }
-        );
-      ctx.text(
-        s2.title,
-        { x: b.x, y: b.y + numH + 0.1 + iconRow, w: b.w, h: 0.62 },
-        { font: "heading", size: "heading", bold: true, maxLines: 2, field: `steps/${i}/title` }
-      );
-      if (s2.body)
-        ctx.text(
-          s2.body,
-          {
-            x: b.x,
-            y: b.y + numH + 0.8 + iconRow,
-            w: b.w,
-            h: b.h - numH - 0.8 - iconRow - (s2.owner ? 0.35 : 0)
-          },
-          { size: "body", color: colors.ink, field: `steps/${i}/body` }
-        );
-      if (s2.owner)
-        ctx.text(
-          s2.owner,
-          { x: b.x, y: b.y + b.h - 0.28, w: b.w, h: 0.24 },
-          {
-            size: "small",
-            color: colors.muted,
-            maxLines: 1,
-            fixed: true,
-            field: `steps/${i}/owner`
-          }
-        );
     });
   }
 };
@@ -214857,6 +214995,17 @@ var Usage = external_exports.enum([
   "automation",
   "codex"
 ]);
+var Direction = external_exports.string().trim().min(1).max(400);
+var StyleBoard = external_exports.union([
+  external_exports.boolean(),
+  Direction,
+  external_exports.tuple([Direction, Direction, Direction]).refine(
+    (items) => new Set(items.map((item2) => item2.toLowerCase())).size === 3,
+    "Choose three distinct directions"
+  )
+]).describe(
+  "Request a comparison of three designs. A string personalises the middle option. Three strings supply your own shortlist."
+);
 var Brief = external_exports.object({
   schemaVersion: external_exports.literal(1),
   id: external_exports.string().regex(/^[a-z0-9][a-z0-9-]*$/),
@@ -214877,6 +215026,10 @@ var Brief = external_exports.object({
     minutes: external_exports.number().int().optional()
   }).strict().optional(),
   language: external_exports.string().default("en"),
+  mode: DeckMode.optional(),
+  motion: external_exports.boolean().optional().describe("Reveal eligible standalone exhibits during live playback"),
+  styleBoard: StyleBoard.optional(),
+  styleChoice: Direction.optional().describe("Selected direction from the style board"),
   tone: external_exports.array(external_exports.string()).default([]),
   brand: external_exports.object({
     theme: external_exports.string().optional(),
@@ -215242,6 +215395,7 @@ var CommonSlide = external_exports.object({
   lead: external_exports.string().max(160).optional().describe("Optional one-line lead under the title"),
   tracker: external_exports.string().max(40).optional().describe("Section label shown above the title"),
   frame: external_exports.enum(["standard", "none"]).optional().describe("Explicit frame override; otherwise use the layout and theme canvasFrame"),
+  background: external_exports.string().regex(/^#[0-9a-fA-F]{6}$/).optional().describe("Override the slide background color without changing the theme typography"),
   bottomLine: external_exports.string().max(400).optional().describe("Bottom conclusion band, styled by the theme independently of the exhibit"),
   sources: external_exports.array(external_exports.string()).optional().describe(
     'Ids from the deck `sources:` list, optionally with a place: "annual-report#p14", "#p14-16", "#slide3", "#sheet:Plan"'
@@ -215251,6 +215405,9 @@ var CommonSlide = external_exports.object({
   status: external_exports.enum(["ghost", "draft", "final"]).optional(),
   ghost: external_exports.object({
     exhibit: external_exports.string().max(200).describe("One-line sketch of the intended exhibit"),
+    artwork: external_exports.enum(["text-free", "propose-diagram"]).optional().describe(
+      "Art direction for the ghost review. A labelled diagram proposal needs a user choice."
+    ),
     data: external_exports.string().max(200).optional().describe("Data needed and whether we have it"),
     confidence: external_exports.enum(["solid", "likely", "speculative"]).default("likely")
   }).strict().optional().describe("Ghost-deck planning fields; rendered as a sketch until content is filled")
@@ -215281,6 +215438,8 @@ var Deck = external_exports.object({
   organization: external_exports.string().max(80).optional(),
   date: external_exports.string().max(32).optional(),
   language: external_exports.string().default("en").describe("BCP-47 language tag of the content"),
+  mode: DeckMode.optional(),
+  motion: external_exports.boolean().optional().describe("Enable click reveals on eligible standalone exhibits (default false)"),
   storyline: external_exports.string().optional().describe("Storyline id from the library"),
   theme: external_exports.string().default("consulting-classic"),
   readability: external_exports.enum(["report", "present"]).default("report").describe(
@@ -216058,6 +216217,7 @@ var COMMON_KEYS = /* @__PURE__ */ new Set([
   "status",
   "ghost",
   "frame",
+  "background",
   "bottomLine"
 ]);
 function slideContent(slide) {
@@ -216301,7 +216461,8 @@ function composeDeck(loaded) {
           "notes",
           "sources",
           "source",
-          "frame"
+          "frame",
+          "background"
         ].includes(k)
       );
       ctx.issue(
@@ -216339,8 +216500,10 @@ function composeDeck(loaded) {
           { role: "title", font: "heading", size: theme.type.title + 4, bold: true, maxLines: 2 }
         );
     } else {
-      const content = def.schema.parse(slideContent(slide));
-      def.compose(ctx, content);
+      const input2 = slideContent(slide);
+      if (authoringSettings(deck).motion && "reveal" in def.schema.shape)
+        input2.reveal ??= "on-click";
+      def.compose(ctx, def.schema.parse(input2));
     }
     if (slide.bottomLine && !isGhost)
       composeTakeaway(
@@ -216411,12 +216574,14 @@ function composeDeck(loaded) {
       );
     }
     diagnostics.push(...ctx.diagnostics);
+    const fullPageCanvas = !isGhost && frame === "none" && slide.layout === "native-canvas" && slide.coordinateSpace === "page";
     const sceneSlide = {
       id: slide.id,
       index,
       layout: def.id,
       variant,
-      master: isGhost && frame === "none" || frame === "standard" && def.master === "canvas" ? "content" : def.master,
+      ...slide.background ? { background: slide.background } : {},
+      master: fullPageCanvas ? "canvas" : isGhost && frame === "none" || frame === "standard" && def.master === "canvas" ? "content" : def.master,
       nodes: ctx.nodes,
       title: slide.title,
       requiredRoles: frame === "standard" ? [
@@ -216981,11 +217146,12 @@ function sortDiagnostics(d) {
   const rank = { error: 0, warning: 1, info: 2 };
   return [...d].sort((a, b) => rank[a.severity] - rank[b.severity]);
 }
-function checkDeck(path2) {
+function checkDeck(path2, motion) {
   const loaded = loadDeck(path2);
   const diagnostics = [...loaded.diagnostics];
   if (diagnostics.some((d) => d.severity === "error" && d.code.startsWith("SC-SPEC")))
     return { loaded, diagnostics };
+  if (motion !== void 0) loaded.deck.motion = motion;
   const { scene, diagnostics: cd } = composeDeck(loaded);
   diagnostics.push(
     ...cd,
@@ -217002,7 +217168,7 @@ function epochDate() {
 }
 var sha2562 = (p) => createHash2("sha256").update(readFileSync19(p)).digest("hex");
 async function buildDeck(path2, opts = {}) {
-  const checked = checkDeck(path2);
+  const checked = checkDeck(path2, opts.motion);
   const { loaded, scene } = checked;
   const diagnostics = [...checked.diagnostics];
   const files = [];
@@ -217082,6 +217248,7 @@ async function buildDeck(path2, opts = {}) {
     version: VERSION2,
     deck: {
       id: deck.id,
+      ...authoringSettings(deck),
       title: deck.title,
       status: deck.status,
       theme: deck.theme,
@@ -219307,7 +219474,7 @@ ${summary(r.diagnostics)} \xB7 ${r.scene?.slides.length ?? 0} slides`);
   program2.command("build").description("Build the deck into PPTX / PDF / PNG / HTML").argument("<deck>", "path to deck.yaml").option("-f, --format <list>", "comma-separated: pptx,pdf,png,html,onepager,docx").option("--pptx-engine <id>", "auto | pptxgenjs | artifact-tool").option("--pdf-engine <id>", "auto | native | html | pptx-convert").option(
     "--png-engine <id>",
     "auto | resvg (Scene preview) | pptx-convert (actual Office render)"
-  ).option("-o, --out <dir>", "output directory (default: <deck dir>/dist)").option("--preview-width <px>", "PNG preview width", (v) => Number.parseInt(v, 10)).option("--json", "machine-readable output").action(
+  ).option("-o, --out <dir>", "output directory (default: <deck dir>/dist)").option("--motion", "enable the deck-wide reveal default for this build").option("--no-motion", "disable the deck-wide reveal default for this build").option("--preview-width <px>", "PNG preview width", (v) => Number.parseInt(v, 10)).option("--json", "machine-readable output").action(
     async (deck, o) => {
       const formats = o.format ? o.format.split(",").map((s2) => s2.trim()) : void 0;
       const r = await buildDeck(deck, {
@@ -219316,6 +219483,7 @@ ${summary(r.diagnostics)} \xB7 ${r.scene?.slides.length ?? 0} slides`);
         ...o.pdfEngine ? { pdfEngine: o.pdfEngine } : {},
         ...o.pngEngine ? { pngEngine: o.pngEngine } : {},
         ...o.out ? { outDir: o.out } : {},
+        motion: o.motion,
         ...o.previewWidth ? { previewWidth: o.previewWidth } : {}
       });
       const errors = r.diagnostics.filter((d) => d.severity === "error").length;
@@ -219428,7 +219596,17 @@ ${dim(`${" ".repeat(27)}${x2.arc}`)}`)
     }
     console.log(dim("\nRecommendations: docs/how-to/choose-output-engine.md"));
   });
-  program2.command("new").description("Scaffold a deck workspace (brief.yaml + deck.yaml) under ./slidecraft/<slug>").argument("<goal-or-slug>", "what the deck must achieve, in your words, or a kebab-case id").option("--dir <dir>", "parent directory", "slidecraft").option("--goal <text>", "what must be true after the audience sees the deck").option("--audience <text>", "who the deck is for").option("--json", "machine-readable output").action(
+  program2.command("new").description("Scaffold a deck workspace (brief.yaml + deck.yaml) under ./slidecraft/<slug>").argument("<goal-or-slug>", "what the deck must achieve, in your words, or a kebab-case id").option("--dir <dir>", "parent directory", "slidecraft").option("--goal <text>", "what must be true after the audience sees the deck").option("--audience <text>", "who the deck is for").addOption(
+    new Option("--mode <mode>", "simple (editable library) or advanced (visual builder)").argParser((value) => {
+      const parsed2 = DeckMode.safeParse(value);
+      if (!parsed2.success) throw new InvalidArgumentError("Choose simple or advanced.");
+      return parsed2.data;
+    }).default("simple")
+  ).option("--motion", "enable click reveals on supported slides in either mode").option(
+    "--style-board [direction]",
+    "plan a deck-wide visual style board, optionally naming a direction",
+    (v) => StyleBoard.parse(v)
+  ).option("--json", "machine-readable output").action(
     (slug2, o) => {
       if (!/^[a-z0-9][a-z0-9-]*$/.test(slug2)) {
         const goal = slug2.trim();
@@ -219449,6 +219627,7 @@ ${dim(`${" ".repeat(27)}${x2.arc}`)}`)
         return;
       }
       mkdirSync16(join21(dir, "sections"), { recursive: true });
+      const { mode, motion } = authoringSettings(o);
       const brief = {
         schemaVersion: 1,
         id: slug2,
@@ -219463,7 +219642,10 @@ ${dim(`${" ".repeat(27)}${x2.arc}`)}`)
         materials: [],
         length: { slides: 10 },
         language: "en",
-        usage: ["edit-together"]
+        mode,
+        ...motion ? { motion } : {},
+        ...o.styleBoard ? { styleBoard: o.styleBoard } : {},
+        usage: [motion ? "present-live" : "edit-together"]
       };
       writeFileSync13(
         join21(dir, "brief.yaml"),
@@ -219475,6 +219657,8 @@ ${import_yaml5.default.stringify(brief)}`
         id: slug2,
         title: "TODO: the answer in one sentence",
         theme: "consulting-classic",
+        mode,
+        ...motion ? { motion } : {},
         status: "ghost",
         sources: [],
         slides: [
@@ -219503,6 +219687,8 @@ ${import_yaml5.default.stringify(deck)}`
           ok: true,
           dir,
           brief: join21(dir, "brief.yaml"),
+          mode,
+          motion,
           deck: join21(dir, "deck.yaml")
         });
         return;
@@ -219555,12 +219741,11 @@ ${r.stderr ?? ""}` : ""}`.trim();
 var text3 = (t) => [{ type: "text", text: t }];
 var GUIDE = `SlideCraft makes consulting-grade decks: answer first, action titles, the right exhibit, sources on every number, a partner-style review.
 
-Work in this order and stop at each \u2705 to ask the user:
-1. \u2705 Brief \u2014 new_deck(goal, audience). Ask what the deck must achieve, for whom, and what they will do with it (send as PDF, edit together, present).
-2. \u2705 Template \u2014 suggest_templates(deck), show the three options, then choose_template(deck, option).
-3. \u2705 Titles \u2014 scaffold(deck), then read_deck/write_deck: write one action title per slide (a full-sentence claim). Show the numbered title chain; revise until approved.
-4. Build \u2014 for each slide fill the content using list_layouts(layout) contracts; write_deck; check(deck). Put client numbers in \`facts:\` and use {{id}} in text; read spreadsheets with \`from: { file, sheet, range }\`; cite sources as \`id#p14\` (ingest + find).
-5. \u2705 Review \u2014 check(deck) until no errors (use fix_tasks/apply_fixes for long text), preview_slide for each slide, then build(deck) and give the user the file paths.
+Use the preferences already in the request. Simple is the default: fill the brief, scaffold the recommended library template, compare and choose a native cover, write the slides and deliver the reviewed deck. Ask only for a missing decision or source that changes the result. Advanced offers the user the brief, template, title chain and review; honour delegated choices.
+1. new_deck(goal, audience, mode, motion, styleBoard). Motion and a deck-wide GPT style board are independent options in both modes. With a board, show three directions, take a choice or choose for the user if delegated; style_board(deck, select) records it.
+2. suggest_templates(deck). Simple can scaffold directly. For Advanced, choose_template(deck, option) records A/B/C or a named theme and storyline.
+3. scaffold(deck), then read_deck/write_deck. Write a claim for each title. In Advanced, choose text-free illustrations as needed. For a drawing with content inside it, describe which labels or objects become pixels and ask once about scope if the user has not already chosen it. A request can cover an element, named slides, the whole deck or delegate placement. Keep an editable source, image alt text and a transcript for factual diagrams.
+4. Compare and record a cover with cover_options. Fill native exhibits with list_layouts, write_deck and check. Use facts for client numbers and cite their source. Preview every slide, verify rendered labels, arrows and figures against the source, then build and give the user the file paths. PowerPoint and HTML support click reveals on eligible native exhibits. PDF shows the complete slide.
 If the user edited the PPTX by hand, sync_pptx brings the text back before the next build.
 Never invent numbers or sources; flag gaps instead.`;
 var s = (description2) => ({ type: "string", description: description2 });
@@ -219584,7 +219769,7 @@ var TOOLS = [
   },
   {
     name: "guide",
-    description: "How to make a deck with SlideCraft: the steps, the four checkpoints and the rules. Call this first.",
+    description: "How to make a deck with SlideCraft: the Simple or Advanced workflow, options and review rules. Call this first.",
     inputSchema: obj({}),
     run: () => text3(`${GUIDE}
 
@@ -219606,22 +219791,39 @@ Workspace: ${workspace()}`)
     inputSchema: obj(
       {
         goal: s('What the deck must achieve, e.g. "The board approves entry into Germany"'),
-        audience: s("Who it is for")
+        audience: s("Who it is for"),
+        mode: {
+          type: "string",
+          enum: MODES,
+          description: "Simple editable library deck (default) or Advanced visual builder"
+        },
+        motion: { type: "boolean", description: "Click reveals on eligible slides in either mode" },
+        styleBoard: {
+          anyOf: [{ type: "boolean" }, { type: "string", minLength: 1, maxLength: 400 }],
+          description: "Compare three deck-wide visual directions, optionally naming one"
+        }
       },
       ["goal"]
     ),
     run: (a) => {
       mkdirSync17(workspace(), { recursive: true });
-      return text3(
-        cli([
-          "new",
-          String(a.goal),
-          "--dir",
-          workspace(),
-          ...a.audience ? ["--audience", String(a.audience)] : [],
-          "--json"
-        ]).out
-      );
+      if (a.motion !== void 0 && typeof a.motion !== "boolean")
+        throw new Error("motion must be boolean");
+      if (a.styleBoard !== void 0 && typeof a.styleBoard !== "boolean" && typeof a.styleBoard !== "string")
+        throw new Error("styleBoard must be a boolean or a direction string");
+      const result = cli([
+        "new",
+        String(a.goal),
+        "--dir",
+        workspace(),
+        ...a.audience ? ["--audience", String(a.audience)] : [],
+        ...a.mode !== void 0 ? ["--mode", String(a.mode)] : [],
+        ...a.motion ? ["--motion"] : [],
+        ...typeof a.styleBoard === "string" ? [`--style-board=${a.styleBoard}`] : a.styleBoard ? ["--style-board"] : [],
+        "--json"
+      ]);
+      if (!result.ok) throw new Error(result.out);
+      return text3(result.out);
     }
   },
   {
@@ -219629,6 +219831,25 @@ Workspace: ${workspace()}`)
     description: "Three template options (storyline \xD7 theme) and recommended outputs for the deck brief",
     inputSchema: obj({ deck: s("Deck folder name or path") }, ["deck"]),
     run: (a) => text3(cli(["templates", "-b", briefPath(String(a.deck)), "--json"]).out)
+  },
+  {
+    name: "style_board",
+    description: "Plan three visual directions or record one in the brief",
+    inputSchema: obj(
+      { deck: s("Deck folder name or path"), select: { type: "integer", enum: [1, 2, 3] } },
+      ["deck"]
+    ),
+    run: (a) => {
+      const result = cli([
+        "style-board",
+        "-b",
+        briefPath(String(a.deck)),
+        ...a.select !== void 0 ? ["--select", String(a.select)] : [],
+        "--json"
+      ]);
+      if (!result.ok) throw new Error(result.out);
+      return text3(result.out);
+    }
   },
   {
     name: "choose_template",
@@ -219652,6 +219873,24 @@ Workspace: ${workspace()}`)
         ...a.theme ? ["--theme", String(a.theme)] : []
       ]).out
     )
+  },
+  {
+    name: "cover_options",
+    description: "Render candidate covers or record A, B or C in the draft deck",
+    inputSchema: obj(
+      { deck: s("Deck folder name or path"), choose: { type: "string", enum: ["A", "B", "C"] } },
+      ["deck"]
+    ),
+    run: (a) => {
+      const result = cli([
+        "covers",
+        deckPath(String(a.deck)),
+        ...a.choose ? ["--choose", String(a.choose)] : [],
+        "--json"
+      ]);
+      if (!result.ok) throw new Error(result.out);
+      return text3(result.out);
+    }
   },
   {
     name: "scaffold",
@@ -219778,7 +220017,14 @@ Workspace: ${workspace()}`)
     name: "build",
     description: "Build the deck files (pptx, pdf, html, onepager, docx, png); returns the paths",
     inputSchema: obj(
-      { deck: s("Deck folder name or path"), formats: s('comma-separated, e.g. "pptx,pdf"') },
+      {
+        deck: s("Deck folder name or path"),
+        formats: s('comma-separated, e.g. "pptx,pdf"'),
+        motion: {
+          type: "boolean",
+          description: "Override the deck-wide reveal default for this build"
+        }
+      },
       ["deck"]
     ),
     run: (a) => text3(
@@ -219786,6 +220032,7 @@ Workspace: ${workspace()}`)
         "build",
         deckPath(String(a.deck)),
         ...a.formats ? ["-f", String(a.formats)] : [],
+        ...typeof a.motion === "boolean" ? [a.motion ? "--motion" : "--no-motion"] : [],
         "--json"
       ]).out
     )
@@ -220080,8 +220327,8 @@ function registerInstallCommands(program2) {
 // src/cli/workflow.ts
 var import_yaml13 = __toESM(require_dist(), 1);
 import { spawn as spawn3 } from "node:child_process";
-import { existsSync as existsSync28, mkdirSync as mkdirSync29, readFileSync as readFileSync39, writeFileSync as writeFileSync27 } from "node:fs";
-import { dirname as dirname15, join as join33, relative as relative13, resolve as resolve27 } from "node:path";
+import { existsSync as existsSync29, mkdirSync as mkdirSync30, readFileSync as readFileSync39, writeFileSync as writeFileSync28 } from "node:fs";
+import { dirname as dirname16, join as join34, relative as relative13, resolve as resolve28 } from "node:path";
 
 // src/gallery.ts
 import { existsSync as existsSync21, mkdirSync as mkdirSync19, readFileSync as readFileSync28, writeFileSync as writeFileSync16 } from "node:fs";
@@ -220208,7 +220455,7 @@ async function buildGallery(opts) {
   }
   return { files };
 }
-async function writePicker(options, outPath, briefGoal) {
+async function writePicker(options, outPath, briefGoal, styleBoard) {
   mkdirSync19(dirname9(outPath), { recursive: true });
   const cards = [];
   for (const o of options) {
@@ -220225,21 +220472,26 @@ async function writePicker(options, outPath, briefGoal) {
 <img src="${img}" alt="Option ${o.option}: ${esc(o.storylineName)} in ${esc(o.themeName)}">
 <p class="arc">${esc(o.arc)}</p><p class="why">Why: ${esc(o.why)}</p></article>`);
   }
+  const board = styleBoard ? `<section class="card board"><h2>Deck style board</h2>${styleBoard.exists ? `<img src="data:image/png;base64,${readFileSync28(styleBoard.file).toString("base64")}" alt="Proposed deck-wide palette, typography and slide compositions">` : "<p>Save the generated reference as <code>assets/style-board.png</code> and run <code>pick</code> again to see it here.</p>"}
+    <ol>${styleBoard.directions.map((d) => `<li>${esc(d)}${styleBoard.selected === d ? " (selected)" : ""}</li>`).join("")}</ol>
+    <p>Record a direction with <code>style-board --brief brief.yaml --select 1|2|3</code>.</p>
+    <details><summary>Image prompt</summary><p>${esc(styleBoard.prompt)}</p></details></section>` : "";
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlideCraft \u2014 pick a template</title>
 <style>
 :root{--bg:#F4F6F9;--ink:#0B1F3A;--muted:#5B6B7F;--card:#fff;--accent:#1F5FBF}
 @media (prefers-color-scheme:dark){:root{--bg:#0E1116;--ink:#EEF1F5;--muted:#A3ADBA;--card:#171B22;--accent:#6EA1F0}}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 main{max-width:1500px;margin:0 auto;padding:32px 20px}h1{font-size:26px;margin:0 0 4px}.goal{color:var(--muted);margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
 .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .card header{display:flex;gap:12px;align-items:center;margin-bottom:12px}.card h2{font-size:18px;margin:0}.theme{margin:0;color:var(--muted)}
 .badge{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:18px}
 img{width:100%;border-radius:8px;display:block}.arc{font-weight:600;margin:12px 0 4px}.why{color:var(--muted);margin:0}
 footer{margin-top:24px;color:var(--muted)}
+ .board{margin:0 0 20px}.board img{max-width:800px;margin:12px 0}.board details p{white-space:pre-line}
 </style></head><body><main><h1>Pick a template</h1><p class="goal">${esc(briefGoal)}</p>
-<div class="grid">${cards.join("\n")}</div>
-<footer>Reply in Claude Code with A, B or C \u2014 or describe what you would change.</footer></main></body></html>`;
+${board}<div class="grid">${cards.join("\n")}</div>
+<footer>Choose A, B or C, or describe the changes to your assistant.</footer></main></body></html>`;
   writeFileSync16(outPath, html);
   return outPath;
 }
@@ -220483,8 +220735,8 @@ function planImages(deckPath2, opts = {}) {
       const base = dirname10(file2);
       if (!opts.force && typeof current === "string" && existsSync22(resolve19(base, current)))
         continue;
-      const image = typeof current === "string" && current ? current : `assets/${id}.png`;
-      jobs.push({ slideId: id, prompt, image, file: resolve19(base, image), yamlFile: file2 });
+      const image2 = typeof current === "string" && current ? current : `assets/${id}.png`;
+      jobs.push({ slideId: id, prompt, image: image2, file: resolve19(base, image2), yamlFile: file2 });
     }
     includes.forEach(visit2);
   };
@@ -220494,7 +220746,7 @@ function planImages(deckPath2, opts = {}) {
 function openAiProvider(env = process.env) {
   const key = env.OPENAI_API_KEY;
   const base = (env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/$/, "");
-  const model2 = env.SLIDECRAFT_IMAGE_MODEL ?? "gpt-image-1";
+  const model2 = env.SLIDECRAFT_IMAGE_MODEL ?? "chatgpt-image-latest";
   return {
     id: `openai:${model2}`,
     async generate(prompt) {
@@ -220559,8 +220811,8 @@ function planStock(deckPath2, opts = {}) {
       const base = dirname10(file2);
       if (!opts.force && typeof current === "string" && existsSync22(resolve19(base, current)))
         continue;
-      const image = `assets/${id}.jpg`;
-      jobs.push({ slideId: id, query, image, file: resolve19(base, image), yamlFile: file2 });
+      const image2 = `assets/${id}.jpg`;
+      jobs.push({ slideId: id, query, image: image2, file: resolve19(base, image2), yamlFile: file2 });
     }
     includes.forEach(visit2);
   };
@@ -220805,11 +221057,11 @@ async function fetchStock(jobs, provider, fetchImpl = fetch, pick2 = 1) {
       if (!best) throw new Error(lastError || `no photo found for "${job.query}"`);
       const { hit, buf } = best;
       const ext2 = buf[0] === 137 && buf[1] === 80 ? ".png" : ".jpg";
-      const image = job.image.replace(/\.[a-z]+$/, ext2);
+      const image2 = job.image.replace(/\.[a-z]+$/, ext2);
       const file2 = job.file.replace(/\.[a-z]+$/, ext2);
       mkdirSync20(dirname10(file2), { recursive: true });
       writeFileSync17(file2, buf);
-      out.found.push({ ...job, image, file: file2, credit: hit.credit, matched: used });
+      out.found.push({ ...job, image: image2, file: file2, credit: hit.credit, matched: used });
     } catch (e) {
       out.failed.push({ job, error: e.message });
     }
@@ -221788,6 +222040,68 @@ ${import_yaml12.default.stringify(deck, { lineWidth: 0 })}`
   return { deckPath: deckPath2, slides: slides.length, layouts: counts, shortened };
 }
 
+// src/library/style-board.ts
+import { existsSync as existsSync25, linkSync, mkdirSync as mkdirSync25, mkdtempSync as mkdtempSync7, rmSync as rmSync10, writeFileSync as writeFileSync23 } from "node:fs";
+import { dirname as dirname14, join as join29, resolve as resolve24 } from "node:path";
+var directionsByName = {
+  "Editorial grid": {
+    theme: "editorial",
+    treatment: "Use warm paper, fine rules, a disciplined column grid and a clear headline hierarchy."
+  },
+  "Material study": {
+    theme: "corporate-blue",
+    treatment: "Use a restrained cobalt accent, tactile materials and light. Leave clear space for evidence."
+  },
+  "Bold typography": {
+    theme: "midnight",
+    treatment: "Use oversize display type, a deep background, a vivid accent and one clear focal point."
+  }
+};
+function startingTheme(direction) {
+  return direction ? directionsByName[direction]?.theme : void 0;
+}
+function planStyleBoard(brief, briefPath2) {
+  const file2 = resolve24(dirname14(briefPath2), "assets/style-board.png");
+  const theme = brief.brand?.theme ?? brief.choice?.theme;
+  const directions = Array.isArray(brief.styleBoard) ? [...brief.styleBoard] : Object.keys(directionsByName);
+  if (typeof brief.styleBoard === "string") {
+    const custom2 = brief.styleBoard;
+    if (!directions.some((d) => d.toLowerCase() === custom2.toLowerCase())) directions[1] = custom2;
+  }
+  const prompt = [
+    "Draw one landscape presentation style board comparing THREE distinct directions side by side. Label them 1, 2 and 3. In each column show a cover and an evidence or process page on the same topic. Make the differences visible at thumbnail size.",
+    `Presentation goal: ${brief.goal}. Audience: ${brief.audience.who}. Language: ${brief.language}.`,
+    ...directions.map(
+      (d, i) => `Direction ${i + 1}: ${d}. ${directionsByName[d]?.treatment ?? ""}`.trim()
+    ),
+    theme && `Respect the theme: ${theme}.`,
+    brief.tone.length && `Tone: ${brief.tone.join(", ")}.`,
+    "Show a consistent palette, heading and body type hierarchy, margins, grid and image treatment. Keep data areas legible. Use short specimen labels and illustrative marks without invented figures or client logos."
+  ].filter(Boolean).join("\n");
+  return { file: file2, exists: existsSync25(file2), prompt, directions, selected: brief.styleChoice };
+}
+async function generateStyleBoard(plan, provider) {
+  if (existsSync25(plan.file)) return;
+  const png = await provider.generate(plan.prompt);
+  if (png.length < 33 || !png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) || png.toString("ascii", 12, 16) !== "IHDR" || !png.readUInt32BE(16) || !png.readUInt32BE(20)) {
+    throw new Error("The image provider must return PNG for assets/style-board.png");
+  }
+  const dir = dirname14(plan.file);
+  mkdirSync25(dir, { recursive: true });
+  const tmp = mkdtempSync7(join29(dir, ".style-board-"));
+  try {
+    const staged = join29(tmp, "board.png");
+    writeFileSync23(staged, png);
+    try {
+      linkSync(staged, plan.file);
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+    }
+  } finally {
+    rmSync10(tmp, { recursive: true, force: true });
+  }
+}
+
 // src/library/rank.ts
 var STOP3 = new Set(
   "a an and are as at be by for from has have in is it of on or our that the their this to we with will you your deck slides presentation about need want make".split(
@@ -221804,7 +222118,7 @@ function rankStorylines(brief, all = loadStorylines()) {
     brief.goal,
     brief.ask ?? "",
     brief.context ?? ""
-  ].join(" ").toLowerCase();
+  ].filter((field2) => !/^TODO\b/i.test(field2)).join(" ").toLowerCase();
   const words = new Set(tokens2(text4));
   const audience = (brief.audience?.who ?? "").toLowerCase();
   return all.map((s2) => {
@@ -221848,8 +222162,9 @@ function templateOptions(brief, themes = loadThemes()) {
   const second = ranked.find((r) => r.storyline.id !== best.storyline.id) ?? best;
   const themeIds = new Set(themes.map((t) => t.id));
   const pick2 = (s2, avoid = []) => {
-    if (brief.brand?.theme && themeIds.has(brief.brand.theme) && !avoid.includes(brief.brand.theme))
-      return brief.brand.theme;
+    for (const id of [brief.brand?.theme, startingTheme(brief.styleChoice)]) {
+      if (id && themeIds.has(id) && !avoid.includes(id)) return id;
+    }
     return s2.themes.find((t) => themeIds.has(t) && !avoid.includes(t)) ?? themes.find((t) => !avoid.includes(t.id)).id;
   };
   const tA = pick2(best.storyline);
@@ -221893,7 +222208,7 @@ async function has(kind, id) {
   const e = findEngine(kind, id);
   return !!e && (await detect(e)).available;
 }
-async function recommendOutput(usage, theme) {
+async function recommendOutput(usage, theme, motion = false) {
   const u = new Set(usage.length ? usage : ["edit-together"]);
   const formats = /* @__PURE__ */ new Set(["pptx", "pdf", "png"]);
   const pptx = "pptxgenjs";
@@ -221915,7 +222230,7 @@ async function recommendOutput(usage, theme) {
         "PDF goes to readers: native vector PDF (install PowerPoint or LibreOffice for a pixel-identical PDF)."
       );
   }
-  if (u.has("web-link") || u.has("present-live")) {
+  if (u.has("web-link") || u.has("present-live") || motion) {
     formats.add("html");
     if ((theme?.prefers === "html" || u.has("web-link")) && pdf === "native" && await has("pdf", "html")) {
       pdf = "html";
@@ -222192,13 +222507,13 @@ function syncPptx(deckPath2, pptxPath, opts = {}) {
 // src/library/theme-import.ts
 import {
   copyFileSync as copyFileSync7,
-  existsSync as existsSync25,
-  mkdirSync as mkdirSync25,
+  existsSync as existsSync26,
+  mkdirSync as mkdirSync26,
   readdirSync as readdirSync9,
   readFileSync as readFileSync35,
-  writeFileSync as writeFileSync23
+  writeFileSync as writeFileSync24
 } from "node:fs";
-import { basename as basename7, dirname as dirname14, extname as extname11, join as join29, relative as relative11, resolve as resolve24 } from "node:path";
+import { basename as basename7, dirname as dirname15, extname as extname11, join as join30, relative as relative11, resolve as resolve25 } from "node:path";
 var import_jszip8 = __toESM(require_lib3(), 1);
 
 // src/library/template-geometry.ts
@@ -222351,16 +222666,16 @@ function mapFont(name, fontDir, themeId, role, notes) {
   if (/^(georgia|gelasio)$/i.test(name)) return { family: "Georgia", measure: "gelasio" };
   if (/^(times( new roman)?|liberation serif|tinos)$/i.test(name))
     return { family: "Times New Roman", measure: "liberation-serif" };
-  if (fontDir && existsSync25(fontDir)) {
+  if (fontDir && existsSync26(fontDir)) {
     const files = {};
     for (const f of readdirSync9(fontDir)) {
       if (!/\.(ttf|otf)$/i.test(f)) continue;
       try {
-        const fk = $b422b1e013cd6010$export$fa5499edb1ab414a(join29(fontDir, f));
+        const fk = $b422b1e013cd6010$export$fa5499edb1ab414a(join30(fontDir, f));
         if (fk.familyName.toLowerCase() !== name.toLowerCase()) continue;
         const sub = fk.subfamilyName.toLowerCase();
         const face = /bold/.test(sub) && /italic|oblique/.test(sub) ? "boldItalic" : /bold/.test(sub) ? "bold" : /italic|oblique/.test(sub) ? "italic" : /regular|book|normal|roman/.test(sub) ? "regular" : void 0;
-        if (face && !files[face]) files[face] = join29(fontDir, f);
+        if (face && !files[face]) files[face] = join30(fontDir, f);
       } catch {
       }
     }
@@ -222416,8 +222731,8 @@ async function importTheme(file2, opts) {
   const c = readColors(xml2);
   const fonts = readFonts(xml2);
   const notes = [];
-  const outDir = resolve24(opts.out ?? join29(dirname14(resolve24(file2)), "slidecraft-theme"));
-  mkdirSync25(outDir, { recursive: true });
+  const outDir = resolve25(opts.out ?? join30(dirname15(resolve25(file2)), "slidecraft-theme"));
+  mkdirSync26(outDir, { recursive: true });
   const bg = c.lt1 ?? "#FFFFFF";
   const dark = luminance(bg) < 0.25;
   const ink = c.dk1 ?? "#111111";
@@ -222450,7 +222765,7 @@ async function importTheme(file2, opts) {
       const data = await zip.file(part2)?.async("uint8array");
       if (!data) return void 0;
       const name = `${opts.id}-art-${saved.size + 1}${extname11(part2).toLowerCase()}`;
-      writeFileSync23(join29(outDir, name), data);
+      writeFileSync24(join30(outDir, name), data);
       saved.set(part2, `./${name}`);
     }
     return saved.get(part2);
@@ -222458,10 +222773,10 @@ async function importTheme(file2, opts) {
   const toArt = async (pics) => {
     const out = [];
     for (const p of pics) {
-      const image = await keep(p.part);
-      if (image)
+      const image2 = await keep(p.part);
+      if (image2)
         out.push({
-          image,
+          image: image2,
           x: +p.x.toFixed(4),
           y: +p.y.toFixed(4),
           w: +p.w.toFixed(4),
@@ -222509,8 +222824,8 @@ async function importTheme(file2, opts) {
       },
       source: `title placeholder of ${basename7(file2)}`
     };
-    formatPath = join29(outDir, `${opts.id}.format.json`);
-    writeFileSync23(formatPath, `${JSON.stringify(fmt3, null, 2)}
+    formatPath = join30(outDir, `${opts.id}.format.json`);
+    writeFileSync24(formatPath, `${JSON.stringify(fmt3, null, 2)}
 `);
     notes.push(
       `Frame: ${fmt3.w}\xD7${fmt3.h} in, title band where the template has its title \u2014 set "format: ${relative11(process.cwd(), formatPath)}" (relative to the deck) to use it.`
@@ -222520,7 +222835,7 @@ async function importTheme(file2, opts) {
   let logoRel;
   if (logo) {
     const name = `${opts.id}-logo${extname11(logo.name).toLowerCase()}`;
-    writeFileSync23(join29(outDir, name), logo.data);
+    writeFileSync24(join30(outDir, name), logo.data);
     logoRel = `./${name}`;
   } else if (!(hasArt && smallPic))
     notes.push(
@@ -222529,8 +222844,8 @@ async function importTheme(file2, opts) {
   for (const spec of [heading, body]) {
     if (!spec.files) continue;
     for (const [face, p] of Object.entries(spec.files)) {
-      const dest = join29(outDir, basename7(p));
-      if (resolve24(p) !== dest) copyFileSync7(p, dest);
+      const dest = join30(outDir, basename7(p));
+      if (resolve25(p) !== dest) copyFileSync7(p, dest);
       spec.files[face] = `./${basename7(p)}`;
     }
   }
@@ -222603,14 +222918,14 @@ async function importTheme(file2, opts) {
   };
   copyFileSync7(
     file2,
-    join29(
+    join30(
       outDir,
       `${opts.id}.template${extname11(file2).toLowerCase() === ".potx" ? ".potx" : ".pptx"}`
     )
   );
-  writeFileSync23(join29(outDir, `${opts.id}.theme.xml`), xml2);
-  const themePath = join29(outDir, `${opts.id}.json`);
-  writeFileSync23(themePath, `${JSON.stringify(theme, null, 2)}
+  writeFileSync24(join30(outDir, `${opts.id}.theme.xml`), xml2);
+  const themePath = join30(outDir, `${opts.id}.json`);
+  writeFileSync24(themePath, `${JSON.stringify(theme, null, 2)}
 `);
   if (contrast(accent, bg) < 3)
     notes.push(
@@ -222619,15 +222934,15 @@ async function importTheme(file2, opts) {
   return {
     theme,
     themePath,
-    ...logoRel ? { logo: join29(outDir, logoRel) } : {},
+    ...logoRel ? { logo: join30(outDir, logoRel) } : {},
     ...formatPath ? { formatPath } : {},
     notes
   };
 }
 
 // src/library/theme-sample.ts
-import { existsSync as existsSync26, mkdirSync as mkdirSync26, readFileSync as readFileSync36, writeFileSync as writeFileSync24 } from "node:fs";
-import { basename as basename8, join as join30, resolve as resolve25 } from "node:path";
+import { existsSync as existsSync27, mkdirSync as mkdirSync27, readFileSync as readFileSync36, writeFileSync as writeFileSync25 } from "node:fs";
+import { basename as basename8, join as join31, resolve as resolve26 } from "node:path";
 import { pathToFileURL as pathToFileURL5 } from "node:url";
 var toHex2 = (r, g, b) => `#${[r, g, b].map(
   (v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")
@@ -222678,8 +222993,8 @@ function derivePalette(swatches) {
   return { bg, ink, accent, others, clusters: all.slice(0, 12) };
 }
 async function loadPdfStyle() {
-  const bundled = join30(ROOT, "dist", "pdf-text.mjs");
-  const mod2 = import.meta.url.includes("/dist/") && existsSync26(bundled) ? await import(pathToFileURL5(bundled).href) : await import([".", "pdf-text.ts"].join("/"));
+  const bundled = join31(ROOT, "dist", "pdf-text.mjs");
+  const mod2 = import.meta.url.includes("/dist/") && existsSync27(bundled) ? await import(pathToFileURL5(bundled).href) : await import([".", "pdf-text.ts"].join("/"));
   return mod2.pdfStyle;
 }
 function fontFamilyName(raw) {
@@ -222873,7 +223188,7 @@ ${await get(new URL(href, url2).href)}`;
 }
 async function themeFromSample(input2, opts) {
   const isUrl = /^https?:\/\//i.test(input2);
-  const ev = isUrl ? await readUrlSample(input2, opts.fetchImpl) : /\.pdf$/i.test(input2) ? await readPdfSample(resolve25(input2)) : /\.(png|jpe?g|webp)$/i.test(input2) ? await readImageSample(resolve25(input2)) : (() => {
+  const ev = isUrl ? await readUrlSample(input2, opts.fetchImpl) : /\.pdf$/i.test(input2) ? await readPdfSample(resolve26(input2)) : /\.(png|jpe?g|webp)$/i.test(input2) ? await readImageSample(resolve26(input2)) : (() => {
     throw new Error(`unsupported sample ${input2}: use a PDF, PNG/JPEG or an http(s) URL`);
   })();
   const notes = [...ev.notes];
@@ -222936,10 +223251,10 @@ async function themeFromSample(input2, opts) {
       `accent ${accent} reads as large text only (contrast ${contrast(accent, bg).toFixed(1)}:1 on ${bg}).`
     );
   Theme.parse(theme);
-  const outDir = resolve25(opts.out ?? "slidecraft-theme");
-  mkdirSync26(outDir, { recursive: true });
-  const themePath = join30(outDir, `${opts.id}.json`);
-  writeFileSync24(themePath, `${JSON.stringify(theme, null, 2)}
+  const outDir = resolve26(opts.out ?? "slidecraft-theme");
+  mkdirSync27(outDir, { recursive: true });
+  const themePath = join31(outDir, `${opts.id}.json`);
+  writeFileSync25(themePath, `${JSON.stringify(theme, null, 2)}
 `);
   let formatPath;
   if (ev.margins && ev.kind !== "url") {
@@ -222962,8 +223277,8 @@ async function themeFromSample(input2, opts) {
       },
       source: `margins of ${source}`
     };
-    formatPath = join30(outDir, `${opts.id}.format.json`);
-    writeFileSync24(formatPath, `${JSON.stringify(fmt3, null, 2)}
+    formatPath = join31(outDir, `${opts.id}.format.json`);
+    writeFileSync25(formatPath, `${JSON.stringify(fmt3, null, 2)}
 `);
     notes.push(
       `Margins ${fmt3.margin.l}/${fmt3.margin.r}/${fmt3.margin.t}/${fmt3.margin.b} in (l/r/t/b) \u2014 set "format: ${basename8(formatPath)}" (path relative to the deck) to use them.`
@@ -222974,8 +223289,8 @@ async function themeFromSample(input2, opts) {
 
 // src/qa/calibrate.ts
 import { execFileSync as execFileSync5 } from "node:child_process";
-import { mkdirSync as mkdirSync27, readFileSync as readFileSync37, writeFileSync as writeFileSync25 } from "node:fs";
-import { join as join31 } from "node:path";
+import { mkdirSync as mkdirSync28, readFileSync as readFileSync37, writeFileSync as writeFileSync26 } from "node:fs";
+import { join as join32 } from "node:path";
 var CALIBRATION_STRINGS = [
   "Enterprise and mid-market hold 78% of profit on 41% of revenue",
   "Two well-funded competitors are preparing German launches in 2027, and switching costs make early share sticky.",
@@ -223096,11 +223411,11 @@ function compareCalibration(cases, pdf) {
   };
 }
 async function runCalibration(fonts, outDir) {
-  mkdirSync27(outDir, { recursive: true });
+  mkdirSync28(outDir, { recursive: true });
   const { scene, cases } = buildCalibrationScene(fonts);
-  const pptx = join31(outDir, "calibration.pptx");
-  writeFileSync25(pptx, await renderPptx(scene, new Date(Date.UTC(2026, 0, 1))));
-  writeFileSync25(join31(outDir, "expected.json"), JSON.stringify(cases, null, 2));
+  const pptx = join32(outDir, "calibration.pptx");
+  writeFileSync26(pptx, await renderPptx(scene, new Date(Date.UTC(2026, 0, 1))));
+  writeFileSync26(join32(outDir, "expected.json"), JSON.stringify(cases, null, 2));
   const d = await pptxConvertEngine.detect();
   if (!d.available)
     return {
@@ -223134,40 +223449,41 @@ async function runCalibration(fonts, outDir) {
     epoch: /* @__PURE__ */ new Date(),
     pptxPath: pptx
   });
-  const pdf = join31(outDir, "calibration.pdf");
+  const pdf = join32(outDir, "calibration.pdf");
   const r = compareCalibration(cases, pdf);
   const report = { ...r, pptx, pdf };
-  writeFileSync25(join31(outDir, "report.json"), JSON.stringify(report, null, 2));
+  writeFileSync26(join32(outDir, "report.json"), JSON.stringify(report, null, 2));
   return report;
 }
 
 // src/site.ts
 import {
   copyFileSync as copyFileSync8,
-  existsSync as existsSync27,
-  mkdirSync as mkdirSync28,
+  existsSync as existsSync28,
+  mkdirSync as mkdirSync29,
   readdirSync as readdirSync10,
   readFileSync as readFileSync38,
-  rmSync as rmSync10,
-  writeFileSync as writeFileSync26
+  rmSync as rmSync11,
+  writeFileSync as writeFileSync27
 } from "node:fs";
-import { basename as basename9, join as join32, relative as relative12, resolve as resolve26 } from "node:path";
+import { basename as basename9, join as join33, relative as relative12, resolve as resolve27 } from "node:path";
 var REPO = "https://github.com/eiler2005/slidecraft";
 var SITE = "https://eiler2005.github.io/slidecraft/";
 var TAGLINE = "Editable PowerPoint decks from one prompt";
-var SUMMARY = "Paste one prompt into ChatGPT, Claude or Codex and get an editable PowerPoint \u2014 action titles, sourced numbers and a review before hand-off. Not a picture of slides.";
+var SUMMARY = "Choose an editable library deck or direct the artwork. Both start with your decision and deliver a reviewed PowerPoint and PDF.";
 var FEATURED = ["fde-engineer-en-v2", "llm-concepts", "slidecraft-overview"];
-var DEMO = {
-  youtube: "https://www.youtube.com/watch?v=vNpDca4648Q",
-  mp4: "https://github.com/eiler2005/Storygro/releases/download/slidecraft-launch-2026-10-18/slidecraft-launch.mp4",
-  maker: "https://github.com/eiler2005/Storygro"
-};
 var MEDIA = [
-  ["docs/media/launch/slidecraft-launch-poster.png", "slidecraft-launch-poster.png"],
+  ["docs/media/launch/slidecraft-0.9.jpg", "slidecraft-0.9.jpg"],
+  ["docs/media/launch/slidecraft-0.9.mp4", "slidecraft-0.9.mp4"],
   ["docs/media/launch/social-preview.png", "og.png"],
-  ["docs/media/launch/icon-240.png", "icon.png"]
+  ["docs/media/launch/icon-240.png", "icon.png"],
+  ["docs/showcase/modes/slidecraft-overview-simple.pptx", "slidecraft-overview-simple.pptx"],
+  ["docs/showcase/modes/simple.png", "mode-simple.png"],
+  ["docs/showcase/modes/motion.png", "mode-motion.png"],
+  ["docs/showcase/modes/advanced.png", "mode-advanced.png"],
+  ["examples/slidecraft-overview-visuals/assets/style-board.png", "style-board.png"]
 ];
-function onePrompt(readme = readFileSync38(join32(ROOT, "README.md"), "utf8")) {
+function onePrompt(readme = readFileSync38(join33(ROOT, "README.md"), "utf8")) {
   const section = readme.split(/^## The easiest way: one prompt$/m)[1] ?? "";
   const block2 = /```text\n([\s\S]*?)\n```/.exec(section);
   if (!block2) throw new Error('README: no ```text block under "The easiest way: one prompt"');
@@ -223175,42 +223491,42 @@ function onePrompt(readme = readFileSync38(join32(ROOT, "README.md"), "utf8")) {
 }
 var esc5 = (s2) => s2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 async function buildSite(outDir = "site") {
-  const out = resolve26(outDir);
-  mkdirSync28(out, { recursive: true });
+  const out = resolve27(outDir);
+  mkdirSync29(out, { recursive: true });
   const storylines = loadStorylines();
   const themes = loadThemes();
   const g = await buildGallery({
-    out: join32(out, "gallery"),
+    out: join33(out, "gallery"),
     storylines,
     themes: themes.map((t) => t.id),
     width: 1200
   });
-  const hero = await buildHero(join32(out, "gallery", "hero.png"));
-  for (const [from, to] of MEDIA) copyFileSync8(join32(ROOT, from), join32(out, to));
+  const hero = await buildHero(join33(out, "gallery", "hero.png"));
+  for (const [from, to] of MEDIA) copyFileSync8(join33(ROOT, from), join33(out, to));
   const examples = [];
-  const dirs = readdirSync10(join32(ROOT, "examples")).filter((d) => existsSync27(join32(ROOT, "examples", d, "deck.yaml"))).sort(
+  const dirs = readdirSync10(join33(ROOT, "examples")).filter((d) => existsSync28(join33(ROOT, "examples", d, "deck.yaml"))).sort(
     (a, b) => a === "slidecraft-overview" ? -1 : b === "slidecraft-overview" ? 1 : a.localeCompare(b)
   );
   for (const dir of dirs) {
-    const deck = join32(ROOT, "examples", dir, "deck.yaml");
+    const deck = join33(ROOT, "examples", dir, "deck.yaml");
     const r = await buildDeck(deck, {
-      outDir: join32(out, "examples", dir),
+      outDir: join33(out, "examples", dir),
       formats: ["pptx", "pdf", "html", "onepager", "docx", "png"]
     });
     const cover = r.files.find((f) => f.kind === "png");
-    if (cover) copyFileSync8(cover.path, join32(out, "examples", dir, "cover.png"));
-    rmSync10(join32(out, "examples", dir, "previews"), { recursive: true, force: true });
+    if (cover) copyFileSync8(cover.path, join33(out, "examples", dir, "cover.png"));
+    rmSync11(join33(out, "examples", dir, "previews"), { recursive: true, force: true });
     examples.push({
       id: dir,
       title: r.scene?.title ?? dir,
       files: r.files.filter((f) => f.kind !== "png").map((f) => ({ kind: f.kind, path: relative12(out, f.path) }))
     });
   }
-  writeFileSync26(
-    join32(out, "index.html"),
+  writeFileSync27(
+    join33(out, "index.html"),
     page({ storylines, themes, examples, hero: relative12(out, hero), prompt: onePrompt() })
   );
-  writeFileSync26(join32(out, ".nojekyll"), "");
+  writeFileSync27(join33(out, ".nojekyll"), "");
   return { out, pages: 1, images: g.files.length + 1, examples: examples.length };
 }
 var KIND_LABEL = {
@@ -223275,7 +223591,7 @@ nav{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}h2{margin:56px 0 8px;font
 .hero{width:100%;border-radius:10px;border:1px solid var(--rule)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 28px}.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);font-weight:600;text-decoration:none}
 .btn.primary{background:var(--accent);color:var(--bg)}
-.demo{scroll-margin-top:24px}.demo .play{position:relative;display:block;border-radius:10px;overflow:hidden}.demo .play img{border-radius:10px;aspect-ratio:16/9}.demo .play span{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(11,31,58,.82);box-shadow:0 6px 24px rgba(0,0,0,.35)}.demo .play span::after{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #fff}
+.demo{scroll-margin-top:24px}.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#101c36}
 .demo figcaption{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;padding-top:10px}
 .prompt{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 12px}.prompt pre{margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
 .prompt button{position:absolute;top:10px;right:10px;font:600 13px/1 -apple-system,"Segoe UI",Arial,sans-serif;padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
@@ -223287,18 +223603,29 @@ nav{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}h2{margin:56px 0 8px;font
 figure{margin:0}img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:6px;background:#fff}
 figcaption{font-size:13px;color:var(--muted);padding-top:6px}figcaption b{color:var(--accent);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}.card figcaption span{display:block;margin-top:2px}
+.design-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.design-options figcaption{font-size:15px}.design-options figcaption b{font-size:18px;color:var(--ink)}
+@media(max-width:680px){.design-options{grid-template-columns:1fr}}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--rule);margin-top:64px;padding-top:16px}
 code{font-size:13px}
 </style></head><body><main>
-<header><nav><a href="#start">One prompt</a><a href="#demo">Watch demo</a><a href="#examples">Examples</a><a href="#diagrams">Diagrams</a><a href="#storylines">Storylines \xD7 themes</a><a href="#layouts">Layouts</a><a href="${REPO}/tree/main/docs">Documentation</a><a href="${REPO}">GitHub</a></nav>
+<header><nav><a href="#modes">Choose a mode</a><a href="#start">One prompt</a><a href="#demo">Watch demo</a><a href="#examples">Examples</a><a href="#diagrams">Diagrams</a><a href="#storylines">Storylines \xD7 themes</a><a href="#layouts">Layouts</a><a href="${REPO}/tree/main/docs">Documentation</a><a href="${REPO}">GitHub</a></nav>
 <h1>SlideCraft \u2014 ${esc5(TAGLINE)}</h1><p>${esc5(SUMMARY)}</p>
 <div class="cta"><a class="btn primary" href="#start">Copy the prompt</a><a class="btn" href="#examples">See example decks</a><a class="btn" href="${REPO}">GitHub</a></div>
-<figure class="demo" id="demo"><a class="play" href="${DEMO.youtube}" aria-label="Watch the SlideCraft demo on YouTube (65 seconds)"><img src="slidecraft-launch-poster.png" width="1920" height="1080" alt="SlideCraft demo: editable PowerPoint decks from one prompt"><span></span></a>
-<figcaption><span>SlideCraft in 65 seconds \xB7 English audio and on-screen captions</span><a href="${DEMO.youtube}">Watch on YouTube</a><a href="${DEMO.mp4}">Download MP4</a><span>Made with <a href="${DEMO.maker}">Storygro</a></span></figcaption></figure></header>
+<figure class="demo" id="demo"><video controls playsinline preload="none" poster="slidecraft-0.9.jpg" width="1280" height="720" aria-label="45-second SlideCraft 0.9 product demo"><source src="slidecraft-0.9.mp4" type="video/mp4"><a href="slidecraft-0.9.mp4">Download the SlideCraft demo</a></video>
+<figcaption><span>SlideCraft ${VERSION2} \xB7 45-second visual demo with on-screen text</span><a href="slidecraft-0.9.mp4" download>Download MP4</a><a href="${REPO}/releases/tag/v0.9.0">Release notes</a></figcaption></figure></header>
+<h2 id="modes">Choose how to make your deck</h2><p>The same five-step workflow, built two ways. Open slide 4 to explore each treatment.</p>
+<div class="grid design-options">
+<figure class="card"><a href="examples/slidecraft-overview/slidecraft-overview.pdf#page=4"><img loading="lazy" src="mode-simple.png" width="960" height="540" alt="Five separate native process steps"></a><figcaption><b>Simple \xB7 editable library</b><br>Delegate the design. Revise individual steps in the <a href="slidecraft-overview-simple.pptx">PowerPoint</a> and share the PDF.</figcaption></figure>
+<figure class="card"><a href="examples/slidecraft-overview-visuals/slidecraft-overview-visuals.html#4"><img loading="lazy" src="mode-advanced.png" width="960" height="540" alt="Five labelled glass tiles, with the automated step in cobalt"></a><figcaption><b>Advanced \xB7 visual builder</b><br>Choose the art direction or delegate it. See which objects became artwork in the <a href="examples/slidecraft-overview-visuals/slidecraft-overview-visuals.pptx">illustrated PowerPoint</a>.</figcaption></figure>
+</div>
+<h3>Available in either mode</h3><div class="grid design-options">
+<figure class="card"><a href="style-board.png"><img loading="lazy" src="style-board.png" width="960" height="540" alt="Editorial grid, material study and bold typography compared on the same two slides"></a><figcaption><b>GPT style board</b><br>Compare three looks, choose one or let the assistant decide. <a href="${REPO}/blob/main/docs/how-to/style-board.md">Use the style picker</a>.</figcaption></figure>
+<figure class="card"><a href="examples/slidecraft-overview/slidecraft-overview.html#4"><img loading="lazy" src="mode-motion.png" width="960" height="540" alt="Three native process steps after two advances"></a><figcaption><b>Click reveals</b><br><a href="examples/slidecraft-overview/slidecraft-overview.html#4">Play slide 4</a> and press \u2192 to reveal each step. The PDF includes all five.</figcaption></figure>
+</div>
 <h2 id="start">Start with one prompt</h2><p>No install, no YAML. Paste this into ChatGPT (agent mode), Codex, Claude or Claude Code \u2014 any assistant that can run code and open a link \u2014 and fill in the brackets.</p>
 <div class="prompt"><button type="button" id="copy">Copy</button><pre id="prompt">${esc5(d.prompt)}</pre></div>
-<p class="note">The assistant runs <code>npx @eiler2005/slidecraft</code> on its side, shows you the titles and covers to approve, then hands you the .pptx and a PDF. Tested with Codex and Claude Code. For repeat work, <a href="${REPO}#install">install it into your assistant</a>.</p>
-<ul class="points"><li><b>Native PowerPoint</b>Text, tables, charts, icons and notes stay editable \u2014 not a picture of slides.</li><li><b>A consulting method</b>Action titles, one message per slide, ${LAYOUTS.length} layouts with measured limits.</li><li><b>Checked before you see it</b>Every number sourced, totals add up, text fits by PowerPoint's own rules, a final visual review.</li></ul>
+<p class="note">Simple takes you directly to a reviewed PowerPoint and PDF. Advanced offers a choice of titles, covers and illustration. For repeat work, <a href="${REPO}#install">install it into your assistant</a>.</p>
+<ul class="points"><li><b>Editable PowerPoint</b>Revise native text, tables and charts. Replace an illustrated exhibit as a single picture.</li><li><b>A consulting method</b>Action titles, one message per slide, ${LAYOUTS.length} layouts with measured limits.</li><li><b>Reviewed before delivery</b>Check source figures, fit and readability in the exported files.</li></ul>
 <h2 id="examples">Example decks</h2><p>Built in CI from <code>examples/</code> with SlideCraft ${VERSION2}. Click a cover to page through the deck in your browser, or download any format.</p><div class="grid">${featured.map(card2).join("")}</div>
 <h3>More examples</h3><div class="grid">${ex}</div>
 <p><img class="hero" loading="lazy" src="${d.hero}" alt="Slides from SlideCraft example decks"></p>
@@ -223350,6 +223677,7 @@ function fitToLength(slides, meta3, target) {
   return slides.filter((_, i) => keep.has(i));
 }
 function scaffoldDeck(brief, storylineId, themeId) {
+  const { mode, motion } = authoringSettings(brief);
   const s2 = getStoryline(storylineId);
   if (!s2) throw new Error(`unknown storyline "${storylineId}"`);
   const slides = [];
@@ -223360,6 +223688,7 @@ function scaffoldDeck(brief, storylineId, themeId) {
       for (let i = 0; i < n; i++) {
         const layout = getLayout(slot.layouts[0]);
         if (!layout) continue;
+        const artwork = mode === "advanced" ? suggestArtwork(layout.id, slot.layouts) : void 0;
         const slide = {
           id: n > 1 ? `${slot.id}-${i + 1}` : slot.id,
           layout: layout.id,
@@ -223367,6 +223696,7 @@ function scaffoldDeck(brief, storylineId, themeId) {
           status: "ghost",
           ghost: {
             exhibit: `${layout.name}: ${slot.purpose}`.slice(0, 200),
+            ...artwork ? { artwork } : {},
             ...slot.inputs.length ? { data: `Needs: ${slot.inputs.join(", ")}`.slice(0, 200) } : {},
             confidence: slot.required ? "likely" : "speculative"
           }
@@ -223391,6 +223721,8 @@ Alternative layouts: ${slot.layouts.slice(1).join(", ")}` : ""}`;
     title: brief.goal.slice(0, 140),
     storyline: s2.id,
     theme: themeId,
+    mode,
+    ...motion ? { motion } : {},
     status: "ghost",
     language: brief.language,
     ...brief.brand?.footer ? { footer: brief.brand.footer } : {},
@@ -223399,20 +223731,61 @@ Alternative layouts: ${slot.layouts.slice(1).join(", ")}` : ""}`;
     slides: picked
   };
 }
+function suggestArtwork(layout, alternatives) {
+  if (["process-steps", "flowchart", "loop", "layer-stack"].includes(layout))
+    return "propose-diagram";
+  if (layout === "title" || layout === "text-image" || ["big-statement", "key-points"].includes(layout) && alternatives.includes("text-image")) {
+    return "text-free";
+  }
+}
 function registerWorkflowCommands(program2) {
+  program2.command("style-board").description("Prepare a GPT Image prompt for a deck-wide style reference, or generate the PNG").requiredOption("-b, --brief <path>", "brief.yaml").option("--generate", "send the prompt to the configured images API and save the board").option("--select <1|2|3>", "record a style direction in the brief").option("--json", "machine-readable output").action(async (o) => {
+    const brief = requireBrief(o.brief);
+    const board = planStyleBoard(brief, o.brief);
+    if (o.select !== void 0) {
+      if (!/^[123]$/.test(o.select)) throw new Error("--select takes 1, 2 or 3");
+      board.selected = board.directions[Number(o.select) - 1];
+    }
+    if (o.generate) await generateStyleBoard(board, openAiProvider());
+    if (o.select || o.generate) {
+      const doc = import_yaml13.default.parseDocument(readFileSync39(o.brief, "utf8"));
+      if (!brief.styleBoard) doc.set("styleBoard", true);
+      if (o.select) doc.set("styleChoice", board.selected);
+      writeFileSync28(o.brief, String(doc));
+    }
+    const exists = existsSync29(board.file);
+    if (wantsJson(o.json)) printJson({ ok: true, ...board, exists });
+    else
+      console.log(
+        `${board.selected ? `Selected direction: ${board.selected}
+` : ""}${exists ? "Saved reference" : "Planned reference"}: ${board.file}
+
+${board.prompt}`
+      );
+  });
   program2.command("templates").description("Suggest templates (storyline \xD7 theme) and outputs for a brief").requiredOption("-b, --brief <path>", "brief.yaml").option("--json", "machine-readable output").action(async (o) => {
     const brief = requireBrief(o.brief);
     const options = templateOptions(brief);
-    const output2 = await recommendOutput(brief.usage, getTheme(options[0].theme));
+    const settings = authoringSettings(brief);
+    const output2 = await recommendOutput(
+      brief.usage,
+      getTheme(options[0].theme),
+      settings.motion
+    );
+    const styleBoard = brief.styleBoard ? planStyleBoard(brief, o.brief) : void 0;
     const ranked = rankStorylines(brief).map((r) => ({
       id: r.storyline.id,
       score: +r.score.toFixed(1),
       matched: r.matched
     }));
     if (wantsJson(o.json)) {
-      printJson({ options, output: output2, ranked });
+      printJson({ ...settings, options, output: output2, ranked, styleBoard });
       return;
     }
+    console.log(
+      `${bold("Authoring mode")}  ${settings.mode}${settings.motion ? " with motion" : ""}`
+    );
+    if (styleBoard) console.log(`Style board  ${styleBoard.file}`);
     for (const opt of options)
       console.log(
         `${bold(opt.option)}  ${opt.storylineName} \xB7 ${opt.themeName}
@@ -223428,10 +223801,11 @@ ${bold("Outputs")}: ${output2.formats.join(", ")}  (pptx \u2190 ${output2.engine
   program2.command("pick").description("Render options A/B/C as contact sheets and open the picker page").requiredOption("-b, --brief <path>", "brief.yaml").option("--no-open", "do not open the page").option("--json", "machine-readable output").action(async (o) => {
     const brief = requireBrief(o.brief);
     const options = templateOptions(brief);
-    const out = join33(dirname15(resolve27(o.brief)), ".slidecraft", "picker.html");
-    await writePicker(options, out, brief.goal);
+    const out = join34(dirname16(resolve28(o.brief)), ".slidecraft", "picker.html");
+    const styleBoard = brief.styleBoard ? planStyleBoard(brief, o.brief) : void 0;
+    await writePicker(options, out, brief.goal, styleBoard);
     if (o.open && process.stdout.isTTY) openFile(out);
-    if (wantsJson(o.json)) printJson({ picker: out, options });
+    if (wantsJson(o.json)) printJson({ picker: out, options, styleBoard });
     else {
       console.log(`${green("\u2714")} ${relative13(process.cwd(), out)}`);
       options.forEach(
@@ -223462,11 +223836,11 @@ ${bold("Outputs")}: ${output2.formats.join(", ")}  (pptx \u2190 ${output2.engine
         ...o.option ? { option: o.option.toUpperCase() } : {}
       };
       doc.set("choice", choice);
-      writeFileSync27(o.brief, String(doc));
+      writeFileSync28(o.brief, String(doc));
       if (wantsJson(o.json)) {
         printJson({
           ok: true,
-          brief: relative13(process.cwd(), resolve27(o.brief)) || o.brief,
+          brief: relative13(process.cwd(), resolve28(o.brief)) || o.brief,
           choice
         });
         return;
@@ -223476,27 +223850,40 @@ ${bold("Outputs")}: ${output2.formats.join(", ")}  (pptx \u2190 ${output2.engine
   );
   program2.command("scaffold").description("Create a ghost deck.yaml from the chosen storyline (one slide per slot)").requiredOption("-b, --brief <path>", "brief.yaml").option("-o, --out <path>", "deck.yaml path (default: next to the brief)").option("--force", "overwrite an existing deck.yaml").option("--json", "machine-readable output").action(async (o) => {
     const brief = requireBrief(o.brief);
-    if (!brief.choice) throw new Error("brief has no choice yet \u2014 run `slidecraft choose` first");
-    const out = resolve27(o.out ?? join33(dirname15(resolve27(o.brief)), "deck.yaml"));
-    if (existsSync28(out) && !o.force)
+    const settings = authoringSettings(brief);
+    if (!brief.choice && settings.mode === "advanced")
+      throw new Error("Choose a template for the visual builder with `slidecraft choose`");
+    const choice = brief.choice ?? templateOptions(brief)[0];
+    const out = resolve28(o.out ?? join34(dirname16(resolve28(o.brief)), "deck.yaml"));
+    if (existsSync29(out) && !o.force)
       throw new Error(`${relative13(process.cwd(), out)} exists (use --force)`);
-    const deck = scaffoldDeck(brief, brief.choice.storyline, brief.choice.theme);
-    if (!deck.output) {
-      const plan = await recommendOutput(brief.usage, getTheme(brief.choice.theme));
-      deck.output = { formats: plan.formats, engines: plan.engines };
+    const deck = scaffoldDeck(brief, choice.storyline, choice.theme);
+    if (!deck.output || settings.motion && !brief.output?.formats) {
+      const plan = await recommendOutput(brief.usage, getTheme(choice.theme), settings.motion);
+      deck.output = { formats: plan.formats, engines: brief.output?.engines ?? plan.engines };
     }
-    mkdirSync29(dirname15(out), { recursive: true });
-    writeFileSync27(
+    mkdirSync30(dirname16(out), { recursive: true });
+    writeFileSync28(
       out,
       `${SCHEMA_LINE("deck")}# Ghost deck: write the action titles first, review the title chain, then fill content.
 ${import_yaml13.default.stringify(deck, { lineWidth: 0 })}`
     );
     const slides = deck.slides.length;
     if (wantsJson(o.json)) {
-      printJson({ ok: true, deck: relative13(process.cwd(), out) || out, slides });
+      printJson({
+        ok: true,
+        deck: relative13(process.cwd(), out) || out,
+        ...settings,
+        slides,
+        storyline: choice.storyline,
+        theme: choice.theme,
+        choiceSource: brief.choice ? "brief" : "recommended"
+      });
       return;
     }
-    console.log(`${green("\u2714")} ${relative13(process.cwd(), out)} (${slides} ghost slides)`);
+    console.log(
+      `${green("\u2714")} ${relative13(process.cwd(), out)} (${slides} ghost slides, ${deck.mode} mode)`
+    );
   });
   program2.command("gallery").description(
     "Render contact sheets (storyline \xD7 theme) and layout thumbnails into docs/gallery"
@@ -223618,7 +224005,7 @@ Use it: theme: ${relative13(process.cwd(), r.themePath)}   (path relative to dec
         theme: o.theme
       });
       if (o.render) {
-        const pdf = join33(dirname15(r.deckPath), "original.pdf");
+        const pdf = join34(dirname16(r.deckPath), "original.pdf");
         convertToPdf(file2, pdf);
         r.original = pdf;
       }
@@ -223655,7 +224042,7 @@ Use it: theme: ${relative13(process.cwd(), r.themePath)}   (path relative to dec
       );
   });
   program2.command("find").description("Find a phrase in ingested material; each hit comes with the citation to use").argument("<query>", "words to look for").option("--deck <deck>", "deck.yaml whose materials/ to search", "deck.yaml").option("--dir <dir>", "materials directory (overrides --deck)").option("--json", "machine-readable output").action((query, o) => {
-    const dir = resolve27(o.dir ?? join33(dirname15(resolve27(o.deck)), "materials"));
+    const dir = resolve28(o.dir ?? join34(dirname16(resolve28(o.deck)), "materials"));
     const hits = findInMaterials(query, dir);
     if (wantsJson(o.json)) printJson({ hits });
     else if (!hits.length) console.log("No matches.");
@@ -223863,7 +224250,7 @@ Open ${relative13(process.cwd(), r.picker)}; then --choose A|B|C`));
       t.fonts.body,
       ...t.fonts.cyrillic?.heading ? [t.fonts.cyrillic.heading] : []
     ];
-    const r = await runCalibration(fonts, resolve27(o.out));
+    const r = await runCalibration(fonts, resolve28(o.out));
     if (wantsJson(o.json)) {
       printJson(r);
       return;

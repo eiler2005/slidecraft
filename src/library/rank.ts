@@ -7,6 +7,7 @@ import type { Brief } from '../spec/brief.ts';
 import type { Storyline } from '../spec/storyline.ts';
 import type { Theme } from '../spec/theme.ts';
 import { loadStorylines, loadThemes } from './load.ts';
+import { startingTheme } from './style-board.ts';
 
 const STOP = new Set(
   'a an and are as at be by for from has have in is it of on or our that the their this to we with will you your deck slides presentation about need want make'.split(
@@ -39,6 +40,7 @@ export function rankStorylines(
     brief.ask ?? '',
     brief.context ?? '',
   ]
+    .filter((field) => !/^TODO\b/i.test(field))
     .join(' ')
     .toLowerCase();
   const words = new Set(tokens(text));
@@ -111,8 +113,9 @@ export function templateOptions(brief: Brief, themes: Theme[] = loadThemes()): T
   const second = ranked.find((r) => r.storyline.id !== best.storyline.id) ?? best;
   const themeIds = new Set(themes.map((t) => t.id));
   const pick = (s: Storyline, avoid: string[] = []) => {
-    if (brief.brand?.theme && themeIds.has(brief.brand.theme) && !avoid.includes(brief.brand.theme))
-      return brief.brand.theme;
+    for (const id of [brief.brand?.theme, startingTheme(brief.styleChoice)]) {
+      if (id && themeIds.has(id) && !avoid.includes(id)) return id;
+    }
     return (
       s.themes.find((t) => themeIds.has(t) && !avoid.includes(t)) ??
       themes.find((t) => !avoid.includes(t.id))!.id

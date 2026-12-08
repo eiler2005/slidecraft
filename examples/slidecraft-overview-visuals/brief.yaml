@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../schemas/brief.v1.json
+schemaVersion: 1
+id: slidecraft-overview-visuals
+goal: Show people who make decks for work how SlideCraft takes a brief through to a reviewed presentation.
+ask: Try SlideCraft on your next deck
+audience: { who: Consultants and teams presenting to decision-makers }
+task: product overview
+length: { slides: 12 }
+language: en
+mode: advanced
+styleBoard: true
+styleChoice: Material study
+tone: [clear, editorial]
+usage: [present-live, send-pdf]
+choice: { storyline: product-overview, theme: corporate-blue }

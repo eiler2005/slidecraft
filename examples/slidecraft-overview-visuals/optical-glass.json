@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "optical-glass",
+  "name": "Optical Glass",
+  "description": "Warm paper, ink-blue type and a cobalt editorial accent for visual-first keynotes.",
+  "bestFor": [
+    "strategy-recommendation",
+    "executive-update",
+    "business-case",
+    "client-proposal",
+    "research-readout"
+  ],
+  "mood": ["restrained", "analytical", "boardroom"],
+  "dark": false,
+  "prefers": "pptx",
+  "colors": {
+    "background": "#F7F5EF",
+    "surface": "#EDEEF3",
+    "ink": "#101E38",
+    "muted": "#4A5871",
+    "accent": "#1746DF",
+    "accentText": "#FFFFFF",
+    "accentSoft": "#DEE7FE",
+    "rule": "#C4CCDD",
+    "positive": "#2E7D5B",
+    "negative": "#B23A3A",
+    "titleInk": "#101E38"
+  },
+  "chart": ["#1746DF", "#101E38", "#557EDC", "#9DB2DD", "#4A5871", "#DEE7FE"],
+  "fonts": {
+    "heading": {
+      "family": "Arial",
+      "measure": "liberation-sans"
+    },
+    "body": {
+      "family": "Arial",
+      "measure": "liberation-sans"
+    }
+  },
+  "type": {
+    "cover": 40,
+    "title": 29,
+    "subtitle": 16,
+    "heading": 16,
+    "body": 15,
+    "minBody": 11,
+    "small": 10,
+    "source": 8,
+    "lineHeight": 1.2,
+    "titleWeight": "bold"
+  },
+  "decor": {
+    "kind": "rule",
+    "colors": ["#1746DF"],
+    "intensity": 1,
+    "onContent": false
+  },
+  "chrome": {
+    "titleRule": false,
+    "accentBar": true,
+    "pageNumbers": true,
+    "tracker": true
+  }
+}

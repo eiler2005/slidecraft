@@ -73,6 +73,12 @@ export function createContext(
     language: init.language ?? 'en',
     t: (key) => label(init.language, key),
 
+    reveal(step, compose) {
+      const start = nodes.length;
+      compose();
+      if (step > 0) for (const node of nodes.slice(start)) node.revealStep ??= step;
+    },
+
     paragraphs(items, opts = {}) {
       return items.map((t, i) => {
         const p = para(t, opts.bullet ? { bullet: true } : {});

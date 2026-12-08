@@ -144,6 +144,8 @@ export interface ComposeContext {
   icon(name: string, box: Box, opts?: { color?: string; field?: string }): PathNode;
   table(spec: TableSpec, box: Box): TableNode;
   chart(spec: ChartSpec, box: Box): ChartNode;
+  /** Present all objects composed within the callback on the same click. */
+  reveal(step: number, compose: () => void): void;
   add(node: SceneNode): void;
   issue(d: Diagnostic): void;
   /** Absolute JSON pointer for a slide-relative field. */

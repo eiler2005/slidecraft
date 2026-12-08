@@ -9,6 +9,6 @@
 5. **Same deck everywhere.** One Scene IR; every engine draws the same geometry.
 6. **Open by default, proprietary by choice.** The default path is MIT and works offline; proprietary engines are optional, called in place, never shipped.
 7. **Deterministic and inspectable.** Same input, same bytes; a manifest records engines, hashes, checks and limitations.
-8. **The human signs off.** Four checkpoints; `visual_review` is never set by a machine.
+8. **The user controls the level of involvement.** Simple delegates routine choices. Advanced offers four review points. A person records human visual review after inspecting the slides.
 9. **Small, independent pieces.** Storyline, layout, theme and format change independently; the harness tests every combination.
 10. **Docs are part of the product.** Generated reference cannot drift; guides are task-shaped.

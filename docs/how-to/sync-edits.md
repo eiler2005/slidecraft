@@ -4,6 +4,8 @@
 
 You built the deck and sent the PPTX. A partner rewrote two titles and a bullet in PowerPoint and sent it back. Rebuilding from `deck.yaml` would lose those edits. `slidecraft sync` reads the edited file and writes the text changes back into `deck.yaml`. The next build keeps them, with every check run again.
 
+For an art-directed exhibit, change baked-in words in the source drawing and replace the image. Native slide copy can still take the usual sync route.
+
 ```sh
 slidecraft sync slidecraft/germany/deck.yaml ~/Downloads/germany-partner-edits.pptx
 ```

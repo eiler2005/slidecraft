@@ -4,10 +4,14 @@
 
 Release versions must agree across npm, the lockfile, the Claude plugin, the MCP manifest, the generated catalogue and the committed CLI. A Git commit alone does not update npm or its README.
 
+The upcoming release has a version-specific checklist and a ready-to-edit release description. [0.9.0 handoff (Russian)](../releases/0.9.0-handoff.ru.md) · [Release notes](../releases/0.9.0.md)
+
 ## Prepare the version
 
+Set `RELEASE_VERSION` to the verified unused version for this release.
+
 ```sh
-npm run version:sync -- 0.8.0
+npm run version:sync -- "$RELEASE_VERSION"
 npm run gen
 npm run build
 npm run showcase
@@ -39,8 +43,8 @@ The publishing job grants `id-token: write`, uses Node 24 and npm's OIDC authent
 After the release commit is on `main` and CI is green:
 
 ```sh
-git tag -a v0.8.0 -m "SlideCraft 0.8.0"
-git push origin v0.8.0
+git tag -a "v$RELEASE_VERSION" -m "SlideCraft $RELEASE_VERSION"
+git push origin "v$RELEASE_VERSION"
 ```
 
 The release job rejects mismatched metadata or a commit outside `main`, checks generated output, runs the prepublish checks, rebuilds the bundle and tests the isolated PDF reader before publishing. GitHub Pages rebuilds separately on the `main` push. A failed run can be retried through **Actions → npm release → Run workflow**, using the existing tag. Do not move a published tag or reuse an npm version for different contents.
@@ -48,8 +52,9 @@ The release job rejects mismatched metadata or a commit outside `main`, checks g
 Verify the registry before creating the GitHub Release:
 
 ```sh
-npm view @eiler2005/slidecraft@0.8.0 version engines dist-tags --json
-npx -y @eiler2005/slidecraft@0.8.0 --version
+npm view "@eiler2005/slidecraft@$RELEASE_VERSION" version engines dist-tags --json
+# Run from an empty directory outside the clone.
+npm exec --yes --package="@eiler2005/slidecraft@$RELEASE_VERSION" -- slidecraft --version
 ```
 
 Create a GitHub Release for the verified tag with the version notes from `docs/releases/`. Check the npm page's version and README, the website's version and downloads, and the MCP manifest's package version. Updating `server.json` does not itself publish a new MCP Registry entry; use the registry publisher separately when needed.

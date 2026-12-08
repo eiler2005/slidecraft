@@ -2,7 +2,7 @@
 
 > **Audience:** first-time users · **Prerequisites:** Claude Code, Node ≥ 22.13 · **Last reviewed:** 2026-10-10
 
-You will install the plugin, describe a deck in one sentence, approve four checkpoints and get an editable PowerPoint and a PDF.
+This walkthrough uses Advanced to show each decision. For the shorter Simple workflow, give the assistant your goal, audience and sources and ask it to choose the design. [Quick start](../start-here.md)
 
 ## 1. Install (1 minute)
 
@@ -22,12 +22,12 @@ Check the engines on your machine (optional):
 Open Claude Code in an empty folder and type:
 
 ```text
-/slidecraft:new Our leadership team should approve moving customer support to a follow-the-sun model next quarter
+/slidecraft:new Use Advanced and show me the options. Our leadership team should approve moving customer support to a follow-the-sun model next quarter
 ```
 
 Claude creates `slidecraft/<deck-id>/brief.yaml` and asks at most four questions — the decision, the audience, what you will do with the deck (edit it together, send as PDF, present live…) and the length.
 
-**✅ CP1** — read the brief summary and say yes (or correct it).
+**✅ CP1** — confirm the audience and the decision. For live handoffs add motion. For a deck-wide design comparison ask for three GPT style directions before choosing a template. [Mode examples](../how-to/choose-authoring-mode.md)
 
 ## 3. Pick a template (1 minute)
 
@@ -53,7 +53,7 @@ slidecraft/<deck-id>/dist/<deck-id>.pdf
 slidecraft/<deck-id>/dist/previews/
 ```
 
-Everything in the PPTX is editable: text, tables and charts are native PowerPoint objects.
+In this fast deck, edit the native text, tables and charts in PowerPoint and share the PDF with readers. In an art deck, an illustration is a replaceable picture and the surrounding slide text can still be edited.
 
 ## Next
 

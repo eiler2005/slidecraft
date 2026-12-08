@@ -1,6 +1,6 @@
-<p align="center"><a href="https://www.youtube.com/watch?v=vNpDca4648Q"><img src="https://raw.githubusercontent.com/eiler2005/slidecraft/46b53a13d7960afdcd261f6b1d77755f213388d9/docs/media/launch/slidecraft-launch-poster.png" alt="Watch the SlideCraft demo: editable PowerPoint decks from one prompt" width="100%"></a></p>
+<p align="center"><a href="https://eiler2005.github.io/slidecraft/#demo"><img src="https://eiler2005.github.io/slidecraft/slidecraft-0.9.jpg" alt="SlideCraft 0.9.0. Cobalt glass slide cards and the title Your argument. Your look." width="100%"></a></p>
 
-<p align="center"><b><a href="https://www.youtube.com/watch?v=vNpDca4648Q">▶ Watch the 65-second demo</a></b> · <a href="https://github.com/eiler2005/Storygro/releases/download/slidecraft-launch-2026-10-18/slidecraft-launch.mp4">MP4</a> · made with <a href="https://github.com/eiler2005/Storygro">Storygro</a></p>
+<p align="center"><b><a href="https://eiler2005.github.io/slidecraft/#demo">▶ Watch the 45-second SlideCraft 0.9 demo</a></b> · <a href="https://eiler2005.github.io/slidecraft/slidecraft-0.9.mp4">MP4</a></p>
 
 <p align="center">
   <a href="https://github.com/eiler2005/slidecraft/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/eiler2005/slidecraft/ci.yml?branch=main&label=CI&style=flat&labelColor=0B1F3A&color=1F5FBF"></a>
@@ -13,12 +13,24 @@
 
 <p align="center">
   <b>Editable PowerPoint decks from one prompt.</b> Describe the goal, pick a look, ship a partner-ready deck.<br>
-  <a href="#the-easiest-way-one-prompt">One prompt</a> · <a href="#install">Install</a> · <a href="docs/tutorials/first-deck-in-10-minutes.md">First deck in 10 minutes</a> · <a href="https://eiler2005.github.io/slidecraft/">Gallery site</a> · <a href="docs/README.md">Docs</a> · <a href="ROADMAP.md">Roadmap</a> · <a href="CHANGELOG.md">Changelog</a>
+  <a href="#choose-your-mode">Choose a mode</a> · <a href="#the-easiest-way-one-prompt">One prompt</a> · <a href="#install">Install</a> · <a href="docs/tutorials/first-deck-in-10-minutes.md">First deck</a> · <a href="https://eiler2005.github.io/slidecraft/">Gallery</a> · <a href="docs/README.md">Docs</a> · <a href="ROADMAP.md">Roadmap</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 ---
 
-Paste [one prompt](#the-easiest-way-one-prompt) into ChatGPT, Claude or Codex and get an **editable PowerPoint** — action titles, sourced numbers and a review before hand-off. Not a picture of slides.
+Give your assistant the audience and the decision you want. SlideCraft builds a PowerPoint you can revise and a PDF you can send. Choose how your audience will experience the argument.
+
+## Choose your mode
+
+[Краткое руководство на русском](docs/start-here.ru.md)
+
+| Simple · editable library | Advanced · visual builder |
+|:---|:---|
+| [![Editable five-step workflow](docs/showcase/modes/simple.png)](docs/showcase/modes/slidecraft-overview-simple.pptx) | [![The same workflow drawn in clear and cobalt glass](docs/showcase/modes/advanced.png)](docs/showcase/modes/slidecraft-overview-visuals.pptx) |
+| Give the goal, audience and sources. SlideCraft picks the template and cover, builds with native PowerPoint objects and hands back the working deck and PDF. This is the default. | Explore template and cover options, or delegate the choices. The assistant can add illustrations and, at your request, give artwork priority over editability on one element, several slides or the whole deck. |
+| [Open the working PowerPoint](docs/showcase/modes/slidecraft-overview-simple.pptx) | [Open the illustrated PowerPoint](docs/showcase/modes/slidecraft-overview-visuals.pptx) |
+
+**Two options work in either mode.** Ask for a **GPT style board** to compare three looks for the whole deck, then choose one or let the assistant decide. Add **motion** to reveal a native process or evidence chain one step at a time in PowerPoint or HTML. PDF shows the full slide. [See the three styles](docs/how-to/style-board.md) · [See slide 4 after two clicks](docs/showcase/modes/motion.png) · [Mode guide](docs/how-to/choose-authoring-mode.md)
 
 ## The easiest way: one prompt
 
@@ -31,15 +43,16 @@ SlideCraft to make me an editable PowerPoint deck.
 Topic: [what the deck is about]
 For whom and why: [who will read it and what they should decide or do]
 Length: 15–20 slides
+Mode: [Simple for an editable library deck, or Advanced for a visual builder]
 Language: [English / Russian / …]
 Content: [your notes, key points, numbers with their sources, links or files]
-Style: [e.g. calm consulting look, dark keynote, or "match the colours of https://…"]
+Style (optional): [use our brand, show three GPT style directions, or choose for me]
 
-Follow the SlideCraft workflow: show me the action-title chain and 2–3 cover options before
-building, cite a source for every number, then give me the .pptx and a PDF.
+Use my sources for every number. Choose the design for me unless I requested options.
+Give me the reviewed .pptx and a PDF. Add click reveals if this is a live talk.
 ```
 
-The assistant runs `npx @eiler2005/slidecraft` on its side, writes the deck, checks it and hands you an editable PowerPoint. **Tested with Codex and Claude Code** on exactly this prompt — see what each made, unedited, with an independent review: [Codex](examples/llm-concepts/README.md) · [Claude Code](examples/llm-concepts-claude/README.md). ChatGPT in agent mode made a five-slide deck end to end from a shorter version of this prompt; the tool errors it hit on the way are fixed in 0.7.5. Claude.ai with code execution follows the same `AGENTS.md`; we have not run it ourselves yet. The content can be in any language. A chat without code execution can still write the `deck.yaml`; build it yourself with `npx @eiler2005/slidecraft build deck.yaml`. For repeat work, install it into your assistant ([install](#install)).
+Inside a checkout the assistant runs `node dist/slidecraft.mjs`. For a published version it can use `npx @eiler2005/slidecraft`. Codex and Claude Code both built decks from an earlier version of this prompt. You can inspect their original files and independent reviews. [Codex example](examples/llm-concepts/README.md) · [Claude Code example](examples/llm-concepts-claude/README.md) · [Install for repeat use](#install)
 
 ## What SlideCraft is
 
@@ -47,7 +60,7 @@ The assistant runs `npx @eiler2005/slidecraft` on its side, writes the deck, che
   <img src="docs/media/hero.png" alt="SlideCraft — six slides from the example decks in six themes: an executive summary, a hero number, a revenue waterfall, a 2×2 competition matrix, a gantt roadmap and a lessons slide" width="100%">
 </p>
 
-**SlideCraft** turns a goal into a consulting-grade presentation. You say what the deck must achieve and for whom. SlideCraft proposes templates for the task, builds the storyline and a ghost deck of action titles for you to approve, then writes the slides and renders them to an **editable PowerPoint, an accessible vector PDF and a self-contained HTML deck** — plus a one-pager and a Word memo when readers read rather than watch. A partner-style review closes the loop.
+**SlideCraft** turns a goal into a consulting-grade presentation. You say what the deck must achieve and for whom. SlideCraft proposes templates for the task, builds the storyline and a ghost deck of action titles for review, then writes the slides and renders them to an **editable PowerPoint, an accessible vector PDF and a self-contained HTML deck** — plus a one-pager and a Word memo when readers read rather than watch. A partner-style review closes the loop.
 
 It works with **any AI agent or LLM that can run a command**:
 - **Claude Code** — a plugin with skills and model-tiered agents;
@@ -61,14 +74,13 @@ Underneath is one **zero-install CLI**. Every layout is measured with metric-com
 
 ## Why an editable PowerPoint from one prompt
 
-Most AI deck tools end in a web page or a picture of slides, so someone rebuilds the deck in PowerPoint — where boards, clients and brand teams actually work. SlideCraft ends in a **`.pptx` whose text, tables, charts, notes and icons are native objects**, from one prompt in the assistant you already use. The model brings the words. SlideCraft brings what the model lacks:
+Board and client decks often go through several rounds of edits. SlideCraft keeps slide text, native tables, charts and notes accessible in PowerPoint. A deliberately illustrated diagram can be replaced as one picture. The same workflow supplies
+
 - the consulting method;
 - layouts with measured limits;
 - PowerPoint's own text rules;
 - source and number checks;
 - a final visual review.
-
-The deck is right the first time, and stays editable for the next round.
 
 **The honest limits.**
 - "One click" needs an assistant that can run code (ChatGPT agent mode, Codex, Claude with code execution, Claude Code).
@@ -87,7 +99,7 @@ This deck explains SlideCraft — and SlideCraft made it from [one `deck.yaml`](
 
 <p align="center"><b><a href="docs/showcase/slidecraft-overview.pdf">PDF</a></b> · <b><a href="docs/showcase/slidecraft-overview.pptx">PowerPoint</a></b> · <a href="docs/showcase/slidecraft-overview-onepager.pdf">one-page summary</a> · <a href="docs/examples.md">all examples</a></p>
 
-New here? [**Start here**](docs/start-here.md) — your first deck in ten minutes · [**What you can do**](docs/features.md) — capabilities by job to be done · [**Example library**](docs/examples.md) — thirteen finished decks to copy
+Open the illustrated edition to see which six slides use pictures and where tables and figures stayed editable. [Illustrated PowerPoint](docs/showcase/modes/slidecraft-overview-visuals.pptx) · [Slide-by-slide design choices](examples/slidecraft-overview-visuals/README.md) · [Getting started](docs/start-here.md) · [Example library](docs/examples.md)
 
 **See the results yourself:** a full run in every format with its review report in [`docs/showcase/orchestration-run/`](docs/showcase/orchestration-run/) · one deck in English and Russian made through the whole workflow in [`docs/showcase/fde-engineer/`](docs/showcase/fde-engineer/) ([example](examples/fde-engineer-en/README.md)) · originals next to SlideCraft's rebuilds and HTML, slide by slide, with `npm run comparison` → `comparison/index.html` · [where to find what](docs/how-to/see-results.md)
 
@@ -118,13 +130,13 @@ agent   › Built 11 slides. Review: 0 blockers, 2 majors fixed, 1 minor left.  
 
 ## How it works
 
-<p align="center"><img src="docs/assets/workflow/deck-workflow.svg" alt="SlideCraft workflow: brief, pick, storyline, ghost deck, build, review, visual QA, deliver — with the four checkpoints the user approves" width="100%"></p>
+<p align="center"><img src="docs/assets/workflow/deck-workflow.svg" alt="SlideCraft workflow: brief, pick, storyline, ghost deck, build, review, visual QA, deliver — with the four review points available in Advanced" width="100%"></p>
 
 **What a deck is made of.** Four independent layers, all plain files you can read and diff:
 
 | Layer | File | What it holds |
 |---|---|---|
-| Brief | `brief.yaml` | goal, ask, audience, how the deck will be used → which outputs |
+| Brief | `brief.yaml` | goal, ask, audience, authoring mode and intended use |
 | Storyline × theme | chosen from 14 × 7 | the shape of the argument for the task, and the look |
 | Content | `deck.yaml` (+ `sections/*.yaml`) | action titles and slide content against 73 layout contracts; `sources:`, `facts:` from Excel/CSV, cover visual, `language:` |
 | Your material | `materials/`, `assets/` | reports cited by page, data files, pictures |
@@ -133,7 +145,7 @@ Layouts turn the content into one **Scene IR**; engines translate it into editab
 HTML, a one-pager and a Word memo. Text is laid out with PowerPoint's measured rules, so the
 HTML and the PPTX break lines the same way.
 
-**How it is assembled** — eight stages, four checkpoints you approve (the top row of the picture above): brief → pick a template → storyline → ghost deck of action titles → build → review → visual QA → deliver.
+Both modes use a brief, template, storyline, title chain, build, review, visual QA and delivery. Simple delegates routine design decisions. Advanced lets you review the brief, template, titles and final result, or delegate any of those choices.
 
 **How it is checked.** Automatic checks after every build (fit without truncation, sources for
 every number, the same number everywhere, contrast, geometry); a copy-fit loop and a partner
@@ -223,7 +235,7 @@ Write `deck.yaml` by hand: [tutorial](docs/tutorials/cli-without-agent.md) · [d
 
 | File | What it is |
 |---|---|
-| `<id>.pptx` | Editable PowerPoint: native text boxes, tables and charts, speaker notes, slide masters per theme |
+| `<id>.pptx` | Editable PowerPoint: native text boxes, tables and charts, speaker notes, slide masters per theme, and [optional click reveals](docs/how-to/reveal-steps.md) |
 | `<id>.pdf` | Tagged, accessible vector PDF: headings, alt text, table headers, source links (or PowerPoint-rendered with `pptx-convert`) |
 | `<id>.html` | One self-contained file: keyboard navigation, presenter notes (`N`), print to PDF |
 | `<id>-onepager.pdf` | A4 one-page summary: the title chain with slide thumbnails |
@@ -263,6 +275,8 @@ Additional chart variants: `chart-takeaway` supports dumbbell, slopegraph, bump,
 Contracts, limits and thumbnails: [layouts reference](docs/reference/layouts.gen.md). Add your own: [add a layout](docs/how-to/add-layout.md).
 
 ## Roadmap
+
+The next release plan covers the two authoring modes, optional motion and GPT style boards. [Maintainer handoff for 0.9.0 (Russian)](docs/releases/0.9.0-handoff.ru.md) · [Release notes](docs/releases/0.9.0.md)
 
 Shipped in 0.8:
 - **native diagram library:** 27 new layouts and six analytical variants, bringing the library to 73 layouts;

@@ -2,6 +2,10 @@
 
 SlideCraft ships in milestones. Each one ends with something people can use, tests that guard it and docs that explain it.
 
+## v0.9 — release
+
+Simple and Advanced authoring share a deck-wide GPT style board and optional live motion. The example compares editable and illustrated treatments of the same content. The release video shows both modes and their optional controls. [Example](examples/slidecraft-overview-visuals/README.md) · [Release checklist](docs/releases/0.9.0-handoff.ru.md)
+
 ## v0.1 — shipped
 
 **M0 Foundation · M1 Rendering core · M2 Guided workflow · Library v0**

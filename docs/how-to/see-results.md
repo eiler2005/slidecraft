@@ -23,6 +23,7 @@ Produce the review files with `slidecraft visual-qa <deck.yaml>` ([guide](visual
 | What | Where |
 |---|---|
 | SlideCraft's own deck in PPTX, PDF, one-pager and a contact sheet | [`docs/showcase/`](../showcase/) |
+| Slide 4 as a complete handout, a click reveal and a labelled illustration | [Mode comparison](choose-authoring-mode.md) · [Illustrated PDF](../showcase/modes/slidecraft-overview-visuals.pdf) |
 | A complete run in every format — PPTX, PDF, HTML, one-pager, PowerPoint renders, review report | [`docs/showcase/orchestration-run/`](../showcase/orchestration-run/) |
 | One deck in English and Russian, made through the whole workflow: PPTX, PDF, HTML, PowerPoint renders, review report | [`docs/showcase/fde-engineer/`](../showcase/fde-engineer/) · sources in [`examples/fde-engineer-en`](../../examples/fde-engineer-en/) and [`-ru`](../../examples/fde-engineer-ru/) |
 | The same deck's second edition with stock photo, sampled theme, value chain, icons, 7S, combo chart and the totals check | [`docs/showcase/fde-engineer/en-v2/`](../showcase/fde-engineer/en-v2/) · [how it was made](../../examples/fde-engineer-en-v2/README.md) |

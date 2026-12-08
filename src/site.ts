@@ -24,20 +24,20 @@ const REPO = 'https://github.com/eiler2005/slidecraft';
 const SITE = 'https://eiler2005.github.io/slidecraft/';
 const TAGLINE = 'Editable PowerPoint decks from one prompt';
 const SUMMARY =
-  'Paste one prompt into ChatGPT, Claude or Codex and get an editable PowerPoint — action titles, sourced numbers and a review before hand-off. Not a picture of slides.';
+  'Choose an editable library deck or direct the artwork. Both start with your decision and deliver a reviewed PowerPoint and PDF.';
 /** Shown first under "Example decks": a cover photo, a framework deck, the deck about SlideCraft. */
 const FEATURED = ['fde-engineer-en-v2', 'llm-concepts', 'slidecraft-overview'];
-/** The launch film lives on YouTube and as a Storygro release asset (video tooling moved to Storygro). */
-const DEMO = {
-  youtube: 'https://www.youtube.com/watch?v=vNpDca4648Q',
-  mp4: 'https://github.com/eiler2005/Storygro/releases/download/slidecraft-launch-2026-10-18/slidecraft-launch.mp4',
-  maker: 'https://github.com/eiler2005/Storygro',
-};
-/** Launch media copied next to the page: the demo poster, the social card and the icon. */
+/** Media used by the landing page. Mode previews come from the showcase decks. */
 const MEDIA: [string, string][] = [
-  ['docs/media/launch/slidecraft-launch-poster.png', 'slidecraft-launch-poster.png'],
+  ['docs/media/launch/slidecraft-0.9.jpg', 'slidecraft-0.9.jpg'],
+  ['docs/media/launch/slidecraft-0.9.mp4', 'slidecraft-0.9.mp4'],
   ['docs/media/launch/social-preview.png', 'og.png'],
   ['docs/media/launch/icon-240.png', 'icon.png'],
+  ['docs/showcase/modes/slidecraft-overview-simple.pptx', 'slidecraft-overview-simple.pptx'],
+  ['docs/showcase/modes/simple.png', 'mode-simple.png'],
+  ['docs/showcase/modes/motion.png', 'mode-motion.png'],
+  ['docs/showcase/modes/advanced.png', 'mode-advanced.png'],
+  ['examples/slidecraft-overview-visuals/assets/style-board.png', 'style-board.png'],
 ];
 
 /** The one-prompt block from the README, so the site and the README never disagree. */
@@ -186,7 +186,7 @@ nav{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}h2{margin:56px 0 8px;font
 .hero{width:100%;border-radius:10px;border:1px solid var(--rule)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 28px}.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);font-weight:600;text-decoration:none}
 .btn.primary{background:var(--accent);color:var(--bg)}
-.demo{scroll-margin-top:24px}.demo .play{position:relative;display:block;border-radius:10px;overflow:hidden}.demo .play img{border-radius:10px;aspect-ratio:16/9}.demo .play span{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(11,31,58,.82);box-shadow:0 6px 24px rgba(0,0,0,.35)}.demo .play span::after{content:"";position:absolute;left:33px;top:24px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #fff}
+.demo{scroll-margin-top:24px}.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#101c36}
 .demo figcaption{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;padding-top:10px}
 .prompt{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 12px}.prompt pre{margin:0;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
 .prompt button{position:absolute;top:10px;right:10px;font:600 13px/1 -apple-system,"Segoe UI",Arial,sans-serif;padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
@@ -198,18 +198,29 @@ nav{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}h2{margin:56px 0 8px;font
 figure{margin:0}img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:6px;background:#fff}
 figcaption{font-size:13px;color:var(--muted);padding-top:6px}figcaption b{color:var(--accent);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}.card figcaption span{display:block;margin-top:2px}
+.design-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.design-options figcaption{font-size:15px}.design-options figcaption b{font-size:18px;color:var(--ink)}
+@media(max-width:680px){.design-options{grid-template-columns:1fr}}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--rule);margin-top:64px;padding-top:16px}
 code{font-size:13px}
 </style></head><body><main>
-<header><nav><a href="#start">One prompt</a><a href="#demo">Watch demo</a><a href="#examples">Examples</a><a href="#diagrams">Diagrams</a><a href="#storylines">Storylines × themes</a><a href="#layouts">Layouts</a><a href="${REPO}/tree/main/docs">Documentation</a><a href="${REPO}">GitHub</a></nav>
+<header><nav><a href="#modes">Choose a mode</a><a href="#start">One prompt</a><a href="#demo">Watch demo</a><a href="#examples">Examples</a><a href="#diagrams">Diagrams</a><a href="#storylines">Storylines × themes</a><a href="#layouts">Layouts</a><a href="${REPO}/tree/main/docs">Documentation</a><a href="${REPO}">GitHub</a></nav>
 <h1>SlideCraft — ${esc(TAGLINE)}</h1><p>${esc(SUMMARY)}</p>
 <div class="cta"><a class="btn primary" href="#start">Copy the prompt</a><a class="btn" href="#examples">See example decks</a><a class="btn" href="${REPO}">GitHub</a></div>
-<figure class="demo" id="demo"><a class="play" href="${DEMO.youtube}" aria-label="Watch the SlideCraft demo on YouTube (65 seconds)"><img src="slidecraft-launch-poster.png" width="1920" height="1080" alt="SlideCraft demo: editable PowerPoint decks from one prompt"><span></span></a>
-<figcaption><span>SlideCraft in 65 seconds · English audio and on-screen captions</span><a href="${DEMO.youtube}">Watch on YouTube</a><a href="${DEMO.mp4}">Download MP4</a><span>Made with <a href="${DEMO.maker}">Storygro</a></span></figcaption></figure></header>
+<figure class="demo" id="demo"><video controls playsinline preload="none" poster="slidecraft-0.9.jpg" width="1280" height="720" aria-label="45-second SlideCraft 0.9 product demo"><source src="slidecraft-0.9.mp4" type="video/mp4"><a href="slidecraft-0.9.mp4">Download the SlideCraft demo</a></video>
+<figcaption><span>SlideCraft ${VERSION} · 45-second visual demo with on-screen text</span><a href="slidecraft-0.9.mp4" download>Download MP4</a><a href="${REPO}/releases/tag/v0.9.0">Release notes</a></figcaption></figure></header>
+<h2 id="modes">Choose how to make your deck</h2><p>The same five-step workflow, built two ways. Open slide 4 to explore each treatment.</p>
+<div class="grid design-options">
+<figure class="card"><a href="examples/slidecraft-overview/slidecraft-overview.pdf#page=4"><img loading="lazy" src="mode-simple.png" width="960" height="540" alt="Five separate native process steps"></a><figcaption><b>Simple · editable library</b><br>Delegate the design. Revise individual steps in the <a href="slidecraft-overview-simple.pptx">PowerPoint</a> and share the PDF.</figcaption></figure>
+<figure class="card"><a href="examples/slidecraft-overview-visuals/slidecraft-overview-visuals.html#4"><img loading="lazy" src="mode-advanced.png" width="960" height="540" alt="Five labelled glass tiles, with the automated step in cobalt"></a><figcaption><b>Advanced · visual builder</b><br>Choose the art direction or delegate it. See which objects became artwork in the <a href="examples/slidecraft-overview-visuals/slidecraft-overview-visuals.pptx">illustrated PowerPoint</a>.</figcaption></figure>
+</div>
+<h3>Available in either mode</h3><div class="grid design-options">
+<figure class="card"><a href="style-board.png"><img loading="lazy" src="style-board.png" width="960" height="540" alt="Editorial grid, material study and bold typography compared on the same two slides"></a><figcaption><b>GPT style board</b><br>Compare three looks, choose one or let the assistant decide. <a href="${REPO}/blob/main/docs/how-to/style-board.md">Use the style picker</a>.</figcaption></figure>
+<figure class="card"><a href="examples/slidecraft-overview/slidecraft-overview.html#4"><img loading="lazy" src="mode-motion.png" width="960" height="540" alt="Three native process steps after two advances"></a><figcaption><b>Click reveals</b><br><a href="examples/slidecraft-overview/slidecraft-overview.html#4">Play slide 4</a> and press → to reveal each step. The PDF includes all five.</figcaption></figure>
+</div>
 <h2 id="start">Start with one prompt</h2><p>No install, no YAML. Paste this into ChatGPT (agent mode), Codex, Claude or Claude Code — any assistant that can run code and open a link — and fill in the brackets.</p>
 <div class="prompt"><button type="button" id="copy">Copy</button><pre id="prompt">${esc(d.prompt)}</pre></div>
-<p class="note">The assistant runs <code>npx @eiler2005/slidecraft</code> on its side, shows you the titles and covers to approve, then hands you the .pptx and a PDF. Tested with Codex and Claude Code. For repeat work, <a href="${REPO}#install">install it into your assistant</a>.</p>
-<ul class="points"><li><b>Native PowerPoint</b>Text, tables, charts, icons and notes stay editable — not a picture of slides.</li><li><b>A consulting method</b>Action titles, one message per slide, ${LAYOUTS.length} layouts with measured limits.</li><li><b>Checked before you see it</b>Every number sourced, totals add up, text fits by PowerPoint's own rules, a final visual review.</li></ul>
+<p class="note">Simple takes you directly to a reviewed PowerPoint and PDF. Advanced offers a choice of titles, covers and illustration. For repeat work, <a href="${REPO}#install">install it into your assistant</a>.</p>
+<ul class="points"><li><b>Editable PowerPoint</b>Revise native text, tables and charts. Replace an illustrated exhibit as a single picture.</li><li><b>A consulting method</b>Action titles, one message per slide, ${LAYOUTS.length} layouts with measured limits.</li><li><b>Reviewed before delivery</b>Check source figures, fit and readability in the exported files.</li></ul>
 <h2 id="examples">Example decks</h2><p>Built in CI from <code>examples/</code> with SlideCraft ${VERSION}. Click a cover to page through the deck in your browser, or download any format.</p><div class="grid">${featured.map(card).join('')}</div>
 <h3>More examples</h3><div class="grid">${ex}</div>
 <p><img class="hero" loading="lazy" src="${d.hero}" alt="Slides from SlideCraft example decks"></p>

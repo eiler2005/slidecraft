@@ -1,13 +1,13 @@
 ---
 name: new
-description: Create a presentation, slide deck, pitch deck, board update, proposal, keynote or story talk from a goal. Runs the full SlideCraft workflow — brief, template pick, storyline, ghost deck, build to editable PPTX / PDF / HTML, and partner-grade review — with the user approving four checkpoints. Use whenever someone asks for a deck or slides, even without naming SlideCraft.
+description: Create a presentation, slide deck, pitch deck, board update, proposal, keynote or story talk from a goal. Runs the full SlideCraft workflow — brief, template pick, storyline, ghost deck, build to editable PPTX / PDF / HTML, and partner-grade review — with a low-interaction library route or a visual builder. Use whenever someone asks for a deck or slides, even without naming SlideCraft.
 argument-hint: "[what the deck must achieve, for whom]"
 allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Agent, Bash(node ${CLAUDE_PLUGIN_ROOT}/dist/slidecraft.mjs *), Bash(open *), Bash(mkdir *)
 ---
 
 # SlideCraft — new deck
 
-You run the whole workflow in this session. Sub-agents produce files; **every checkpoint (✅) is a conversation with the user here** — never skip one, never let a sub-agent ask the user.
+Follow the user's stated preference. **Simple** (default) uses editable library layouts and a native cover. Choose the recommended template and cover, check the title chain yourself and deliver the reviewed deck. Ask only for a missing fact or decision that materially affects the result. **Advanced** offers the brief, template, title chain and final review as checkpoints. Show alternatives when the user wants them and honour delegated choices.
 
 CLI (zero install): `node "${CLAUDE_PLUGIN_ROOT}/dist/slidecraft.mjs" <command>` — below written as `sc <command>`. All commands accept `--json`.
 
@@ -16,17 +16,18 @@ Workspace: `./slidecraft/<deck-id>/` in the user's current directory (`brief.yam
 ## 1 · Brief ✅ CP1
 
 1. `sc new <deck-id> --goal "<goal>" --audience "<who>"` scaffolds `brief.yaml` and a ghost `deck.yaml`.
+   Use `sc new --mode simple|advanced`. In either mode, `--motion` enables native click reveals and `--style-board` plans three visual directions. For a requested board, use `sc style-board -b <brief> --json`, generate its PNG with the image tool, and record the user's or delegated choice with `--select 1|2|3`. Use the selected direction in the theme and slide layouts. Simple keeps all slide content native. In Advanced, choose text-free illustrations as needed. Editable content is the default. At the user's request, visual impact can take precedence for an element, selected slides or the entire deck. Record the scope and verify any labels or facts drawn into images.
 2. Fill `brief.yaml` from what the user said ($ARGUMENTS) and their materials. Ask only what is missing, in **one** AskUserQuestion round (max 4 questions):
    - **Decision / ask** — what should the audience decide or do?
    - **Audience** — who, what they already accept, what they worry about.
    - **What will you do with the deck?** → `usage`: `edit-together` (default), `send-pdf`, `present-live`, `web-link`, `automation`, `codex`.
    - Length, language, brand footer if relevant.
 3. Run `sc templates --brief slidecraft/<id>/brief.yaml --json` and tell the user, in two lines, the recommended outputs and engines with the reason (from `output.rationale`). Details: `${CLAUDE_PLUGIN_ROOT}/docs/how-to/choose-output-engine.md`.
-4. Show the brief back in 4–6 bullets and get a yes. **Do not proceed without it.**
+4. In Advanced, offer a brief review and apply any decisions the user has already delegated.
 
 ## 2 · Pick a template ✅ CP2
 
-Use the `pick` skill procedure: `sc pick --brief … --json` renders options A/B/C as contact sheets and opens `picker.html`. **Read the three PNGs yourself** (Read tool) so you can describe them. Ask with AskUserQuestion: options A, B, C — label = storyline · theme, description = the arc and why; `preview` = an ASCII outline of the first 6 slide titles. Then `sc choose --brief … --option <A|B|C>` (or `--storyline/--theme` if they mixed).
+In Simple, `sc scaffold --brief … --force` uses the recommended template. In Advanced use the `pick` skill and `sc choose --brief … --option <A|B|C>`. Record a delegated choice yourself.
 
 ## 3 · Storyline (Opus)
 
@@ -34,15 +35,15 @@ Delegate to the **deck-strategist** agent: give it the brief path, the chosen st
 
 ## 4 · Ghost deck ✅ CP3
 
-Show the user the **title chain only** (numbered action titles, one line each) plus the governing thought. Ask: approve, or which titles/sections to change. Iterate until approved. This is the cheapest moment to change the story. `sc build slidecraft/<id>/deck.yaml -f png` renders ghost slides if they want to see them.
+Review the governing thought and numbered titles. Show them in Advanced when the user wants to steer. If a labelled illustration would clarify a stable process or relationship, include the candidate slide numbers and one reason each. Explain that the drawn labels and arrows become one static picture. Offer the proposed slides, selected numbers, native diagrams, or delegated choice across the deck. Honour an earlier explicit choice. Title approval alone keeps diagrams native. In Advanced the agent can choose text-free illustrations. Record selected IDs and source exhibits in `storyline.md` for the slide writers. `sc build slidecraft/<id>/deck.yaml -f png` renders the ghost slides.
 
 ## 5 · Build (Sonnet, parallel)
 
-Split slides by section. For each section, launch a **slide-writer** agent (in parallel) with: deck path, slide ids, the layout contracts (`sc layouts <id> --json`), the brief and materials. Each writes `slidecraft/<id>/sections/<section>.yaml` (a YAML list of complete slides) — never deck.yaml. Then replace those ghost slides in `deck.yaml` with `- include: sections/<section>.yaml` entries, set `status: draft`, and run:
+Split slides by section. Give each **slide-writer** the deck path, slide IDs, layout contracts (`sc layouts <id> --json`), brief and materials. For selected illustrated diagrams, pass the slide IDs and editable sources recorded at title review, plus the approved local asset when available. Each writer produces `slidecraft/<id>/sections/<section>.yaml` as a list of complete slides. Replace the corresponding ghost slides in `deck.yaml` with `- include: sections/<section>.yaml` entries and set `status: draft` before building.
 
 `sc build slidecraft/<id>/deck.yaml --json` (formats/engines from the brief's output plan; flags `--pptx-engine`, `--pdf-engine`).
 
-**Cover choice ✅ (repo rule).** Never default the cover. `sc covers <deck> --json` (add `--stock` when the cover has an `imageQuery`) renders 2–3 options — the motifs that fit the title best and a photo — to `.slidecraft/covers/` with a picker page and facts. Compare them yourself against the deck's message and look: does it say what the deck is about, does it fit the theme colours, is the title still the first thing seen, is a photo sharp (≥ 144 ppi), licensed, free of private people and logos? Recommend one with a one-line reason per option, show the picker to the user, then `sc covers <deck> --choose <A|B|C>`.
+**Cover choice.** Run `sc covers <deck> --json`, compare the alternatives for message, theme, title legibility and image quality, and record the selection with `sc covers <deck> --choose <A|B|C>`. In Simple select the best native motif. In Advanced show the options when the user wants control, or choose within their delegation. Use stock pictures only when the brief calls for them.
 
 ## 6 · Review ✅ CP4
 

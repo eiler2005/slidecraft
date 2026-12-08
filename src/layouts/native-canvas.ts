@@ -5,7 +5,7 @@ import type { LayoutDef } from './types.ts';
 /**
  * A deliberately small, PowerPoint-native drawing vocabulary. Unlike `freeform`,
  * it never passes HTML to Chrome: every entry becomes a separately editable PPTX object.
- * Coordinates are percentages of the standard slide body, not the full page.
+ * Coordinates are body-relative by default; page-relative artwork is opt-in.
  */
 const position = z.number().min(0).max(100);
 const size = z.number().positive().max(100);
@@ -60,23 +60,41 @@ const line = z
     arrowEnd: z.boolean().optional(),
   })
   .strict();
+const image = z
+  .object({
+    kind: z.literal('image'),
+    x: position,
+    y: position,
+    w: size,
+    h: size,
+    path: z.string().min(1).describe('Image path relative to the deck file'),
+    alt: z.string().min(1).max(900).describe('Describe the artwork and transcribe meaningful text'),
+    fit: z.enum(['contain', 'cover']).default('contain'),
+  })
+  .strict();
 const schema = z
   .object({
+    coordinateSpace: z
+      .enum(['body', 'page'])
+      .optional()
+      .describe(
+        'Percentages of the slide body (default) or the full slide; pair page with frame: none for full-bleed art',
+      ),
     elements: z
-      .array(z.discriminatedUnion('kind', [rect, ellipse, text, line]))
+      .array(z.discriminatedUnion('kind', [rect, ellipse, text, line, image]))
       .min(1)
       .max(120),
   })
   .strict();
 type Element = z.infer<typeof schema>['elements'][number];
 
-function box(ctx: Parameters<LayoutDef<typeof schema>['compose']>[0], e: Element): Box {
+function box(area: Box, e: Element): Box {
   if (!('w' in e) || !('h' in e)) throw new Error(`${e.kind} does not have a box`);
   return {
-    x: ctx.body.x + (e.x / 100) * ctx.body.w,
-    y: ctx.body.y + (e.y / 100) * ctx.body.h,
-    w: (e.w / 100) * ctx.body.w,
-    h: (e.h / 100) * ctx.body.h,
+    x: area.x + (e.x / 100) * area.w,
+    y: area.y + (e.y / 100) * area.h,
+    w: (e.w / 100) * area.w,
+    h: (e.h / 100) * area.h,
   };
 }
 
@@ -156,24 +174,25 @@ export const nativeCanvas: LayoutDef<typeof schema> = {
     },
   ],
   compose(ctx, c) {
+    const area = c.coordinateSpace === 'page' ? ctx.page : ctx.body;
     for (const [index, e] of c.elements.entries()) {
       if (e.kind === 'rect') {
-        ctx.rect(box(ctx, e), {
+        ctx.rect(box(area, e), {
           fill: e.fill,
           fillOpacity: e.opacity,
-          radius: e.radius ? (e.radius / 100) * Math.min(ctx.body.w, ctx.body.h) : undefined,
+          radius: e.radius ? (e.radius / 100) * Math.min(area.w, area.h) : undefined,
           stroke: e.stroke ? { color: e.stroke, width: e.strokeWidth ?? 1 } : undefined,
           role: 'native-canvas-rect',
         });
       } else if (e.kind === 'ellipse') {
-        ctx.ellipse(box(ctx, e), {
+        ctx.ellipse(box(area, e), {
           fill: e.fill,
           fillOpacity: e.opacity,
           stroke: e.stroke ? { color: e.stroke, width: e.strokeWidth ?? 1 } : undefined,
           role: 'native-canvas-ellipse',
         });
       } else if (e.kind === 'text') {
-        ctx.text(e.text, box(ctx, e), {
+        ctx.text(e.text, box(area, e), {
           font: e.font,
           size: e.size,
           color: e.color ?? ctx.colors.ink,
@@ -186,12 +205,17 @@ export const nativeCanvas: LayoutDef<typeof schema> = {
           field: `elements/${index}/text`,
           role: 'native-canvas-text',
         });
+      } else if (e.kind === 'image') {
+        ctx.image(box(area, e), e.path, e.alt, {
+          fit: e.fit,
+          field: `elements/${index}/path`,
+        });
       } else {
         ctx.line(
-          ctx.body.x + (e.x1 / 100) * ctx.body.w,
-          ctx.body.y + (e.y1 / 100) * ctx.body.h,
-          ctx.body.x + (e.x2 / 100) * ctx.body.w,
-          ctx.body.y + (e.y2 / 100) * ctx.body.h,
+          area.x + (e.x1 / 100) * area.w,
+          area.y + (e.y1 / 100) * area.h,
+          area.x + (e.x2 / 100) * area.w,
+          area.y + (e.y2 / 100) * area.h,
           { color: e.color, width: e.width },
           { arrowEnd: e.arrowEnd, role: 'native-canvas-line' },
         );

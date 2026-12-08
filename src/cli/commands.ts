@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import type { Command } from 'commander';
+import { type Command, InvalidArgumentError, Option } from 'commander';
 import YAML from 'yaml';
 import { z } from 'zod';
 import { detect, engines } from '../backends/registry.ts';
@@ -14,8 +14,9 @@ import { loadStorylines, loadThemes } from '../library/load.ts';
 import { rebuildPptx } from '../library/pptx-rebuild.ts';
 import { SCHEMAS_DIR, VERSION } from '../paths.ts';
 import { recordReview, visualQaPack } from '../qa/visual-qa.ts';
-import { Brief } from '../spec/brief.ts';
+import { Brief, StyleBoard } from '../spec/brief.ts';
 import { deckJsonSchema } from '../spec/deck.ts';
+import { authoringSettings, DeckMode } from '../spec/mode.ts';
 import { Storyline } from '../spec/storyline.ts';
 import { Theme } from '../spec/theme.ts';
 import {
@@ -258,6 +259,8 @@ export function registerCommands(program: Command): void {
       'auto | resvg (Scene preview) | pptx-convert (actual Office render)',
     )
     .option('-o, --out <dir>', 'output directory (default: <deck dir>/dist)')
+    .option('--motion', 'enable the deck-wide reveal default for this build')
+    .option('--no-motion', 'disable the deck-wide reveal default for this build')
     .option('--preview-width <px>', 'PNG preview width', (v) => Number.parseInt(v, 10))
     .option('--json', 'machine-readable output')
     .action(
@@ -270,6 +273,7 @@ export function registerCommands(program: Command): void {
           pngEngine?: string;
           out?: string;
           previewWidth?: number;
+          motion?: boolean;
           json?: boolean;
         },
       ) => {
@@ -282,6 +286,7 @@ export function registerCommands(program: Command): void {
           ...(o.pdfEngine ? { pdfEngine: o.pdfEngine } : {}),
           ...(o.pngEngine ? { pngEngine: o.pngEngine } : {}),
           ...(o.out ? { outDir: o.out } : {}),
+          motion: o.motion,
           ...(o.previewWidth ? { previewWidth: o.previewWidth } : {}),
         });
         const errors = r.diagnostics.filter((d) => d.severity === 'error').length;
@@ -429,9 +434,35 @@ export function registerCommands(program: Command): void {
     .option('--dir <dir>', 'parent directory', 'slidecraft')
     .option('--goal <text>', 'what must be true after the audience sees the deck')
     .option('--audience <text>', 'who the deck is for')
+    .addOption(
+      new Option('--mode <mode>', 'simple (editable library) or advanced (visual builder)')
+        .argParser((value) => {
+          const parsed = DeckMode.safeParse(value);
+          if (!parsed.success) throw new InvalidArgumentError('Choose simple or advanced.');
+          return parsed.data;
+        })
+        .default('simple'),
+    )
+    .option('--motion', 'enable click reveals on supported slides in either mode')
+    .option(
+      '--style-board [direction]',
+      'plan a deck-wide visual style board, optionally naming a direction',
+      (v) => StyleBoard.parse(v),
+    )
     .option('--json', 'machine-readable output')
     .action(
-      (slug: string, o: { dir: string; goal?: string; audience?: string; json?: boolean }) => {
+      (
+        slug: string,
+        o: {
+          dir: string;
+          goal?: string;
+          audience?: string;
+          mode: DeckMode;
+          motion?: boolean;
+          styleBoard?: boolean | string;
+          json?: boolean;
+        },
+      ) => {
         // a sentence is the goal; the id is made from its first words
         if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
           const goal = slug.trim();
@@ -452,6 +483,7 @@ export function registerCommands(program: Command): void {
           return;
         }
         mkdirSync(join(dir, 'sections'), { recursive: true });
+        const { mode, motion } = authoringSettings(o);
         const brief = {
           schemaVersion: 1,
           id: slug,
@@ -468,7 +500,10 @@ export function registerCommands(program: Command): void {
           materials: [],
           length: { slides: 10 },
           language: 'en',
-          usage: ['edit-together'],
+          mode,
+          ...(motion ? { motion } : {}),
+          ...(o.styleBoard ? { styleBoard: o.styleBoard } : {}),
+          usage: [motion ? 'present-live' : 'edit-together'],
         };
         writeFileSync(
           join(dir, 'brief.yaml'),
@@ -479,6 +514,8 @@ export function registerCommands(program: Command): void {
           id: slug,
           title: 'TODO: the answer in one sentence',
           theme: 'consulting-classic',
+          mode,
+          ...(motion ? { motion } : {}),
           status: 'ghost',
           sources: [],
           slides: [
@@ -506,6 +543,8 @@ export function registerCommands(program: Command): void {
             ok: true,
             dir,
             brief: join(dir, 'brief.yaml'),
+            mode,
+            motion,
             deck: join(dir, 'deck.yaml'),
           });
           return;

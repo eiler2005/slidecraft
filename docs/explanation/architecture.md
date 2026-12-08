@@ -8,6 +8,8 @@ SlideCraft is a component constructor, not an HTML screenshot generator. Argumen
 
 [Editable diagram source](../assets/architecture/slide-constructor.html).
 
+Both authoring modes use this pipeline. Simple composes native library objects. In Advanced, approved artwork enters the same Scene as an image. The optional style board belongs to the brief. Its selected direction informs the theme in either mode. The motion preference belongs to the deck and is resolved when composing eligible exhibits. [Mode guide](../how-to/choose-authoring-mode.md) · [Style board](../how-to/style-board.md)
+
 ## Storylines × themes × components
 
 The **storyline** is the deck's task and argument; the **theme** is its look. All installed pairs are allowed. `storyline.themes` ranks recommendations, not compatibility restrictions. There are currently **14 storylines × 7 themes**. Generated catalogue pages derive counts from the library.

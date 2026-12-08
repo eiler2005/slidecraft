@@ -10,6 +10,8 @@ the user of what still needs a human decision. It is part of the algorithm, not 
 
 ![Quality stages](../assets/workflow/quality-stages.svg)
 
+For a live deck, rehearse the reveals in PowerPoint Slide Show or HTML and check the complete PDF. For an illustrated deck, read every drawn label and trace the arrows against the source. When a style board was chosen, compare a cover, a diagram and a dense data page with its palette, spacing and type hierarchy. [Playback](reveal-steps.md) · [Artwork review](art-directed-slides.md) · [Style board](style-board.md)
+
 ## 1 · Build the review pack
 
 ```sh

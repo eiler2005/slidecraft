@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { LAYOUTS } from '../layouts/index.ts';
 import { Fact } from '../library/data.ts';
+import { DeckMode } from './mode.ts';
 
 export const SlideId = z
   .string()
@@ -60,6 +61,11 @@ export const CommonSlide = z.object({
     .enum(['standard', 'none'])
     .optional()
     .describe('Explicit frame override; otherwise use the layout and theme canvasFrame'),
+  background: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .optional()
+    .describe('Override the slide background color without changing the theme typography'),
   bottomLine: z
     .string()
     .max(400)
@@ -77,6 +83,12 @@ export const CommonSlide = z.object({
   ghost: z
     .object({
       exhibit: z.string().max(200).describe('One-line sketch of the intended exhibit'),
+      artwork: z
+        .enum(['text-free', 'propose-diagram'])
+        .optional()
+        .describe(
+          'Art direction for the ghost review. A labelled diagram proposal needs a user choice.',
+        ),
       data: z.string().max(200).optional().describe('Data needed and whether we have it'),
       confidence: z.enum(['solid', 'likely', 'speculative']).default('likely'),
     })
@@ -126,6 +138,11 @@ export const Deck = z
     organization: z.string().max(80).optional(),
     date: z.string().max(32).optional(),
     language: z.string().default('en').describe('BCP-47 language tag of the content'),
+    mode: DeckMode.optional(),
+    motion: z
+      .boolean()
+      .optional()
+      .describe('Enable click reveals on eligible standalone exhibits (default false)'),
     storyline: z.string().optional().describe('Storyline id from the library'),
     theme: z.string().default('consulting-classic'),
     readability: z

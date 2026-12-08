@@ -370,7 +370,7 @@ export interface HtmlNode {
   pointer?: string;
 }
 
-export type SceneNode =
+export type SceneNode = (
   | HtmlNode
   | TextNode
   | RectNode
@@ -380,7 +380,11 @@ export type SceneNode =
   | LineNode
   | ImageNode
   | TableNode
-  | ChartNode;
+  | ChartNode
+) & {
+  /** One-based click number in presentation mode. Static renders ignore it. */
+  revealStep?: number;
+};
 
 export interface SlideNumberSpec {
   box: Box;

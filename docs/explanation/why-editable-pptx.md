@@ -2,6 +2,8 @@
 
 > **Audience:** people deciding whether SlideCraft fits their team, and contributors shaping the roadmap · **Last reviewed:** 2026-10-12
 
+SlideCraft defaults to editable PowerPoint objects. In Advanced the user can request that visual impact take priority for an element, selected pages or the whole deck. A GPT reference board can also guide an entirely native Simple deck. [Mode guide](../how-to/choose-authoring-mode.md) · [Style board](../how-to/style-board.md)
+
 ## The value
 
 **The deliverable is the file the organisation already runs on.** Board packs, steering

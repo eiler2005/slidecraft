@@ -26,7 +26,7 @@ A ghost deck is the standard top-tier-consulting way to de-risk a deck. Build it
 
 6. Keep it ugly on purpose. No colors, no icons, no alignment work. The ghost deck must look unfinished so reviewers critique the logic, not the polish.
 
-7. Review the flow as titles only. Present the title chain first. Get agreement on the argument and the page count before building anything real.
+7. Review the numbered title chain. Present it in Advanced or when asked. If a stable process or relationship would benefit from a labelled illustrated diagram, include the candidate slide numbers and reasons. Ask where the user accepts drawing the labels and arrows into one picture, or apply their existing delegation. Record the chosen IDs and source exhibits in `storyline.md`. In Advanced text-free illustrations are the agent's editorial choice.
 
 8. Convert to a build plan. Once approved, each ghost slide becomes a build ticket: title fixed, exhibit chosen, data identified.
 

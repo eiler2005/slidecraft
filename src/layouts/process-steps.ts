@@ -2,10 +2,14 @@ import { z } from 'zod';
 import { ensureContrast, mix } from '../engine/color.ts';
 import { columns } from '../engine/format.ts';
 import { Icon } from '../engine/icons.ts';
+import { Reveal } from '../spec/mode.ts';
 import type { LayoutDef } from './types.ts';
 
 const schema = z
   .object({
+    reveal: Reveal.optional().describe(
+      'Reveal each step after the first on click, or show all steps',
+    ),
     steps: z
       .array(
         z
@@ -148,67 +152,144 @@ export const processSteps: LayoutDef<typeof schema> = {
       const w = (body.w - notch - gap * (n - 1)) / n;
       const y = body.y;
       c.steps.forEach((s, i) => {
-        const x0 = body.x + i * (w + gap);
-        const x1 = x0 + w;
-        const pts: [number, number][] =
-          i === 0
-            ? [
-                [x0, y],
-                [x1, y],
-                [x1 + notch, y + h / 2],
-                [x1, y + h],
-                [x0, y + h],
-              ]
-            : [
-                [x0, y],
-                [x1, y],
-                [x1 + notch, y + h / 2],
-                [x1, y + h],
-                [x0, y + h],
-                [x0 + notch, y + h / 2],
-              ];
-        const hl = c.highlight === i;
-        ctx.polygon(pts, { fill: hl ? colors.accent : colors.surface, role: 'chevron' });
-        const tx = x0 + (i === 0 ? 0.18 : notch + 0.12);
+        ctx.reveal(c.reveal === 'on-click' ? i : 0, () => {
+          const x0 = body.x + i * (w + gap);
+          const x1 = x0 + w;
+          const pts: [number, number][] =
+            i === 0
+              ? [
+                  [x0, y],
+                  [x1, y],
+                  [x1 + notch, y + h / 2],
+                  [x1, y + h],
+                  [x0, y + h],
+                ]
+              : [
+                  [x0, y],
+                  [x1, y],
+                  [x1 + notch, y + h / 2],
+                  [x1, y + h],
+                  [x0, y + h],
+                  [x0 + notch, y + h / 2],
+                ];
+          const hl = c.highlight === i;
+          ctx.polygon(pts, { fill: hl ? colors.accent : colors.surface, role: 'chevron' });
+          const tx = x0 + (i === 0 ? 0.18 : notch + 0.12);
+          ctx.text(
+            s.title,
+            { x: tx, y, w: x1 - tx + notch * 0.4, h },
+            {
+              font: 'heading',
+              size: 'heading',
+              bold: true,
+              color: hl ? colors.accentText : colors.ink,
+              valign: 'middle',
+              maxLines: 2,
+              field: `steps/${i}/title`,
+            },
+          );
+          if (s.icon)
+            ctx.icon(
+              s.icon,
+              { x: x0 + 0.05, y: y + h + 0.28, w: iconSize, h: iconSize },
+              { color: hl ? colors.accent : colors.muted, field: `steps/${i}/icon` },
+            );
+          const by = y + h + 0.28 + iconRow;
+          const bw = w - 0.1;
+          const ownerH = s.owner ? 0.3 : 0;
+          if (s.body)
+            ctx.text(
+              s.body,
+              { x: x0 + 0.05, y: by, w: bw, h: body.y + body.h - by - ownerH - 0.05 },
+              { size: 'body', color: colors.ink, field: `steps/${i}/body` },
+            );
+          if (s.owner) {
+            ctx.line(
+              x0 + 0.05,
+              body.y + body.h - ownerH - 0.02,
+              x0 + 0.45,
+              body.y + body.h - ownerH - 0.02,
+              { color: hl ? colors.accent : colors.rule, width: 1.5 },
+            );
+            ctx.text(
+              s.owner,
+              { x: x0 + 0.05, y: body.y + body.h - ownerH + 0.04, w: bw, h: 0.24 },
+              {
+                size: 'small',
+                color: colors.muted,
+                maxLines: 1,
+                fixed: true,
+                field: `steps/${i}/owner`,
+              },
+            );
+          }
+        });
+      });
+      return;
+    }
+    // numbered
+    const colsB = columns(body, n, 0.4);
+    const numH = 0.85;
+    colsB.forEach((b, i) => {
+      ctx.reveal(c.reveal === 'on-click' ? i : 0, () => {
+        const s = c.steps[i]!;
+        const hl = c.highlight === undefined || c.highlight === i;
+        // steps that are not highlighted recede, but their large numbers still read (3:1)
+        const numColor = hl
+          ? colors.accent
+          : ensureContrast(mix(colors.accent, colors.background, 0.45), colors.background, 3);
         ctx.text(
-          s.title,
-          { x: tx, y, w: x1 - tx + notch * 0.4, h },
+          String(i + 1).padStart(2, '0'),
+          { x: b.x, y: b.y, w: 1.1, h: numH },
           {
             font: 'heading',
-            size: 'heading',
+            size: theme.type.title + 14,
             bold: true,
-            color: hl ? colors.accentText : colors.ink,
-            valign: 'middle',
-            maxLines: 2,
-            field: `steps/${i}/title`,
+            color: numColor,
+            maxLines: 1,
+            fixed: true,
           },
         );
+        // In presentation mode the connector arrives with its destination.
+        if (i < n - 1) {
+          const ly = b.y + numH / 2;
+          ctx.reveal(c.reveal === 'on-click' ? i + 1 : 0, () =>
+            ctx.line(
+              b.x + 1.05,
+              ly,
+              b.x + b.w + 0.3,
+              ly,
+              { color: colors.rule, width: 1 },
+              { arrowEnd: true },
+            ),
+          );
+        }
         if (s.icon)
           ctx.icon(
             s.icon,
-            { x: x0 + 0.05, y: y + h + 0.28, w: iconSize, h: iconSize },
+            { x: b.x, y: b.y + numH + 0.1, w: iconSize, h: iconSize },
             { color: hl ? colors.accent : colors.muted, field: `steps/${i}/icon` },
           );
-        const by = y + h + 0.28 + iconRow;
-        const bw = w - 0.1;
-        const ownerH = s.owner ? 0.3 : 0;
+        ctx.text(
+          s.title,
+          { x: b.x, y: b.y + numH + 0.1 + iconRow, w: b.w, h: 0.62 },
+          { font: 'heading', size: 'heading', bold: true, maxLines: 2, field: `steps/${i}/title` },
+        );
         if (s.body)
           ctx.text(
             s.body,
-            { x: x0 + 0.05, y: by, w: bw, h: body.y + body.h - by - ownerH - 0.05 },
+            {
+              x: b.x,
+              y: b.y + numH + 0.8 + iconRow,
+              w: b.w,
+              h: b.h - numH - 0.8 - iconRow - (s.owner ? 0.35 : 0),
+            },
             { size: 'body', color: colors.ink, field: `steps/${i}/body` },
           );
-        if (s.owner) {
-          ctx.line(
-            x0 + 0.05,
-            body.y + body.h - ownerH - 0.02,
-            x0 + 0.45,
-            body.y + body.h - ownerH - 0.02,
-            { color: hl ? colors.accent : colors.rule, width: 1.5 },
-          );
+        if (s.owner)
           ctx.text(
             s.owner,
-            { x: x0 + 0.05, y: body.y + body.h - ownerH + 0.04, w: bw, h: 0.24 },
+            { x: b.x, y: b.y + b.h - 0.28, w: b.w, h: 0.24 },
             {
               size: 'small',
               color: colors.muted,
@@ -217,77 +298,7 @@ export const processSteps: LayoutDef<typeof schema> = {
               field: `steps/${i}/owner`,
             },
           );
-        }
       });
-      return;
-    }
-    // numbered
-    const colsB = columns(body, n, 0.4);
-    const numH = 0.85;
-    colsB.forEach((b, i) => {
-      const s = c.steps[i]!;
-      const hl = c.highlight === undefined || c.highlight === i;
-      // steps that are not highlighted recede, but their large numbers still read (3:1)
-      const numColor = hl
-        ? colors.accent
-        : ensureContrast(mix(colors.accent, colors.background, 0.45), colors.background, 3);
-      ctx.text(
-        String(i + 1).padStart(2, '0'),
-        { x: b.x, y: b.y, w: 1.1, h: numH },
-        {
-          font: 'heading',
-          size: theme.type.title + 14,
-          bold: true,
-          color: numColor,
-          maxLines: 1,
-          fixed: true,
-        },
-      );
-      if (i < n - 1) {
-        const ly = b.y + numH / 2;
-        ctx.line(
-          b.x + 1.05,
-          ly,
-          b.x + b.w + 0.3,
-          ly,
-          { color: colors.rule, width: 1 },
-          { arrowEnd: true },
-        );
-      }
-      if (s.icon)
-        ctx.icon(
-          s.icon,
-          { x: b.x, y: b.y + numH + 0.1, w: iconSize, h: iconSize },
-          { color: hl ? colors.accent : colors.muted, field: `steps/${i}/icon` },
-        );
-      ctx.text(
-        s.title,
-        { x: b.x, y: b.y + numH + 0.1 + iconRow, w: b.w, h: 0.62 },
-        { font: 'heading', size: 'heading', bold: true, maxLines: 2, field: `steps/${i}/title` },
-      );
-      if (s.body)
-        ctx.text(
-          s.body,
-          {
-            x: b.x,
-            y: b.y + numH + 0.8 + iconRow,
-            w: b.w,
-            h: b.h - numH - 0.8 - iconRow - (s.owner ? 0.35 : 0),
-          },
-          { size: 'body', color: colors.ink, field: `steps/${i}/body` },
-        );
-      if (s.owner)
-        ctx.text(
-          s.owner,
-          { x: b.x, y: b.y + b.h - 0.28, w: b.w, h: 0.24 },
-          {
-            size: 'small',
-            color: colors.muted,
-            maxLines: 1,
-            fixed: true,
-            field: `steps/${i}/owner`,
-          },
-        );
     });
   },
 };

@@ -1,0 +1,477 @@
+# yaml-language-server: $schema=../../schemas/deck.v1.json
+schemaVersion: 1
+id: slidecraft-overview-visuals
+title: SlideCraft — from a brief to a deck you can defend
+storyline: product-overview
+theme: ./optical-glass.json
+mode: advanced
+status: final
+language: en
+author: Denis Ermilov
+organization: SlideCraft
+date: "2026"
+footer: SlideCraft · github.com/eiler2005/slidecraft
+sources:
+  - id: release
+    title: SlideCraft 0.8 release notes and layout registry
+    date: Oct 2026
+    url: https://github.com/eiler2005/slidecraft/blob/main/CHANGELOG.md
+  - id: calibration
+    title: SlideCraft calibration against Microsoft PowerPoint, 144 strings
+    date: Oct 2026
+    url: https://github.com/eiler2005/slidecraft/blob/main/docs/adr/0005-metric-compatible-fonts.md
+  - id: overview-reference
+    title: SlideCraft Overview, How it works
+    url: https://github.com/eiler2005/slidecraft/blob/main/examples/slidecraft-overview/deck.yaml
+output:
+  formats:
+    - pptx
+    - pdf
+    - html
+    - png
+slides:
+  - id: cover
+    title: From a brief to a deck you can defend
+    layout: native-canvas
+    frame: none
+    coordinateSpace: page
+    background: "#F7F5EF"
+    notes: SlideCraft builds a partner-ready deck from a brief, with an editable PowerPoint, PDF and partner-style review in the standard workflow.
+    elements:
+      - kind: image
+        x: 0
+        y: 0
+        w: 100
+        h: 100
+        fit: contain
+        path: assets/01-cover-art.jpg
+        alt: Cobalt glass panes fan upward like a deck of slide cards.
+      - kind: text
+        x: 7
+        y: 23
+        w: 45
+        h: 7
+        text: SLIDECRAFT
+        color: "#1746DF"
+        bold: true
+        size: 15
+      - kind: text
+        x: 7
+        y: 36
+        w: 44
+        h: 23
+        text: |-
+          From a brief to
+          a deck you can defend
+        color: "#101E38"
+        font: heading
+        bold: true
+        size: 39
+        maxLines: 2
+      - kind: text
+        x: 7
+        y: 65
+        w: 44
+        h: 9
+        text: A consulting workflow for live decisions
+        color: "#4A5871"
+        size: 18
+        maxLines: 2
+  - id: problem
+    title: Formatting steals time from the argument
+    layout: native-canvas
+    frame: none
+    coordinateSpace: page
+    background: "#07142C"
+    notes: Ask the room how long their last board deck took, and how much of that was formatting.
+    elements:
+      - kind: image
+        x: 0
+        y: 0
+        w: 100
+        h: 100
+        path: assets/02-problem-art.jpg
+        fit: cover
+        alt: A cobalt plate is caught in a disorderly stack of blank papers.
+      - kind: text
+        x: 7
+        y: 9.5
+        w: 48
+        h: 4.5
+        size: 13
+        text: THE PROBLEM
+        color: "#90DDFD"
+        bold: true
+      - kind: text
+        x: 7
+        y: 17.5
+        w: 46
+        h: 32
+        size: 44
+        text: Formatting steals time from the argument
+        color: "#F7F5EF"
+        bold: true
+        font: heading
+        maxLines: 3
+      - kind: text
+        x: 7
+        y: 59
+        w: 33
+        h: 22
+        size: 21
+        text: Fitting text and chasing sources take time you could spend on the decision.
+        color: "#C1D0EE"
+        maxLines: 4
+  - id: summary
+    layout: exec-summary
+    variant: scr
+    tracker: In one page
+    title: SlideCraft applies the rules and leaves the decisions to you
+    situation: Boards, buyers and steering committees judge the argument by the pages they see.
+    complication: Stating the answer first, proving one claim per slide and sourcing the numbers takes time by hand.
+    resolution: Give your assistant a brief. SlideCraft checks the result while you own the decisions.
+    ask: Try it on your next board, client or pitch deck
+  - id: how
+    layout: native-canvas
+    frame: standard
+    coordinateSpace: body
+    tracker: How it works
+    title: You decide where to steer the work
+    lead: In Advanced, choose which of the four reviews to direct.
+    elements:
+      - kind: image
+        x: 0
+        y: 0
+        w: 100
+        h: 83
+        fit: contain
+        path: assets/04-workflow.jpg
+        alt: "Five stages from left to right: Brief → Template → Storyline → Build → Final review. Each arrow connects only the next stage. The solid cobalt Build tile is automated. The four frosted tiles are human review checkpoints."
+      - kind: text
+        x: 2
+        y: 80
+        w: 96
+        h: 13
+        text: Clear glass marks review points. Cobalt marks the automated build.
+        size: 15
+        color: "#4A5871"
+        align: center
+        maxLines: 1
+    notes: >-
+      The stage order and all four directed links are Brief → Template, Template → Storyline,
+      Storyline → Build, and Build → Final review. Approve the brief by stating the goal, the
+      audience, what you need from them, and how you will use the deck. Then pick a template from
+      the options shown as contact sheets of real slides. Approve the storyline as a chain of
+      claims in its action titles. Build is automated: SlideCraft fits charts, tables and text
+      and attaches sources to numbers. At Final review, read the partner-style review, apply
+      fixes, and receive PowerPoint, PDF and other requested outputs. The four optional review points
+      are Brief, Template, Storyline and Final review. The visual edition shows the complete
+      row at once. The native process in the semantic master, slide id how, has a click reveal.
+    sources: [overview-reference]
+  - id: before-after
+    title: The same deck, without the late-night rework
+    layout: native-canvas
+    frame: none
+    coordinateSpace: page
+    background: "#F7F5EF"
+    notes: The mechanism is a sequence change. Agree the argument before design, measure copy against the
+      layout, keep numbers linked to sources, and review before export.
+    elements:
+      - kind: image
+        x: 0
+        y: 0
+        w: 100
+        h: 100
+        path: assets/05-before-after-art.jpg
+        fit: cover
+        alt: A jumbled stack of papers becomes an orderly stack of glass and aligned pages.
+      - kind: text
+        x: 7
+        y: 9.5
+        w: 48
+        h: 4.5
+        size: 13
+        text: WHAT CHANGES
+        color: "#1746DF"
+        bold: true
+      - kind: text
+        x: 7
+        y: 16
+        w: 87
+        h: 16
+        size: 37
+        text: The same deck, without the late-night rework
+        color: "#101E38"
+        bold: true
+        font: heading
+        maxLines: 1
+      - kind: text
+        x: 7
+        y: 75
+        w: 38
+        h: 5
+        size: 13
+        text: BY HAND
+        color: "#1746DF"
+        bold: true
+      - kind: text
+        x: 7
+        y: 81
+        w: 37
+        h: 15
+        size: 20
+        text: Copy an old template. Fix fit and sources just before the meeting.
+        color: "#101E38"
+        maxLines: 2
+      - kind: text
+        x: 55
+        y: 75
+        w: 38
+        h: 5
+        size: 13
+        text: WITH SLIDECRAFT
+        color: "#1746DF"
+        bold: true
+      - kind: text
+        x: 55
+        y: 81
+        w: 37
+        h: 15
+        size: 20
+        text: Agree the story first. Review a fitted, sourced deck before sending.
+        color: "#101E38"
+        maxLines: 2
+  - id: who
+    layout: key-points
+    variant: columns
+    tracker: Who it helps
+    title: Different audiences need different arguments
+    points:
+      - icon: target
+        heading: Strategy teams
+        body: Make a recommendation the board can act on.
+      - icon: chart-bar
+        heading: Executives
+        body: Show plan, actual and the decision still needed.
+      - icon: briefcase
+        heading: Founders and sales
+        body: Make the case with proof and a clear ask.
+      - icon: presentation
+        heading: Speakers and trainers
+        body: Tell a story live or give the audience a usable takeaway.
+  - id: tasks
+    layout: data-table
+    tracker: Choose your task
+    title: Choose the storyline for the decision, then choose the look
+    header:
+      - Your task
+      - Storyline
+      - Typical audience
+    rows:
+      - - Recommend a strategy
+        - Strategy recommendation
+        - Board, leadership team
+      - - Report progress
+        - Executive update
+        - Steering committee
+      - - Win a client
+        - Client proposal
+        - Buyer, procurement
+      - - Ask for budget
+        - Business case
+        - CFO, investment committee
+      - - Raise money
+        - Pitch deck
+        - Investors
+      - - Review a quarter
+        - Sales QBR
+        - Customer executives
+      - - Tell a story
+        - Narrative story
+        - Conference, all-hands
+    colWeights:
+      - 1.2
+      - 1.2
+      - 1.4
+    note: 14 storylines in all, each works in any of the 7 themes or in your own brand.
+    sources:
+      - release
+  - id: kit
+    layout: kpi-tiles
+    tracker: What you get
+    title: One brief gives you a complete presentation kit
+    tiles:
+      - value: "73"
+        label: Slide layouts
+        note: From executive summaries to editable diagrams
+      - value: "14"
+        label: Storylines
+        note: Strategy, board updates, pitches and more
+      - value: "7"
+        label: Themes
+        note: Or bring your own PowerPoint template
+      - value: "6"
+        label: Output formats
+        note: PPTX, PDF, HTML, PNG, one-pager and Word
+    highlight: 0
+    sources:
+      - release
+  - id: quality
+    layout: evidence-chain
+    tracker: Quality
+    title: Every deck is checked before you see it, not after the meeting
+    steps:
+      - check: Text fits
+        source: PowerPoint calibration, 144 strings
+        result: pass
+        finding: Line counts matched for 98.6% of the test strings. None needed extra lines in PowerPoint.
+      - check: Every number has a source
+        source: The deck's source list
+        result: pass
+        finding: Slides that show numbers without a source are flagged before delivery
+      - check: Readable and accessible
+        source: Contrast and accessibility checks
+        result: pass
+        finding: Colour contrast, slide titles and alt text are checked in PowerPoint and PDF
+      - check: Partner-style review
+        source: The review checklist
+        result: partial
+        finding: The assistant reviews like a partner; you give the final sign-off
+    conclusion: You open a deck that is ready to discuss, not ready to fix
+    exception: The data behind a slide is missing — then SlideCraft flags the gap instead of inventing it
+    resultLabels: { partial: Your call }
+    sources: [calibration, release]
+  - id: brand
+    title: Your brand and old decks come with you
+    layout: native-canvas
+    frame: none
+    coordinateSpace: page
+    background: "#F7F5EF"
+    notes: A brand template brings colours, fonts, logo and layouts. Existing PowerPoint material can be
+      restyled and rebuilt from its data. Pick the output that fits the reader.
+    elements:
+      - kind: image
+        x: 0
+        y: 0
+        w: 100
+        h: 100
+        path: assets/10-brand-art.jpg
+        fit: cover
+        alt: An editorial arrangement of blank brand swatches, paper and cobalt glass.
+      - kind: text
+        x: 7
+        y: 9.5
+        w: 48
+        h: 4.5
+        size: 13
+        text: FITS YOUR WORK
+        color: "#1746DF"
+        bold: true
+      - kind: text
+        x: 7
+        y: 17.5
+        w: 49
+        h: 32
+        size: 39
+        text: Your brand and old decks come with you
+        color: "#101E38"
+        bold: true
+        font: heading
+        maxLines: 3
+      - kind: text
+        x: 7
+        y: 52
+        w: 45
+        h: 7
+        size: 20
+        text: Import your PowerPoint template.
+        color: "#101E38"
+      - kind: text
+        x: 7
+        y: 61
+        w: 45
+        h: 7
+        size: 20
+        text: Restyle an existing deck.
+        color: "#101E38"
+      - kind: text
+        x: 7
+        y: 70
+        w: 41
+        h: 10
+        size: 20
+        text: Present online or share a PDF or memo.
+        color: "#101E38"
+  - id: start
+    layout: next-steps
+    variant: decision
+    tracker: Get started
+    title: Try SlideCraft on one real deck this week
+    decision: Pick a deck you already need to make
+    steps:
+      - action: Install SlideCraft for your assistant
+        owner: You
+        due: Set up
+      - action: Name the audience and the decision
+        owner: You
+        due: Brief
+      - action: Choose a look or delegate the design
+        owner: You
+        due: Review
+      - action: Open the PowerPoint or share the PDF
+        owner: You
+        due: Use it
+  - id: close
+    title: Make the next deck about the decision
+    layout: native-canvas
+    frame: none
+    coordinateSpace: page
+    background: "#07142C"
+    notes: SlideCraft source and documentation are on GitHub. Free to use under the PolyForm Shield licence.
+    elements:
+      - kind: image
+        x: 0
+        y: 0
+        w: 100
+        h: 100
+        path: assets/12-close-art.jpg
+        fit: cover
+        alt: A cobalt glass arrow points forward above two low blue plates.
+      - kind: text
+        x: 7
+        y: 9.5
+        w: 48
+        h: 4.5
+        size: 13
+        text: SLIDECRAFT
+        color: "#90DDFD"
+        bold: true
+      - kind: text
+        x: 7
+        y: 24
+        w: 48
+        h: 32
+        size: 47
+        text: Make the next deck about the decision
+        color: "#F7F5EF"
+        bold: true
+        font: heading
+        maxLines: 3
+      - kind: text
+        x: 7
+        y: 62
+        w: 43
+        h: 16
+        size: 23
+        text: Start with a real brief. Leave with a deck you can defend.
+        color: "#C1D0EE"
+        maxLines: 3
+      - kind: text
+        x: 7
+        y: 84
+        w: 49
+        h: 6
+        size: 14
+        text: github.com/eiler2005/slidecraft
+        color: "#90DDFD"
+        bold: true

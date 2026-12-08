@@ -27,6 +27,8 @@ SlideCraft ranks `narrative-story` first (hook → stakes → journey → turnin
 
 Story slides carry one idea each; the detail lives in speaker notes. See [storytelling](../../library/references/storytelling.md).
 
+For a live handoff, use `--motion` with a standalone `process-steps` slide. For a turning point, Advanced can add a text-free illustration or a labelled drawing within the scope you choose. [Mode guide](../how-to/choose-authoring-mode.md)
+
 ## 3. Images
 
 `text-image` needs a picture that carries meaning. The example uses an original abstract illustration (`assets/reconciliation.png`); use your own photos with permission. Missing images render as labelled placeholders (`SC-IMG-002`).

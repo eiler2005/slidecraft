@@ -655,6 +655,11 @@ export const artifactToolEngine: Engine = {
       limitations: [
         'Built with the proprietary Codex artifact-tool runtime (internal evaluation and testing only).',
         'Decor, footer, logo and the slide-number field sit on slide layouts; chart plot areas are pinned to SlideCraft geometry.',
+        ...(scene.slides.some((s) => s.nodes.some((n) => n.revealStep))
+          ? [
+              'Click reveals are static in this export. Use pptxgenjs for editable PowerPoint motion.',
+            ]
+          : []),
       ],
     };
   },

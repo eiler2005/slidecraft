@@ -74,6 +74,11 @@ html,body{margin:0;padding:0;background:#0d0f12;color:#e8eaed;font-family:"Liber
 .js .deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 .js .slide{display:none;margin:0;box-shadow:0 10px 60px rgba(0,0,0,.55)}
 .js .slide.active{display:block}
+@media screen{
+  .js [data-reveal-step]{transition:opacity 220ms ease}
+  .js .reveal-pending{opacity:0;visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){.js [data-reveal-step]{transition:none}}
 .js .chrome{display:flex}
 .js .notes{display:block}
 .chrome{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#aab0b8;background:linear-gradient(transparent,rgba(0,0,0,.55));transition:opacity .25s;pointer-events:none}
@@ -101,21 +106,32 @@ html,body{margin:0;padding:0;background:#0d0f12;color:#e8eaed;font-family:"Liber
 const SCRIPT = `
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var n=slides.length, cur=0, counter=document.getElementById('counter');
+  var builds=slides.map(function(s){return [].slice.call(s.querySelectorAll('[data-reveal-step]'));});
+  var totals=builds.map(function(b){return b.reduce(function(max,el){return Math.max(max,Number(el.dataset.revealStep));},0);});
+  var n=slides.length, cur=0, step=0, counter=document.getElementById('counter');
   function clamp(i){return Math.max(0,Math.min(n-1,i));}
-  function show(i,fromHash){
+  function showStep(value){
+    step=value;
+    builds[cur].forEach(function(el){
+      el.classList.toggle('reveal-pending',Number(el.dataset.revealStep)>step);
+    });
+    if(counter)counter.textContent=(cur+1)+' / '+n+(totals[cur]?' · '+step+' / '+totals[cur]:'');
+  }
+  function show(i,fromHash,completed){
     cur=clamp(i);
     slides.forEach(function(s,k){
       var on=k===cur;
       s.classList.toggle('active',on);
       if(on){s.removeAttribute('aria-hidden');}else{s.setAttribute('aria-hidden','true');}
     });
-    if(counter)counter.textContent=(cur+1)+' / '+n;
+    showStep(completed?totals[cur]:0);
     if(!fromHash){
       try{history.replaceState(null,'','#'+(cur+1));}catch(e){location.hash='#'+(cur+1);}
     }
     document.title=slides[cur].getAttribute('aria-label')+' \\u00b7 '+baseTitle;
   }
+  function next(){if(step<totals[cur])showStep(step+1);else if(cur<n-1)show(cur+1);}
+  function prev(){if(step>0)showStep(step-1);else if(cur>0)show(cur-1,false,true);}
   var baseTitle=document.title;
   function fromHash(){
     var m=/^#(\\d+)$/.exec(location.hash);
@@ -128,24 +144,25 @@ const SCRIPT = `
     else if(d.documentElement.requestFullscreen){d.documentElement.requestFullscreen().catch(function(){});}
   }
   document.addEventListener('keydown',function(e){
-    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;
     var k=e.key;
-    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1);}
-    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    if((k===' '||k==='Enter')&&e.target.closest&&e.target.closest('button,a'))return;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
     else if(k==='Home'){e.preventDefault();show(0);}
     else if(k==='End'){e.preventDefault();show(n-1);}
     else if(k==='n'||k==='N'){toggleNotes();}
     else if(k==='f'||k==='F'){toggleFull();}
   });
   window.addEventListener('hashchange',fromHash);
-  [['prev',function(){show(cur-1);}],['next',function(){show(cur+1);}],['notes',toggleNotes],['full',toggleFull]].forEach(function(p){
+  [['prev',prev],['next',next],['notes',toggleNotes],['full',toggleFull]].forEach(function(p){
     var b=document.getElementById('btn-'+p[0]);if(b)b.addEventListener('click',function(e){p[1]();b.blur();});
   });
   var sx=null;
   document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
   document.addEventListener('touchend',function(e){
     if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
-    if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));
+    if(Math.abs(dx)>40)(dx<0?next:prev)();
   },{passive:true});
   var idle;
   function wake(){document.documentElement.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){document.documentElement.classList.add('idle');},3000);}
@@ -163,7 +180,7 @@ export function buildHtml(scene: Scene): string {
     const notes = s.notes?.trim();
     return (
       `<section class="slide${i === 0 ? ' active' : ''}" id="slide-${i + 1}" aria-label="${esc(label)}" data-slide="${i + 1}">` +
-      `${slideSvg(scene, s)}` +
+      `${slideSvg(scene, s, true)}` +
       `<div class="notes" role="note" aria-label="Presenter notes"${notes ? '' : ' data-empty'}>${notes ? esc(notes) : ''}</div>` +
       `</section>`
     );
@@ -187,7 +204,7 @@ ${css}:root{--ar:${(w / h).toFixed(5)}}${STYLE.replaceAll('var(--pw)', `${w}in`)
 ${body}
 </main>
 <div class="chrome" role="toolbar" aria-label="Slide controls">
-<div class="grp"><button id="btn-prev" type="button" aria-label="Previous slide">&#8592;</button><button id="btn-next" type="button" aria-label="Next slide">&#8594;</button><span id="counter" aria-live="polite">1 / ${scene.slides.length}</span></div>
+<div class="grp"><button id="btn-prev" type="button" aria-label="Previous step or slide">&#8592;</button><button id="btn-next" type="button" aria-label="Next step or slide">&#8594;</button><span id="counter" aria-live="polite">1 / ${scene.slides.length}</span></div>
 <span class="hint">&#8592; &#8594; navigate &middot; N notes &middot; F fullscreen</span>
 <div class="grp"><button id="btn-notes" type="button" aria-label="Toggle presenter notes">N</button><button id="btn-full" type="button" aria-label="Toggle fullscreen">F</button></div>
 </div>

@@ -35,6 +35,21 @@
       "description": "BCP-47 language tag of the content",
       "type": "string"
     },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "simple",
+        "advanced",
+        "fast",
+        "animated",
+        "art"
+      ],
+      "description": "Simple uses editable library layouts. Advanced adds art direction. Older fast, animated and art values are accepted."
+    },
+    "motion": {
+      "description": "Enable click reveals on eligible standalone exhibits (default false)",
+      "type": "boolean"
+    },
     "storyline": {
       "description": "Storyline id from the library",
       "type": "string"
@@ -319,6 +334,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -357,6 +377,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -565,6 +593,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -603,6 +636,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -709,6 +750,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -747,6 +793,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -866,6 +920,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -904,6 +963,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -1130,6 +1197,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -1168,6 +1240,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -1309,6 +1389,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -1347,6 +1432,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -1457,6 +1550,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -1495,6 +1593,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -1686,6 +1792,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -1724,6 +1835,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -1855,6 +1974,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -1893,6 +2017,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -2052,6 +2184,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -2090,6 +2227,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -2400,6 +2545,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -2438,6 +2588,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -2748,6 +2906,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -2787,6 +2950,14 @@
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
                       },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
+                      },
                       "data": {
                         "description": "Data needed and whether we have it",
                         "type": "string",
@@ -2816,6 +2987,14 @@
                     "type": "string",
                     "enum": [
                       "body"
+                    ]
+                  },
+                  "coordinateSpace": {
+                    "description": "Percentages of the slide body (default) or the full slide; pair page with frame: none for full-bleed art",
+                    "type": "string",
+                    "enum": [
+                      "body",
+                      "page"
                     ]
                   },
                   "elements": {
@@ -3086,6 +3265,65 @@
                             "width"
                           ],
                           "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "image"
+                            },
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "w": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 100
+                            },
+                            "h": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 100
+                            },
+                            "path": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Image path relative to the deck file"
+                            },
+                            "alt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 900,
+                              "description": "Describe the artwork and transcribe meaningful text"
+                            },
+                            "fit": {
+                              "default": "contain",
+                              "type": "string",
+                              "enum": [
+                                "contain",
+                                "cover"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "x",
+                            "y",
+                            "w",
+                            "h",
+                            "path",
+                            "alt",
+                            "fit"
+                          ],
+                          "additionalProperties": false
                         }
                       ]
                     }
@@ -3132,6 +3370,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -3170,6 +3413,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -3297,6 +3548,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -3335,6 +3591,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -3471,6 +3735,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -3509,6 +3778,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -3702,6 +3979,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -3740,6 +4022,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -3912,6 +4202,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -3950,6 +4245,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -4066,6 +4369,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -4104,6 +4412,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -4233,6 +4549,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -4271,6 +4592,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -4436,6 +4765,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -4474,6 +4808,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -4763,6 +5105,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -4801,6 +5148,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -4980,6 +5335,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -5018,6 +5378,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -5184,6 +5552,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -5222,6 +5595,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -5388,6 +5769,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -5426,6 +5812,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -5609,6 +6003,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -5647,6 +6046,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -5756,6 +6163,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -5794,6 +6206,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -5900,6 +6320,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -5938,6 +6363,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -6072,6 +6505,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -6110,6 +6548,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -6238,6 +6684,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -6276,6 +6727,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -6420,6 +6879,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -6458,6 +6922,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -6599,6 +7071,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -6637,6 +7114,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -6852,6 +7337,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -6890,6 +7380,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -7105,6 +7603,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -7143,6 +7646,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -7358,6 +7869,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -7396,6 +7912,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -7522,6 +8046,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -7560,6 +8089,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -7668,6 +8205,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -7706,6 +8248,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -7811,6 +8361,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -7849,6 +8404,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -7939,6 +8502,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -7977,6 +8545,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -8130,6 +8706,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -8168,6 +8749,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -8288,6 +8877,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -8326,6 +8920,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -8441,6 +9043,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -8479,6 +9086,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -8615,6 +9230,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -8653,6 +9273,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -8789,6 +9417,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -8827,6 +9460,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -8980,6 +9621,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -9018,6 +9664,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -9218,6 +9872,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -9256,6 +9915,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -9400,6 +10067,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -9438,6 +10110,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -9582,6 +10262,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -9620,6 +10305,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -9767,6 +10460,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -9805,6 +10503,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -9926,6 +10632,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -9964,6 +10675,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -10127,6 +10846,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -10165,6 +10889,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -10320,6 +11052,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -10358,6 +11095,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -10542,6 +11287,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -10580,6 +11330,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -10713,6 +11471,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -10751,6 +11514,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -10984,6 +11755,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -11022,6 +11798,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -11147,6 +11931,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -11185,6 +11974,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -11357,6 +12154,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -11395,6 +12197,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -11544,6 +12354,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -11582,6 +12397,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -11871,6 +12694,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -11909,6 +12737,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -12072,6 +12908,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -12110,6 +12951,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -12259,6 +13108,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -12297,6 +13151,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -12447,6 +13309,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -12485,6 +13352,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -12676,6 +13551,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -12715,6 +13595,14 @@
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
                       },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
+                      },
                       "data": {
                         "description": "Data needed and whether we have it",
                         "type": "string",
@@ -12744,6 +13632,14 @@
                     "type": "string",
                     "enum": [
                       "chain"
+                    ]
+                  },
+                  "reveal": {
+                    "description": "Reveal the checks and then the conclusion, or show everything",
+                    "type": "string",
+                    "enum": [
+                      "on-click",
+                      "none"
                     ]
                   },
                   "steps": {
@@ -12862,6 +13758,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -12900,6 +13801,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -13020,6 +13929,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -13059,6 +13973,14 @@
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
                       },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
+                      },
                       "data": {
                         "description": "Data needed and whether we have it",
                         "type": "string",
@@ -13089,6 +14011,14 @@
                     "enum": [
                       "chevrons",
                       "numbered"
+                    ]
+                  },
+                  "reveal": {
+                    "description": "Reveal each step after the first on click, or show all steps",
+                    "type": "string",
+                    "enum": [
+                      "on-click",
+                      "none"
                     ]
                   },
                   "steps": {
@@ -13287,6 +14217,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -13325,6 +14260,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -13500,6 +14443,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -13538,6 +14486,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -13677,6 +14633,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -13715,6 +14676,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -13885,6 +14854,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -13923,6 +14897,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -14074,6 +15056,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -14112,6 +15099,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -14237,6 +15232,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -14275,6 +15275,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -14385,6 +15393,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -14423,6 +15436,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -14554,6 +15575,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -14592,6 +15618,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",
@@ -14710,6 +15744,11 @@
                       "none"
                     ]
                   },
+                  "background": {
+                    "description": "Override the slide background color without changing the theme typography",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
                   "bottomLine": {
                     "description": "Bottom conclusion band, styled by the theme independently of the exhibit",
                     "type": "string",
@@ -14748,6 +15787,14 @@
                         "type": "string",
                         "maxLength": 200,
                         "description": "One-line sketch of the intended exhibit"
+                      },
+                      "artwork": {
+                        "description": "Art direction for the ghost review. A labelled diagram proposal needs a user choice.",
+                        "type": "string",
+                        "enum": [
+                          "text-free",
+                          "propose-diagram"
+                        ]
                       },
                       "data": {
                         "description": "Data needed and whether we have it",

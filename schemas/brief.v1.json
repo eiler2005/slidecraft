@@ -81,6 +81,63 @@
       "default": "en",
       "type": "string"
     },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "simple",
+        "advanced",
+        "fast",
+        "animated",
+        "art"
+      ],
+      "description": "Simple uses editable library layouts. Advanced adds art direction. Older fast, animated and art values are accepted."
+    },
+    "motion": {
+      "description": "Reveal eligible standalone exhibits during live playback",
+      "type": "boolean"
+    },
+    "styleBoard": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ],
+      "description": "Request a comparison of three designs. A string personalises the middle option. Three strings supply your own shortlist."
+    },
+    "styleChoice": {
+      "description": "Selected direction from the style board",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
     "tone": {
       "default": [],
       "type": "array",

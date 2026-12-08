@@ -18,7 +18,11 @@ async function has(kind: OutputKind, id: string): Promise<boolean> {
   return !!e && (await detect(e)).available;
 }
 
-export async function recommendOutput(usage: Usage[], theme?: Theme): Promise<OutputPlan> {
+export async function recommendOutput(
+  usage: Usage[],
+  theme?: Theme,
+  motion = false,
+): Promise<OutputPlan> {
   const u = new Set(usage.length ? usage : ['edit-together']);
   const formats = new Set<OutputKind>(['pptx', 'pdf', 'png']);
   const pptx = 'pptxgenjs';
@@ -41,7 +45,7 @@ export async function recommendOutput(usage: Usage[], theme?: Theme): Promise<Ou
         'PDF goes to readers: native vector PDF (install PowerPoint or LibreOffice for a pixel-identical PDF).',
       );
   }
-  if (u.has('web-link') || u.has('present-live')) {
+  if (u.has('web-link') || u.has('present-live') || motion) {
     formats.add('html');
     if (
       (theme?.prefers === 'html' || u.has('web-link')) &&

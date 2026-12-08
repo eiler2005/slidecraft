@@ -12,6 +12,7 @@ import type { Scene } from './engine/scene.ts';
 import { LAYOUTS } from './layouts/index.ts';
 import { getStoryline, getTheme, type LoadedDeck, loadDeck } from './library/load.ts';
 import type { TemplateOption } from './library/rank.ts';
+import type { planStyleBoard } from './library/style-board.ts';
 import { DOCS_DIR, ROOT } from './paths.ts';
 import { Deck, Slide } from './spec/deck.ts';
 import type { Storyline } from './spec/storyline.ts';
@@ -169,6 +170,7 @@ export async function writePicker(
   options: TemplateOption[],
   outPath: string,
   briefGoal: string,
+  styleBoard?: ReturnType<typeof planStyleBoard>,
 ): Promise<string> {
   mkdirSync(dirname(outPath), { recursive: true });
   const cards: string[] = [];
@@ -188,21 +190,32 @@ export async function writePicker(
 <img src="${img}" alt="Option ${o.option}: ${esc(o.storylineName)} in ${esc(o.themeName)}">
 <p class="arc">${esc(o.arc)}</p><p class="why">Why: ${esc(o.why)}</p></article>`);
   }
+  const board = styleBoard
+    ? `<section class="card board"><h2>Deck style board</h2>${
+        styleBoard.exists
+          ? `<img src="data:image/png;base64,${readFileSync(styleBoard.file).toString('base64')}" alt="Proposed deck-wide palette, typography and slide compositions">`
+          : '<p>Save the generated reference as <code>assets/style-board.png</code> and run <code>pick</code> again to see it here.</p>'
+      }
+    <ol>${styleBoard.directions.map((d) => `<li>${esc(d)}${styleBoard.selected === d ? ' (selected)' : ''}</li>`).join('')}</ol>
+    <p>Record a direction with <code>style-board --brief brief.yaml --select 1|2|3</code>.</p>
+    <details><summary>Image prompt</summary><p>${esc(styleBoard.prompt)}</p></details></section>`
+    : '';
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlideCraft — pick a template</title>
 <style>
 :root{--bg:#F4F6F9;--ink:#0B1F3A;--muted:#5B6B7F;--card:#fff;--accent:#1F5FBF}
 @media (prefers-color-scheme:dark){:root{--bg:#0E1116;--ink:#EEF1F5;--muted:#A3ADBA;--card:#171B22;--accent:#6EA1F0}}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 main{max-width:1500px;margin:0 auto;padding:32px 20px}h1{font-size:26px;margin:0 0 4px}.goal{color:var(--muted);margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
 .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .card header{display:flex;gap:12px;align-items:center;margin-bottom:12px}.card h2{font-size:18px;margin:0}.theme{margin:0;color:var(--muted)}
 .badge{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:18px}
 img{width:100%;border-radius:8px;display:block}.arc{font-weight:600;margin:12px 0 4px}.why{color:var(--muted);margin:0}
 footer{margin-top:24px;color:var(--muted)}
+ .board{margin:0 0 20px}.board img{max-width:800px;margin:12px 0}.board details p{white-space:pre-line}
 </style></head><body><main><h1>Pick a template</h1><p class="goal">${esc(briefGoal)}</p>
-<div class="grid">${cards.join('\n')}</div>
-<footer>Reply in Claude Code with A, B or C — or describe what you would change.</footer></main></body></html>`;
+${board}<div class="grid">${cards.join('\n')}</div>
+<footer>Choose A, B or C, or describe the changes to your assistant.</footer></main></body></html>`;
   writeFileSync(outPath, html);
   return outPath;
 }

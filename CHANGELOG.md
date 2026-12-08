@@ -4,6 +4,17 @@ All notable changes to SlideCraft. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-08
+
+### Added
+
+- **Release video.** A 45-second tour of the editable and illustrated treatments, style board and live reveals. [Watch the demo](https://eiler2005.github.io/slidecraft/#demo)
+- **Two authoring modes.** Simple chooses a library template for an editable working deck. Advanced gives authors control over templates, illustration and where visual impact takes priority. A request can cover one element, named slides or the whole deck. [Mode guide](docs/how-to/choose-authoring-mode.md)
+- **GPT style boards.** Compare three visual directions in either mode. Select a direction in the CLI or MCP and use its native theme as a starting point. [Example board](docs/how-to/style-board.md)
+- The optional image provider now follows `chatgpt-image-latest`. Set `SLIDECRAFT_IMAGE_MODEL` to a supported model ID to pin the provider.
+- **Click reveals for live decks.** Set `reveal: on-click` on a standalone process or evidence-chain slide to reveal complete items in editable PowerPoint and HTML. PDF and PNG show the full slide. See the [authoring guide](docs/how-to/reveal-steps.md).
+- **Experimental art-directed slides.** The assistant chooses text-free illustrations. At title review, authors can select or delegate which diagrams to draw with labels and arrows. A standard frame keeps slide titles editable. Page-relative `native-canvas` supports full-page artwork and native text overlays. [ImageGen authoring guide](docs/how-to/art-directed-slides.md) · [Worked example](examples/slidecraft-overview-visuals/README.md)
+
 ## [0.8.0] — 2026-10-25
 
 ### Changed

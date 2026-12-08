@@ -5,6 +5,8 @@ id: slidecraft-overview
 title: SlideCraft turns a goal into a partner-ready deck you can edit
 storyline: product-overview
 theme: consulting-classic
+mode: simple
+motion: true
 status: final
 language: en
 author: Denis Ermilov
@@ -27,7 +29,7 @@ slides:
     layout: title
     title: SlideCraft turns a goal into a partner-ready deck you can edit
     kicker: Product overview · for people who present
-    subtitle: Describe what the deck must achieve and approve four checkpoints. Get an editable PowerPoint, a PDF and a partner-style review.
+    subtitle: Give the goal and audience. Choose a library deck or direct the visuals. Get a reviewed PowerPoint and PDF.
     presenter: Denis Ermilov · SlideCraft
     date: "2026"
     art: flow
@@ -55,14 +57,14 @@ slides:
     layout: process-steps
     variant: chevrons
     tracker: How it works
-    title: Four checkpoints keep you in charge while the assistant does the work
-    lead: You approve steps 1, 2, 3 and 5; everything in between is automated.
+    title: You decide how closely to direct the work
+    lead: Simple takes the recommended route. Advanced lets you review the brief, template, titles and result.
     steps:
       - title: Describe the goal
         body: Who the audience is, what you need from them, and what you will do with the deck
       - title: Pick a template
         body: Three options for your task, each shown as a contact sheet of real slides
-      - title: Approve the titles
+      - title: Review the titles
         body: The storyline as a chain of claims — read the titles and you have the argument
       - title: Build the slides
         body: Charts, tables and text written to fit, with sources on every number
@@ -192,7 +194,7 @@ slides:
       - action: Say what the deck must achieve and for whom
         owner: You
         due: 1 min
-      - action: Approve the template, the titles and the review
+      - action: Choose a look or let the assistant decide
         owner: You
         due: 5 min
       - action: Open the PowerPoint and PDF, then edit freely

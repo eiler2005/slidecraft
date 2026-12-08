@@ -34,12 +34,14 @@ import {
 import { importPptx } from '../library/pptx-import.ts';
 import { rankStorylines, templateOptions } from '../library/rank.ts';
 import { recommendOutput } from '../library/recommend.ts';
+import { generateStyleBoard, planStyleBoard } from '../library/style-board.ts';
 import { syncPptx } from '../library/sync.ts';
 import { importTheme } from '../library/theme-import.ts';
 import { themeFromSample } from '../library/theme-sample.ts';
 import { runCalibration } from '../qa/calibrate.ts';
 import { buildSite } from '../site.ts';
 import type { Brief } from '../spec/brief.ts';
+import { authoringSettings } from '../spec/mode.ts';
 import { SCHEMA_LINE } from './commands.ts';
 import {
   bold,
@@ -112,6 +114,7 @@ export function scaffoldDeck(
   storylineId: string,
   themeId: string,
 ): Record<string, unknown> {
+  const { mode, motion } = authoringSettings(brief);
   const s = getStoryline(storylineId);
   if (!s) throw new Error(`unknown storyline "${storylineId}"`);
   const slides: Record<string, unknown>[] = [];
@@ -122,6 +125,7 @@ export function scaffoldDeck(
       for (let i = 0; i < n; i++) {
         const layout = getLayout(slot.layouts[0]!);
         if (!layout) continue;
+        const artwork = mode === 'advanced' ? suggestArtwork(layout.id, slot.layouts) : undefined;
         const slide: Record<string, unknown> = {
           id: n > 1 ? `${slot.id}-${i + 1}` : slot.id,
           layout: layout.id,
@@ -132,6 +136,7 @@ export function scaffoldDeck(
           status: 'ghost',
           ghost: {
             exhibit: `${layout.name}: ${slot.purpose}`.slice(0, 200),
+            ...(artwork ? { artwork } : {}),
             ...(slot.inputs.length
               ? { data: `Needs: ${slot.inputs.join(', ')}`.slice(0, 200) }
               : {}),
@@ -157,6 +162,8 @@ export function scaffoldDeck(
     title: brief.goal.slice(0, 140),
     storyline: s.id,
     theme: themeId,
+    mode,
+    ...(motion ? { motion } : {}),
     status: 'ghost',
     language: brief.language,
     ...(brief.brand?.footer ? { footer: brief.brand.footer } : {}),
@@ -166,7 +173,47 @@ export function scaffoldDeck(
   };
 }
 
+function suggestArtwork(layout: string, alternatives: string[]) {
+  if (['process-steps', 'flowchart', 'loop', 'layer-stack'].includes(layout))
+    return 'propose-diagram';
+  if (
+    layout === 'title' ||
+    layout === 'text-image' ||
+    (['big-statement', 'key-points'].includes(layout) && alternatives.includes('text-image'))
+  ) {
+    return 'text-free';
+  }
+}
+
 export function registerWorkflowCommands(program: Command): void {
+  program
+    .command('style-board')
+    .description('Prepare a GPT Image prompt for a deck-wide style reference, or generate the PNG')
+    .requiredOption('-b, --brief <path>', 'brief.yaml')
+    .option('--generate', 'send the prompt to the configured images API and save the board')
+    .option('--select <1|2|3>', 'record a style direction in the brief')
+    .option('--json', 'machine-readable output')
+    .action(async (o: { brief: string; generate?: boolean; select?: string; json?: boolean }) => {
+      const brief = requireBrief(o.brief);
+      const board = planStyleBoard(brief, o.brief);
+      if (o.select !== undefined) {
+        if (!/^[123]$/.test(o.select)) throw new Error('--select takes 1, 2 or 3');
+        board.selected = board.directions[Number(o.select) - 1]!;
+      }
+      if (o.generate) await generateStyleBoard(board, openAiProvider());
+      if (o.select || o.generate) {
+        const doc = YAML.parseDocument(readFileSync(o.brief, 'utf8'));
+        if (!brief.styleBoard) doc.set('styleBoard', true);
+        if (o.select) doc.set('styleChoice', board.selected);
+        writeFileSync(o.brief, String(doc));
+      }
+      const exists = existsSync(board.file);
+      if (wantsJson(o.json)) printJson({ ok: true, ...board, exists });
+      else
+        console.log(
+          `${board.selected ? `Selected direction: ${board.selected}\n` : ''}${exists ? 'Saved reference' : 'Planned reference'}: ${board.file}\n\n${board.prompt}`,
+        );
+    });
   program
     .command('templates')
     .description('Suggest templates (storyline × theme) and outputs for a brief')
@@ -175,16 +222,26 @@ export function registerWorkflowCommands(program: Command): void {
     .action(async (o: { brief: string; json?: boolean }) => {
       const brief = requireBrief(o.brief);
       const options = templateOptions(brief);
-      const output = await recommendOutput(brief.usage, getTheme(options[0]!.theme));
+      const settings = authoringSettings(brief);
+      const output = await recommendOutput(
+        brief.usage,
+        getTheme(options[0]!.theme),
+        settings.motion,
+      );
+      const styleBoard = brief.styleBoard ? planStyleBoard(brief, o.brief) : undefined;
       const ranked = rankStorylines(brief).map((r) => ({
         id: r.storyline.id,
         score: +r.score.toFixed(1),
         matched: r.matched,
       }));
       if (wantsJson(o.json)) {
-        printJson({ options, output, ranked });
+        printJson({ ...settings, options, output, ranked, styleBoard });
         return;
       }
+      console.log(
+        `${bold('Authoring mode')}  ${settings.mode}${settings.motion ? ' with motion' : ''}`,
+      );
+      if (styleBoard) console.log(`Style board  ${styleBoard.file}`);
       for (const opt of options)
         console.log(
           `${bold(opt.option)}  ${opt.storylineName} · ${opt.themeName}\n   ${dim(opt.arc)}\n   ${dim(opt.why)}`,
@@ -205,9 +262,10 @@ export function registerWorkflowCommands(program: Command): void {
       const brief = requireBrief(o.brief);
       const options = templateOptions(brief);
       const out = join(dirname(resolve(o.brief)), '.slidecraft', 'picker.html');
-      await writePicker(options, out, brief.goal);
+      const styleBoard = brief.styleBoard ? planStyleBoard(brief, o.brief) : undefined;
+      await writePicker(options, out, brief.goal, styleBoard);
       if (o.open && process.stdout.isTTY) openFile(out);
-      if (wantsJson(o.json)) printJson({ picker: out, options });
+      if (wantsJson(o.json)) printJson({ picker: out, options, styleBoard });
       else {
         console.log(`${green('✔')} ${relative(process.cwd(), out)}`);
         options.forEach((opt) =>
@@ -275,15 +333,17 @@ export function registerWorkflowCommands(program: Command): void {
     .option('--json', 'machine-readable output')
     .action(async (o: { brief: string; out?: string; force?: boolean; json?: boolean }) => {
       const brief = requireBrief(o.brief);
-      if (!brief.choice) throw new Error('brief has no choice yet — run `slidecraft choose` first');
+      const settings = authoringSettings(brief);
+      if (!brief.choice && settings.mode === 'advanced')
+        throw new Error('Choose a template for the visual builder with `slidecraft choose`');
+      const choice = brief.choice ?? templateOptions(brief)[0]!;
       const out = resolve(o.out ?? join(dirname(resolve(o.brief)), 'deck.yaml'));
       if (existsSync(out) && !o.force)
         throw new Error(`${relative(process.cwd(), out)} exists (use --force)`);
-      const deck = scaffoldDeck(brief, brief.choice.storyline, brief.choice.theme);
-      if (!deck.output) {
-        // carry the recommended formats/engines (e.g. html for present-live) into the deck
-        const plan = await recommendOutput(brief.usage, getTheme(brief.choice.theme));
-        deck.output = { formats: plan.formats, engines: plan.engines };
+      const deck = scaffoldDeck(brief, choice.storyline, choice.theme);
+      if (!deck.output || (settings.motion && !brief.output?.formats)) {
+        const plan = await recommendOutput(brief.usage, getTheme(choice.theme), settings.motion);
+        deck.output = { formats: plan.formats, engines: brief.output?.engines ?? plan.engines };
       }
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(
@@ -292,10 +352,20 @@ export function registerWorkflowCommands(program: Command): void {
       );
       const slides = (deck.slides as unknown[]).length;
       if (wantsJson(o.json)) {
-        printJson({ ok: true, deck: relative(process.cwd(), out) || out, slides });
+        printJson({
+          ok: true,
+          deck: relative(process.cwd(), out) || out,
+          ...settings,
+          slides,
+          storyline: choice.storyline,
+          theme: choice.theme,
+          choiceSource: brief.choice ? 'brief' : 'recommended',
+        });
         return;
       }
-      console.log(`${green('✔')} ${relative(process.cwd(), out)} (${slides} ghost slides)`);
+      console.log(
+        `${green('✔')} ${relative(process.cwd(), out)} (${slides} ghost slides, ${deck.mode} mode)`,
+      );
     });
 
   program

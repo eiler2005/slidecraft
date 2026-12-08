@@ -6,7 +6,7 @@
 
 | Skill | Invoke | Purpose |
 |---|---|---|
-| `new` | `/slidecraft:new <goal>` or just ask for a deck | Orchestrates the whole workflow and the four checkpoints |
+| `new` | `/slidecraft:new <goal>` or just ask for a deck | Orchestrates the whole workflow and the Simple or Advanced workflow |
 | `pick` | `/slidecraft:pick [brief]` | Checkpoint 2: contact sheets A/B/C and the choice |
 | `build` | `/slidecraft:build [deck]` | Parallel slide writing and rendering |
 | `review` | `/slidecraft:review [deck]` | Checks, copy-fit, partner review, fixes — checkpoint 4 |

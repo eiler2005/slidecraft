@@ -14,6 +14,7 @@ import { type Diagnostic, diag } from './qa/codes.ts';
 import { checkConsistency } from './qa/consistency.ts';
 import { verifyPptx } from './qa/pptx-verify.ts';
 import { checkScene } from './qa/scene-checks.ts';
+import { authoringSettings } from './spec/mode.ts';
 
 export interface BuildOptions {
   formats?: OutputKind[];
@@ -22,6 +23,7 @@ export interface BuildOptions {
   pngEngine?: string;
   outDir?: string;
   previewWidth?: number;
+  motion?: boolean;
 }
 
 export interface CheckResult {
@@ -36,11 +38,12 @@ export function sortDiagnostics(d: Diagnostic[]): Diagnostic[] {
 }
 
 /** Validate + compose + scene QA, no files written. */
-export function checkDeck(path: string): CheckResult {
+export function checkDeck(path: string, motion?: boolean): CheckResult {
   const loaded = loadDeck(path);
   const diagnostics = [...loaded.diagnostics];
   if (diagnostics.some((d) => d.severity === 'error' && d.code.startsWith('SC-SPEC')))
     return { loaded, diagnostics };
+  if (motion !== undefined) loaded.deck.motion = motion;
   const { scene, diagnostics: cd } = composeDeck(loaded);
   diagnostics.push(
     ...cd,
@@ -66,7 +69,7 @@ export interface BuildResult extends CheckResult {
 }
 
 export async function buildDeck(path: string, opts: BuildOptions = {}): Promise<BuildResult> {
-  const checked = checkDeck(path);
+  const checked = checkDeck(path, opts.motion);
   const { loaded, scene } = checked;
   const diagnostics = [...checked.diagnostics];
   const files: OutputFile[] = [];
@@ -161,6 +164,7 @@ export async function buildDeck(path: string, opts: BuildOptions = {}): Promise<
     version: VERSION,
     deck: {
       id: deck.id,
+      ...authoringSettings(deck),
       title: deck.title,
       status: deck.status,
       theme: deck.theme,

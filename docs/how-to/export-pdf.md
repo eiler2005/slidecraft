@@ -2,7 +2,7 @@
 
 > **Audience:** anyone sending a PDF · **Prerequisites:** a buildable deck · **Last reviewed:** 2026-10-10
 
-Three PDF engines; choose by what the PDF is for.
+Use PDF for the complete reading copy and PowerPoint for further edits. Animated slides print every step. Native PDF text is searchable and selectable. Words drawn inside a picture stay pixels. [Authoring modes](choose-authoring-mode.md)
 
 | Engine | Command | Best for | Needs |
 |---|---|---|---|

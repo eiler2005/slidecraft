@@ -2,7 +2,7 @@
 
 > **Audience:** deck authors · **Last reviewed:** 2026-10-10
 
-Layouts with image slots: `text-image` (`image:`), `team-cards` (`people[].image`). Paths are relative to `deck.yaml`:
+Use `title` or `text-image` for a cover or illustration, `team-cards` for portraits, and a `native-canvas` image element for a precisely placed picture. Paths are relative to the deck folder. For a labelled diagram use `fit: contain` so its arrows stay inside the frame. [Illustrated exhibits](art-directed-slides.md)
 
 ```yaml
   - id: journey
@@ -15,7 +15,7 @@ Layouts with image slots: `text-image` (`image:`), `team-cards` (`people[].image
     caption: Forty sources of truth, one of them always wrong
 ```
 
-- PNG or JPEG; images are cropped to cover the slot (`fit: cover`).
+- For photos, check the crop and use `imageFocus` where needed. A canvas image can use `fit: contain` or `cover`.
 - Aim for ≥ 144 ppi at the placed size (a 5.5 in wide slot → ≥ 800 px). Smaller images raise `SC-IMG-001`.
 - Always write `alt` — it is used in PPTX, PDF and HTML.
 - Missing images render a labelled placeholder and `SC-IMG-002` (info) so the deck still builds.

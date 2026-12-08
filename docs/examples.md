@@ -1,8 +1,14 @@
 # Example library
 
-> **Audience:** anyone deciding what SlideCraft can do for their next deck · **Last reviewed:** 2026-10-25
+> **Audience:** anyone choosing a starting deck · **Last reviewed:** 2026-12-08
 
-Thirteen complete decks, each built by SlideCraft from the `deck.yaml` next to it. Open the PDF to see the result, or open the PowerPoint to see how editable it is. Then copy the folder that is closest to your task and change the words.
+Open the [Simple working PowerPoint](showcase/modes/slidecraft-overview-simple.pptx) or the [Advanced illustrated PowerPoint](showcase/modes/slidecraft-overview-visuals.pptx). Compare slide 4 in each, then try the optional motion and [three-direction style board](how-to/style-board.md). Then copy a source folder that matches your own task.
+
+| See the entire process | Control the pace | See the illustrated edition |
+|---|---|---|
+| [Read slide 4 in the PDF](showcase/slidecraft-overview.pdf) | [Play slide 4 in PowerPoint](showcase/slidecraft-overview.pptx) | [Read the PDF](showcase/modes/slidecraft-overview-visuals.pdf) · [Edit the PPTX](showcase/modes/slidecraft-overview-visuals.pptx) |
+
+The illustrated example includes the prompts, six original images and the reason each exhibit was drawn or kept native. [Slide-by-slide design choices](../examples/slidecraft-overview-visuals/README.md)
 
 The figures in the examples are fictional or illustrative, and labelled so on the slides. The SlideCraft overview is the exception: its numbers are facts about the product.
 

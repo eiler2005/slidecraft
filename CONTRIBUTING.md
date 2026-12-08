@@ -44,7 +44,7 @@ Biome checks source code, JSON and supported syntax. Markdown and YAML formattin
 
 ## Pull requests
 
-Maintainer releases follow the [release guide](docs/how-to/release.md): synchronize versions, regenerate outputs, verify the package, then publish through the tagged GitHub workflow.
+Maintainers verify the release candidate, synchronize versions and publish through the tagged workflow. [Release guide](docs/how-to/release.md) · [Next-release handoff in Russian](docs/releases/0.9.0-handoff.ru.md)
 
 - One topic per PR; describe the user-visible change.
 - Fill the checklist in the PR template.

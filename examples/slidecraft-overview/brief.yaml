@@ -11,6 +11,8 @@ audience:
 task: product overview
 length: { slides: 12 }
 language: en
+mode: simple
+motion: true
 tone: [clear, confident, practical]
 usage: [send-pdf, edit-together, present-live]
 choice: { storyline: product-overview, theme: consulting-classic }

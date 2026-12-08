@@ -25,6 +25,7 @@ import { VERSION } from '../paths.ts';
 import { pngSize } from '../qa/pptx-verify.ts';
 import { markDecorative, markTitle, shapeName, titleFirst } from './pptx-a11y.ts';
 import { addClickReveals } from './pptx-reveal.ts';
+import { resolveGeneratedDrawingIdCollisions } from './pptx-shape-ids.ts';
 import { applyTemplate } from './pptx-template.ts';
 import { rasterize } from './resvg.ts';
 import type { Engine } from './types.ts';
@@ -688,8 +689,13 @@ export async function normalizeZip(
           /<Override PartName="\/(ppt\/slideMasters\/slideMaster\d+\.xml)"[^>]*\/>/g,
           (tag, part) => (written.has(part) ? tag : ''),
         );
-    if (/^ppt\/(slideLayouts|slideMasters)\/[^/]+\.xml$/.test(name))
-      data = markDecorative(Buffer.from(data).toString('utf8'));
+    if (/^ppt\/(slideLayouts|slideMasters)\/[^/]+\.xml$/.test(name)) {
+      // Brand layouts and masters come from the supplied template.
+      const xml = Buffer.from(data).toString('utf8');
+      data = markDecorative(
+        opts.clickReveals && !opts.scene?.template ? resolveGeneratedDrawingIdCollisions(xml) : xml,
+      );
+    }
     if (/^ppt\/notesSlides\/[^/]+\.xml$/.test(name))
       data = notesParagraphs(Buffer.from(data).toString('utf8'));
     const lang = culture(opts.scene?.language);
@@ -703,6 +709,7 @@ export async function normalizeZip(
       );
     if (/^ppt\/slides\/slide\d+\.xml$/.test(name)) {
       let xml = Buffer.from(data).toString('utf8');
+      if (opts.clickReveals) xml = resolveGeneratedDrawingIdCollisions(xml);
       const slideIndex = Number(/slide(\d+)\.xml$/.exec(name)?.[1]) - 1;
       const sourceSlide = opts.scene?.slides[slideIndex];
       if (sourceSlide) {

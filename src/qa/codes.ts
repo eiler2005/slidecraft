@@ -37,6 +37,12 @@ export const CODES = {
     why: 'Titles, section labels, source lines, page numbers and theme decoration are part of the slide contract, not optional exporter embellishments.',
     fix: 'Restore the shared frame or the required native object. Do not remove the requirement or rasterise the slide to make validation pass.',
   },
+  'SC-PPTX-005': {
+    severity: 'error',
+    title: 'Duplicate drawing object ID in a PowerPoint part',
+    why: 'Each drawing object in a slide, layout, master or notes part needs a unique ID so PowerPoint can identify it unambiguously.',
+    fix: 'Correct the ID allocation in the exporter or source template. Preserve animation and connector references when changing IDs.',
+  },
   'SC-PPTX-004': {
     severity: 'error',
     title: 'Package declares a part that is not in the file',

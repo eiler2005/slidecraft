@@ -1,11 +1,11 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 import { afterEach, describe, expect, it } from 'vitest';
 import { normalizeZip } from '../src/backends/pptxgenjs.ts';
-import { buildDeck } from '../src/build.ts';
-import { declaredPartsExist } from '../src/qa/pptx-verify.ts';
+import { buildDeck, checkDeck } from '../src/build.ts';
+import { declaredPartsExist, verifyPptx } from '../src/qa/pptx-verify.ts';
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -72,4 +72,24 @@ describe('PPTX package: every declared part exists (SC-PPTX-004)', () => {
       ],
     ]);
   });
+});
+
+it('reports a duplicate drawing ID within a part even when the file is a valid ZIP', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sc-shape-ids-'));
+  dirs.push(dir);
+  const path = join(dir, 'duplicate.pptx');
+  const zip = new JSZip();
+  const shapes = '<p:cNvPr id="17" name="First"/><p:cNvPr id="17" name="Second"/>';
+  zip.file('ppt/slides/slide1.xml', `<p:sld>${shapes}</p:sld>`);
+  zip.file('ppt/slideLayouts/slideLayout1.xml', '<p:sldLayout><p:cNvPr id="17"/></p:sldLayout>');
+  writeFileSync(path, await zip.generateAsync({ type: 'nodebuffer' }));
+  const { scene } = checkDeck('examples/llm-concepts/deck.yaml');
+  const { diagnostics } = await verifyPptx(path, scene!);
+  expect(diagnostics.filter((d) => d.code === 'SC-PPTX-005')).toMatchObject([
+    {
+      code: 'SC-PPTX-005',
+      severity: 'error',
+      message: 'Duplicate drawing object ID 17 in ppt/slides/slide1.xml',
+    },
+  ]);
 });

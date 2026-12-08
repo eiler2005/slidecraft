@@ -4,6 +4,13 @@ All notable changes to SlideCraft. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-08
+
+### Fixed
+
+- Editable PPTX exports avoid drawing ID collisions involving native page numbers or tables. Click reveals keep their original targets, and the post-export checker now rejects duplicate drawing IDs.
+- Rebuilt the editable, illustrated and animated showcase PowerPoints.
+
 ## [0.9.0] — 2026-12-08
 
 ### Added

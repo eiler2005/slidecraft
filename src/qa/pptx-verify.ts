@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import JSZip from 'jszip';
 import { shapeName } from '../backends/pptx-a11y.ts';
+import { drawingObjectIds } from '../backends/pptx-shape-ids.ts';
 import type { Scene, SceneNode } from '../engine/scene.ts';
 import { checkChrome } from './chrome.ts';
 import { type Diagnostic, diag } from './codes.ts';
@@ -59,6 +60,23 @@ export async function declaredPartsExist(zip: JSZip): Promise<Diagnostic[]> {
     );
 }
 
+async function uniqueDrawingIds(zip: JSZip): Promise<Diagnostic[]> {
+  const diagnostics: Diagnostic[] = [];
+  for (const part of zip.file(
+    /^ppt\/(slides|slideLayouts|slideMasters|notesSlides|notesMasters)\/[^/]+\.xml$/,
+  )) {
+    const seen = new Set<number>();
+    const repeated = new Set<number>();
+    for (const id of drawingObjectIds(await part.async('string'))) {
+      if (seen.has(id)) repeated.add(id);
+      seen.add(id);
+    }
+    for (const id of repeated)
+      diagnostics.push(diag('SC-PPTX-005', `Duplicate drawing object ID ${id} in ${part.name}`));
+  }
+  return diagnostics;
+}
+
 export async function verifyPptx(
   path: string,
   scene: Scene,
@@ -66,6 +84,7 @@ export async function verifyPptx(
   const zip = await JSZip.loadAsync(readFileSync(path));
   const out: Diagnostic[] = checkChrome(scene);
   out.push(...(await declaredPartsExist(zip)));
+  out.push(...(await uniqueDrawingIds(zip)));
   const xmlOf = async (part: string) => (await zip.file(part)?.async('string')) ?? '';
   const linkedPart = async (part: string, type: string): Promise<string | undefined> => {
     const rels = await xmlOf(

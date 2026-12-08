@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
 import { buildHtml } from '../src/backends/html.ts';
+import { drawingObjectIds } from '../src/backends/pptx-shape-ids.ts';
 import { renderPptx } from '../src/backends/pptxgenjs.ts';
 import { slideSvg } from '../src/backends/svg.ts';
 import { composeDeck } from '../src/engine/compose.ts';
@@ -83,6 +84,30 @@ describe.each([
     expect(title).not.toBeNull();
     expect(targets).not.toContain(title![1]);
   });
+});
+
+it('keeps the click target at ID 25 and moves the colliding page-number placeholder', async () => {
+  const scene = exhibit('evidence-chain', 0, 'on-click');
+  const slide = scene.slides[0]!;
+  const firstReveal = slide.nodes.findIndex((node) => node.revealStep);
+  expect(firstReveal).toBeGreaterThan(-1);
+  expect(firstReveal).toBeLessThan(23);
+  const filler = slide.nodes.find((node) => node.kind === 'rect')!;
+  slide.nodes.unshift(
+    ...Array.from({ length: 23 - firstReveal }, () => ({
+      ...filler,
+      revealStep: undefined,
+    })),
+  );
+  const zip = await JSZip.loadAsync(await renderPptx(scene, new Date('2026-01-01T00:00:00Z')));
+  const xml = await zip.file('ppt/slides/slide1.xml')!.async('string');
+  const ids = drawingObjectIds(xml);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(xml).toContain('<p:spTgt spid="25"/>');
+  const placeholder = /<p:cNvPr id="(\d+)" name="Slide Number Placeholder 0"\/>/.exec(xml);
+  expect(placeholder?.[1]).toBeDefined();
+  expect(placeholder?.[1]).not.toBe('25');
+  expect(xml).toContain('type="slidenum"');
 });
 
 it.each(['process-steps', 'evidence-chain'])(

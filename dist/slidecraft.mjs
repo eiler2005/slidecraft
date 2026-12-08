@@ -164310,6 +164310,31 @@ var import_jszip2 = __toESM(require_lib3(), 1);
 import { readFileSync as readFileSync3 } from "node:fs";
 import { posix } from "node:path";
 
+// src/backends/pptx-shape-ids.ts
+function drawingObjectIds(xml2) {
+  return Array.from(xml2.matchAll(/<p:cNvPr\b[^>]*\sid="(\d+)"/g), (match) => Number(match[1]));
+}
+function resolveGeneratedDrawingIdCollisions(xml2) {
+  const ids = drawingObjectIds(xml2);
+  const counts = /* @__PURE__ */ new Map();
+  for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+  if (counts.size === ids.length) return xml2;
+  let free = 1;
+  return xml2.replace(
+    /<p:cNvPr id="25" name="Slide Number Placeholder 0"\/>|<p:graphicFrame\b[^>]*>[\s\S]*?<\/p:graphicFrame>/g,
+    (drawing) => {
+      if (drawing.startsWith("<p:graphicFrame") && !/<a:tbl[\s>]/.test(drawing)) return drawing;
+      const id = drawingObjectIds(drawing)[0];
+      const count = id === void 0 ? 0 : counts.get(id) ?? 0;
+      if (id === void 0 || count < 2) return drawing;
+      while (counts.has(free)) free++;
+      counts.set(id, count - 1);
+      counts.set(free, 1);
+      return drawing.replace(/(<p:cNvPr\b[^>]*\sid=")\d+/, (_, prefix) => `${prefix}${free}`);
+    }
+  );
+}
+
 // src/qa/codes.ts
 var CODES = {
   "SC-DIAGRAM-001": {
@@ -164335,6 +164360,12 @@ var CODES = {
     title: "Required slide chrome missing or duplicated",
     why: "Titles, section labels, source lines, page numbers and theme decoration are part of the slide contract, not optional exporter embellishments.",
     fix: "Restore the shared frame or the required native object. Do not remove the requirement or rasterise the slide to make validation pass."
+  },
+  "SC-PPTX-005": {
+    severity: "error",
+    title: "Duplicate drawing object ID in a PowerPoint part",
+    why: "Each drawing object in a slide, layout, master or notes part needs a unique ID so PowerPoint can identify it unambiguously.",
+    fix: "Correct the ID allocation in the exporter or source template. Preserve animation and connector references when changing IDs."
   },
   "SC-PPTX-004": {
     severity: "error",
@@ -164663,10 +164694,27 @@ async function declaredPartsExist(zip) {
     (part2) => diag("SC-PPTX-004", `[Content_Types].xml declares /${part2}, which is not in the file`)
   );
 }
+async function uniqueDrawingIds(zip) {
+  const diagnostics = [];
+  for (const part2 of zip.file(
+    /^ppt\/(slides|slideLayouts|slideMasters|notesSlides|notesMasters)\/[^/]+\.xml$/
+  )) {
+    const seen = /* @__PURE__ */ new Set();
+    const repeated = /* @__PURE__ */ new Set();
+    for (const id of drawingObjectIds(await part2.async("string"))) {
+      if (seen.has(id)) repeated.add(id);
+      seen.add(id);
+    }
+    for (const id of repeated)
+      diagnostics.push(diag("SC-PPTX-005", `Duplicate drawing object ID ${id} in ${part2.name}`));
+  }
+  return diagnostics;
+}
 async function verifyPptx(path2, scene) {
   const zip = await import_jszip2.default.loadAsync(readFileSync3(path2));
   const out = checkChrome(scene);
   out.push(...await declaredPartsExist(zip));
+  out.push(...await uniqueDrawingIds(zip));
   const xmlOf = async (part2) => await zip.file(part2)?.async("string") ?? "";
   const linkedPart = async (part2, type) => {
     const rels4 = await xmlOf(
@@ -166876,8 +166924,12 @@ async function normalizeZip(buf, epoch, opts = {}) {
         /<Override PartName="\/(ppt\/slideMasters\/slideMaster\d+\.xml)"[^>]*\/>/g,
         (tag, part2) => written.has(part2) ? tag : ""
       );
-    if (/^ppt\/(slideLayouts|slideMasters)\/[^/]+\.xml$/.test(name))
-      data = markDecorative(Buffer.from(data).toString("utf8"));
+    if (/^ppt\/(slideLayouts|slideMasters)\/[^/]+\.xml$/.test(name)) {
+      const xml2 = Buffer.from(data).toString("utf8");
+      data = markDecorative(
+        opts.clickReveals && !opts.scene?.template ? resolveGeneratedDrawingIdCollisions(xml2) : xml2
+      );
+    }
     if (/^ppt\/notesSlides\/[^/]+\.xml$/.test(name))
       data = notesParagraphs(Buffer.from(data).toString("utf8"));
     const lang = culture(opts.scene?.language);
@@ -166888,6 +166940,7 @@ async function normalizeZip(buf, epoch, opts = {}) {
       );
     if (/^ppt\/slides\/slide\d+\.xml$/.test(name)) {
       let xml2 = Buffer.from(data).toString("utf8");
+      if (opts.clickReveals) xml2 = resolveGeneratedDrawingIdCollisions(xml2);
       const slideIndex = Number(/slide(\d+)\.xml$/.exec(name)?.[1]) - 1;
       const sourceSlide = opts.scene?.slides[slideIndex];
       if (sourceSlide) {
